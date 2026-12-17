@@ -1,0 +1,24 @@
+# 宣言カタログ（Create Free World）— 索引
+
+外部AI向けの宣言カタログです。MCP の describe_modules と同じ中身を、文章の形で出したものです。
+全文は約100KBあるため、系統別に4ページへ分けてあります。各ページは単独で読めます。必要なページだけ読んでください。
+
+- 中核モジュール（宣言の作法と、TRPGシステム以外のモジュール、世界内アプリの宣言、数値の欄）:
+  https://play.createfreeworld.com/for-ai/modules/core
+- TRPGシステム（前半。system モジュールの形と、使えるシステムの一覧の前半）:
+  https://play.createfreeworld.com/for-ai/modules/systems-1
+- TRPGシステム（後半。使えるシステムの一覧の後半）:
+  https://play.createfreeworld.com/for-ai/modules/systems-2
+- ジャンル別キット（仕組みのキット）:
+  https://play.createfreeworld.com/for-ai/modules/kits
+- 全文（1ページ・約100KB。分割版と同じ内容です）:
+  https://play.createfreeworld.com/for-ai/modules/all
+
+（全文版では、使えるシステムの一覧が system モジュールの内側と systems の節の両方に出ます。同じ一覧なので、分割版では systems-1／systems-2 に一度だけ載せています）
+
+同じ内容は Google Drive にも置いてあります（各ファイルの直接ダウンロード）:
+- 中核モジュール（宣言の作法と、TRPGシステム以外のモジュール、世界内アプリの宣言、数値の欄）: https://drive.google.com/uc?export=download&id=1faHG-FyuqJ_-R2I3rVeZ_dityHCYQunG
+- TRPGシステム（前半。system モジュールの形と、使えるシステムの一覧の前半）: https://drive.google.com/uc?export=download&id=1vRYOcaWc2YStygT0v53ahPR7F4q0WWUT
+- TRPGシステム（後半。使えるシステムの一覧の後半）: https://drive.google.com/uc?export=download&id=1DzbkFfYzV6u4SbcE1gKMID6ETfeEO2dT
+- ジャンル別キット（仕組みのキット）: https://drive.google.com/uc?export=download&id=1vj-6Z8XkNrKnJ4Lrc187EcbRQ-v6YSJX
+- 全文（1ファイル）: https://drive.google.com/uc?export=download&id=10rjWwpm-wgAQ96DZYuHOzMhtZ-kakHFP

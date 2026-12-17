@@ -1,0 +1,870 @@
+# 宣言カタログ（Create Free World）— TRPGシステム
+
+宣言カタログの分割版（TRPGシステム・前半）です。system モジュールの形と、使えるシステムの一覧の前半（13件）を載せています。一覧の後半は https://play.createfreeworld.com/for-ai/modules/systems-2 にあります。（この一覧は、全文版では system モジュールの内側と systems の節の両方に出る同じものです）
+
+## modules
+- name: system
+  kind: module
+  field: system
+  shape: {"id": "登録簿のシステム id", "dice": {"formula": "上書き（任意）"}, "notes": "作者の自由メモ（任意）"}
+  note: オープンライセンスの TRPG システムを束ねて宣言する。ダイス宣言はシステム既定に合成され、帰属表示はコードが自動で出す（作者は消せない）。使えるシステムの一覧と型紙は宣言カタログの systems にある
+  systems:
+    - id: srd521
+      name: SRD 5.2 系ファンタジー
+      license: CC-BY 4.0
+      dice:
+        formula: 1d20
+        target_type: at_least
+        tiers:
+          easy: 10
+          normal: 15
+          hard: 20
+      stats_profile:
+        - key: str
+          label: 筋力
+          initial: 10
+          min: 1
+          max: 30
+        - key: dex
+          label: 敏捷
+          initial: 10
+          min: 1
+          max: 30
+        - key: con
+          label: 耐久
+          initial: 10
+          min: 1
+          max: 30
+        - key: int
+          label: 知力
+          initial: 10
+          min: 1
+          max: 30
+        - key: wis
+          label: 判断力
+          initial: 10
+          min: 1
+          max: 30
+        - key: cha
+          label: 魅力
+          initial: 10
+          min: 1
+          max: 30
+      skills_vocab:
+        - 運動
+        - 曲芸
+        - 隠密
+        - 捜査
+        - 知覚
+        - 説得
+        - 威圧
+        - 欺瞞
+        - 治療
+        - 生存
+        - 歴史
+        - 魔法学
+      progression: true
+      excluded: 製品版だけのクラス・呪文・モンスターの固有名は使わない（SRD の範囲だけ）。
+      provenance:
+        - element: dice
+          source: SRD 5.2.1 の判定の芯（d20＋修正 vs DC）
+          verified: confirmed
+        - element: profile
+          source: SRD 5.2.1 の能力値6種
+          verified: confirmed
+        - element: material
+          source: SRD 5.2.1 から起こした要約
+          verified: confirmed
+        - element: progression
+          source: 経験点の表は SRD 外の空白を CFW が自前で埋めた値
+          verified: estimate
+    - id: srd35
+      name: SRD 3.5 系ファンタジー（旧版）
+      license: OGL 1.0a
+      dice:
+        formula: 1d20
+        target_type: at_least
+        tiers:
+          easy: 10
+          normal: 15
+          hard: 20
+      stats_profile:
+        - key: str
+          label: 筋力
+          initial: 10
+          min: 1
+          max: 30
+        - key: dex
+          label: 敏捷
+          initial: 10
+          min: 1
+          max: 30
+        - key: con
+          label: 耐久
+          initial: 10
+          min: 1
+          max: 30
+        - key: int
+          label: 知力
+          initial: 10
+          min: 1
+          max: 30
+        - key: wis
+          label: 判断力
+          initial: 10
+          min: 1
+          max: 30
+        - key: cha
+          label: 魅力
+          initial: 10
+          min: 1
+          max: 30
+      skills_vocab:
+        - 運動
+        - 曲芸
+        - 隠密
+        - 捜査
+        - 知覚
+        - 説得
+        - 威圧
+        - 欺瞞
+        - 治療
+        - 生存
+        - 歴史
+        - 魔法学
+        - 聞き耳
+        - 目星
+        - 忍び足
+        - 開錠
+        - 装置無力化
+      progression: true
+      excluded: 経験点の表・能力値の決め方など SRD に無い部分は CFW の自前値。ビホルダー等の固有モンスターは Product Identity で対象外。
+      provenance:
+        - element: dice
+          source: Revised SRD の判定の芯
+          verified: confirmed
+        - element: profile
+          source: Revised SRD の能力値6種
+          verified: confirmed
+        - element: material
+          source: Revised SRD から起こした要約
+          verified: confirmed
+        - element: progression
+          source: 経験点の表は SRD 外（深掘り §1.5）。式の形は 3.5 の通例に寄せた CFW の自前値
+          verified: estimate
+    - id: pf2
+      name: パスファインダー2版リマスター系
+      license: ORC
+      dice:
+        formula: 1d20
+        target_type: at_least
+        tiers:
+          easy: 10
+          normal: 15
+          hard: 20
+      stats_profile:
+        - key: str
+          label: 筋力
+          initial: 10
+          min: 1
+          max: 30
+        - key: dex
+          label: 敏捷
+          initial: 10
+          min: 1
+          max: 30
+        - key: con
+          label: 耐久
+          initial: 10
+          min: 1
+          max: 30
+        - key: int
+          label: 知力
+          initial: 10
+          min: 1
+          max: 30
+        - key: wis
+          label: 判断力
+          initial: 10
+          min: 1
+          max: 30
+        - key: cha
+          label: 魅力
+          initial: 10
+          min: 1
+          max: 30
+      skills_vocab:
+        - 運動
+        - 曲芸
+        - 隠密
+        - 捜査
+        - 知覚
+        - 説得
+        - 威圧
+        - 欺瞞
+        - 治療
+        - 生存
+        - 歴史
+        - 魔法学
+      progression: true
+      excluded: 設定・固有名詞・絵は Reserved Material で対象外。「Pathfinder 互換」の名乗りはしない。
+      provenance:
+        - element: dice
+          source: Player Core の判定の芯（d20＋修正 vs DC、4段階）
+          verified: confirmed
+        - element: profile
+          source: Player Core の能力値6種
+          verified: confirmed
+        - element: material
+          source: Player Core から起こした要約
+          verified: confirmed
+        - element: progression
+          source: 1レベル1000点の形に寄せた CFW の数え方
+          verified: estimate
+    - id: pf1
+      name: パスファインダー1版系
+      license: OGL 1.0a
+      dice:
+        formula: 1d20
+        target_type: at_least
+        tiers:
+          easy: 10
+          normal: 15
+          hard: 20
+      stats_profile:
+        - key: str
+          label: 筋力
+          initial: 10
+          min: 1
+          max: 30
+        - key: dex
+          label: 敏捷
+          initial: 10
+          min: 1
+          max: 30
+        - key: con
+          label: 耐久
+          initial: 10
+          min: 1
+          max: 30
+        - key: int
+          label: 知力
+          initial: 10
+          min: 1
+          max: 30
+        - key: wis
+          label: 判断力
+          initial: 10
+          min: 1
+          max: 30
+        - key: cha
+          label: 魅力
+          initial: 10
+          min: 1
+          max: 30
+      skills_vocab:
+        - 運動
+        - 曲芸
+        - 隠密
+        - 捜査
+        - 知覚
+        - 説得
+        - 威圧
+        - 欺瞞
+        - 治療
+        - 生存
+        - 歴史
+        - 魔法学
+        - 聞き耳
+        - 目星
+        - 知識（地域）
+        - 知識（自然）
+      progression: true
+      excluded: PRD（OGC だけを切り分けた素材）の範囲だけを使う。
+      provenance:
+        - element: dice
+          source: PRD の判定の芯
+          verified: confirmed
+        - element: profile
+          source: PRD の能力値6種
+          verified: confirmed
+        - element: material
+          source: PRD から起こした要約
+          verified: confirmed
+        - element: progression
+          source: 中速の表に寄せた CFW の自前値
+          verified: estimate
+    - id: age13
+      name: 13th Age 系（物語寄り d20）
+      license: OGL 1.0a
+      dice:
+        formula: 1d20
+        target_type: at_least
+        tiers:
+          easy: 10
+          normal: 15
+          hard: 20
+      stats_profile:
+        - key: str
+          label: 筋力
+          initial: 10
+          min: 1
+          max: 30
+        - key: dex
+          label: 敏捷
+          initial: 10
+          min: 1
+          max: 30
+        - key: con
+          label: 耐久
+          initial: 10
+          min: 1
+          max: 30
+        - key: int
+          label: 知力
+          initial: 10
+          min: 1
+          max: 30
+        - key: wis
+          label: 判断力
+          initial: 10
+          min: 1
+          max: 30
+        - key: cha
+          label: 魅力
+          initial: 10
+          min: 1
+          max: 30
+      skills_vocab:
+        - 背景を活かす
+        - 交渉
+        - 探索
+        - 戦闘の駆け引き
+        - 知識
+        - 潜入
+      progression: true
+      excluded: アイコン（大物たち）等の固有名は Product Identity 寄りなので、世界の側で自作する。
+      provenance:
+        - element: dice
+          source: Archmage Engine SRD の判定の芯
+          verified: confirmed
+        - element: profile
+          source: Archmage Engine の能力値6種
+          verified: confirmed
+        - element: material
+          source: SRD から起こした要約
+          verified: confirmed
+        - element: progression
+          source: CFW の自前値
+          verified: estimate
+    - id: d20modern
+      name: d20 モダン系（現代物）
+      license: OGL 1.0a
+      dice:
+        formula: 1d20
+        target_type: at_least
+        tiers:
+          easy: 10
+          normal: 15
+          hard: 20
+      stats_profile:
+        - key: str
+          label: 筋力
+          initial: 10
+          min: 1
+          max: 30
+        - key: dex
+          label: 敏捷
+          initial: 10
+          min: 1
+          max: 30
+        - key: con
+          label: 耐久
+          initial: 10
+          min: 1
+          max: 30
+        - key: int
+          label: 知力
+          initial: 10
+          min: 1
+          max: 30
+        - key: wis
+          label: 判断力
+          initial: 10
+          min: 1
+          max: 30
+        - key: cha
+          label: 魅力
+          initial: 10
+          min: 1
+          max: 30
+      skills_vocab:
+        - 運転
+        - コンピュータ
+        - 調査
+        - 治療
+        - 修理
+        - 交渉
+        - 変装
+        - 水泳
+        - 知識（時事）
+        - 知識（科学技術）
+      progression: true
+      excluded: 富・名声の細かい表は持たない（数値の宣言で代える）。
+      provenance:
+        - element: dice
+          source: MSRD の判定の芯
+          verified: confirmed
+        - element: profile
+          source: MSRD の能力値6種
+          verified: confirmed
+        - element: material
+          source: MSRD から起こした要約
+          verified: confirmed
+        - element: progression
+          source: 3.5 と同じ式に寄せた CFW の自前値
+          verified: estimate
+    - id: blackflag
+      name: ブラックフラッグ系（5版系の変種）
+      license: ORC
+      dice:
+        formula: 1d20
+        target_type: at_least
+        tiers:
+          easy: 10
+          normal: 15
+          hard: 20
+      stats_profile:
+        - key: str
+          label: 筋力
+          initial: 10
+          min: 1
+          max: 30
+        - key: dex
+          label: 敏捷
+          initial: 10
+          min: 1
+          max: 30
+        - key: con
+          label: 耐久
+          initial: 10
+          min: 1
+          max: 30
+        - key: int
+          label: 知力
+          initial: 10
+          min: 1
+          max: 30
+        - key: wis
+          label: 判断力
+          initial: 10
+          min: 1
+          max: 30
+        - key: cha
+          label: 魅力
+          initial: 10
+          min: 1
+          max: 30
+      skills_vocab:
+        - 運動
+        - 曲芸
+        - 隠密
+        - 捜査
+        - 知覚
+        - 説得
+        - 威圧
+        - 欺瞞
+        - 治療
+        - 生存
+        - 歴史
+        - 魔法学
+      progression: true
+      excluded: Kobold Press の設定・固有名は Reserved Material で対象外。
+      provenance:
+        - element: dice
+          source: Black Flag Reference Document の判定の芯
+          verified: confirmed
+        - element: profile
+          source: 同 SRD の能力値6種
+          verified: confirmed
+        - element: material
+          source: 同 SRD から起こした要約
+          verified: confirmed
+        - element: progression
+          source: CFW の自前値
+          verified: estimate
+    - id: starfinder2
+      name: スターファインダー2版系（SF）
+      license: ORC
+      dice:
+        formula: 1d20
+        target_type: at_least
+        tiers:
+          easy: 10
+          normal: 15
+          hard: 20
+      stats_profile:
+        - key: str
+          label: 筋力
+          initial: 10
+          min: 1
+          max: 30
+        - key: dex
+          label: 敏捷
+          initial: 10
+          min: 1
+          max: 30
+        - key: con
+          label: 耐久
+          initial: 10
+          min: 1
+          max: 30
+        - key: int
+          label: 知力
+          initial: 10
+          min: 1
+          max: 30
+        - key: wis
+          label: 判断力
+          initial: 10
+          min: 1
+          max: 30
+        - key: cha
+          label: 魅力
+          initial: 10
+          min: 1
+          max: 30
+      skills_vocab:
+        - 操縦
+        - 工学
+        - コンピュータ
+        - 科学
+        - 医学
+        - 交渉
+        - 隠密
+        - 知覚
+      progression: true
+      excluded: 設定・固有名詞は Reserved Material で対象外。
+      provenance:
+        - element: dice
+          source: PF2 と完全互換の骨格（調査3で確認）
+          verified: confirmed
+        - element: profile
+          source: 能力値6種
+          verified: confirmed
+        - element: material
+          source: 骨格の要約
+          verified: estimate
+        - element: progression
+          source: PF2 に寄せた CFW の数え方
+          verified: estimate
+    - id: brp
+      name: BRP パーセンタイル
+      license: ORC
+      dice:
+        formula: 1d100
+        target_type: at_most
+      stats_profile:
+        - key: spot
+          label: 観察
+          initial: 55
+          min: 1
+          max: 99
+        - key: listen
+          label: 聞き取り
+          initial: 45
+          min: 1
+          max: 99
+        - key: stealth
+          label: 隠密
+          initial: 40
+          min: 1
+          max: 99
+        - key: firstaid
+          label: 治療
+          initial: 30
+          min: 1
+          max: 99
+        - key: persuade
+          label: 交渉
+          initial: 35
+          min: 1
+          max: 99
+        - key: research
+          label: 調査
+          initial: 50
+          min: 1
+          max: 99
+        - key: insight
+          label: 洞察
+          initial: 40
+          min: 1
+          max: 99
+        - key: dodge
+          label: 回避
+          initial: 35
+          min: 1
+          max: 99
+      skills_vocab:
+        - 観察
+        - 聞き取り
+        - 隠密
+        - 治療
+        - 交渉
+        - 調査
+        - 洞察
+        - 回避
+        - 知識
+        - 工作
+      progression: false
+      excluded: クトゥルフ神話まわりの商標・固有名は Product Identity で対象外。正気度の仕組みが UGE に含まれるかは未確認なので、世界の数値で自作する。
+      provenance:
+        - element: dice
+          source: UGE のパーセンタイル判定（技能値以下）
+          verified: confirmed
+        - element: profile
+          source: UGE の技能群から起こした型紙
+          verified: confirmed
+        - element: material
+          source: UGE から起こした要約
+          verified: confirmed
+    - id: mythras
+      name: ミスラス・インペラティブ系パーセンタイル
+      license: ORC
+      dice:
+        formula: 1d100
+        target_type: at_most
+      stats_profile:
+        - key: perception
+          label: 観察
+          initial: 50
+          min: 1
+          max: 99
+        - key: stealth
+          label: 隠密
+          initial: 40
+          min: 1
+          max: 99
+        - key: firstaid
+          label: 治療
+          initial: 30
+          min: 1
+          max: 99
+        - key: influence
+          label: 影響
+          initial: 40
+          min: 1
+          max: 99
+        - key: insight
+          label: 洞察
+          initial: 45
+          min: 1
+          max: 99
+        - key: willpower
+          label: 意志
+          initial: 50
+          min: 1
+          max: 99
+        - key: athletics
+          label: 運動
+          initial: 40
+          min: 1
+          max: 99
+        - key: evade
+          label: 回避
+          initial: 35
+          min: 1
+          max: 99
+      skills_vocab:
+        - 観察
+        - 隠密
+        - 治療
+        - 影響
+        - 洞察
+        - 意志
+        - 運動
+        - 回避
+        - 航海
+        - 騎乗
+      progression: false
+      excluded: フル版 Mythras 本体の素材は Reserved Material（別ライセンス）。使うのは Imperative の範囲だけ。
+      provenance:
+        - element: dice
+          source: Mythras Imperative SRD のパーセンタイル判定
+          verified: confirmed
+        - element: profile
+          source: 同 SRD の技能群
+          verified: confirmed
+        - element: material
+          source: 同 SRD から起こした要約。難しさの倍率→加減への写像は CFW の翻案
+          verified: estimate
+    - id: openquest
+      name: オープンクエスト系パーセンタイル
+      license: CC-BY 4.0
+      dice:
+        formula: 1d100
+        target_type: at_most
+      stats_profile:
+        - key: perception
+          label: 観察
+          initial: 50
+          min: 1
+          max: 99
+        - key: stealth
+          label: 隠密
+          initial: 40
+          min: 1
+          max: 99
+        - key: healing
+          label: 治療
+          initial: 30
+          min: 1
+          max: 99
+        - key: persuade
+          label: 交渉
+          initial: 35
+          min: 1
+          max: 99
+        - key: knowledge
+          label: 知識
+          initial: 45
+          min: 1
+          max: 99
+        - key: athletics
+          label: 運動
+          initial: 40
+          min: 1
+          max: 99
+      skills_vocab:
+        - 観察
+        - 隠密
+        - 治療
+        - 交渉
+        - 知識
+        - 運動
+        - 工作
+        - 追跡
+      progression: false
+      excluded: 「OpenQuest」の商標は帰属文以外では使わない。
+      provenance:
+        - element: dice
+          source: OpenQuest SRD のパーセンタイル判定
+          verified: confirmed
+        - element: profile
+          source: 同 SRD の技能群
+          verified: confirmed
+        - element: material
+          source: 同 SRD から起こした要約
+          verified: confirmed
+    - id: questworlds
+      name: クエストワールズ系（物語型の対決）
+      license: ORC
+      dice:
+        formula: 1d20
+        target_type: at_most
+      stats_profile:
+        - key: sword
+          label: 剣術
+          initial: 13
+          min: 1
+          max: 20
+        - key: lore
+          label: 知識
+          initial: 13
+          min: 1
+          max: 20
+        - key: talk
+          label: 交渉
+          initial: 13
+          min: 1
+          max: 20
+        - key: explore
+          label: 探索
+          initial: 13
+          min: 1
+          max: 20
+      skills_vocab:
+        - 剣術
+        - 知識
+        - 交渉
+        - 探索
+        - 共同体の絆
+        - 神話の理解
+      progression: false
+      excluded: グローランサ／クトゥルフ神話（公有部分も含む）／アーサー王物語は、この素材の利用内では禁止。
+      provenance:
+        - element: dice
+          source: QuestWorlds SRD 0.97 の対決解決（d20・値以下）
+          verified: confirmed
+        - element: profile
+          source: 能力の値の物差し（13〜20）に寄せた型紙
+          verified: estimate
+        - element: material
+          source: SRD から起こした要約
+          verified: confirmed
+    - id: fate
+      name: Fate 系（物語型）
+      license: CC-BY 3.0
+      dice:
+        formula: 4dF
+        target_type: at_least
+        tiers:
+          easy: -1
+          normal: 0
+          hard: 2
+      stats_profile:
+        - key: careful
+          label: 慎重
+          initial: 1
+          min: 0
+          max: 4
+        - key: bold
+          label: 大胆
+          initial: 1
+          min: 0
+          max: 4
+        - key: flashy
+          label: 華麗
+          initial: 1
+          min: 0
+          max: 4
+        - key: forceful
+          label: 力強い
+          initial: 1
+          min: 0
+          max: 4
+        - key: quick
+          label: 素早い
+          initial: 1
+          min: 0
+          max: 4
+        - key: sneaky
+          label: 狡猾
+          initial: 1
+          min: 0
+          max: 4
+      skills_vocab:
+        - 慎重に
+        - 大胆に
+        - 華麗に
+        - 力強く
+        - 素早く
+        - 狡猾に
+      progression: false
+      excluded: 「Fate」の名は帰属文の形でのみ使う。
+      provenance:
+        - element: dice
+          source: Fate Core SRD の 4dF と段階の考え方
+          verified: confirmed
+        - element: profile
+          source: Fate Accelerated のアプローチ6種
+          verified: confirmed
+        - element: material
+          source: SRD から起こした要約
+          verified: confirmed
+
+## systems_note
+TRPG システムモジュールで使えるシステムの一覧（登録簿が正）。provenance の verified が estimate の要素は、CFW への写像が目安である印（作者・運営向け）
+
+（このページは宣言カタログの分割版の1つです。索引: https://play.createfreeworld.com/for-ai/modules ／ 全文（1ページ）: https://play.createfreeworld.com/for-ai/modules/all
+次に読むページ: https://play.createfreeworld.com/for-ai/modules/systems-2）

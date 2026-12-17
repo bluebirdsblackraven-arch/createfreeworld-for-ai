@@ -1,0 +1,680 @@
+# 宣言カタログ（Create Free World）— ジャンル別キット
+
+宣言カタログの分割版（ジャンル別キット）です。仕組みのキット（ジャンル別の型）を載せています。キットが使うモジュールの宣言の形は、中核モジュールのページにあります。
+
+## kits
+- id: kit_academy
+  title: 学園の約束と恋の仕組み
+  stats:
+    - 元気
+    - 成績
+    - クラスでの居場所
+    - 写真部の部員
+    - 玲との距離
+    - 悠との距離
+    - 紫苑との距離
+    - 日数
+    - 夏休みまでの日数
+  has_deadline: true
+  stat_keys:
+    - hp
+    - grades
+    - friends
+    - members
+    - heart_rei
+    - heart_yuu
+    - heart_shion
+    - day
+    - summer_days
+  clock: day
+  calendar:
+    months:
+      - name: 4月
+        days: 30
+      - name: 5月
+        days: 31
+      - name: 6月
+        days: 30
+      - name: 7月
+        days: 31
+      - name: 8月
+        days: 31
+      - name: 9月
+        days: 30
+      - name: 10月
+        days: 31
+      - name: 11月
+        days: 30
+      - name: 12月
+        days: 31
+      - name: 1月
+        days: 31
+      - name: 2月
+        days: 28
+      - name: 3月
+        days: 31
+    weekdays:
+      - 月
+      - 火
+      - 水
+      - 木
+      - 金
+      - 土
+      - 日
+    start:
+      year: 1
+      month: 1
+      day: 1
+  threshold:
+    - stat: friends
+      stages:
+        - at_least: 0
+          name: まだ馴染めていない
+        - at_least: 30
+          name: 顔見知りができた
+        - at_least: 60
+          name: クラスの一員
+        - at_least: 85
+          name: 人気者
+  growth:
+    - stat: grades
+      xp_per_level: 5
+      step: 1
+- id: kit_bakery
+  title: 小さな店の経営の仕組み
+  stats:
+    - 体力
+    - 店の資金
+    - パンの腕
+    - 町の評判
+    - 日数
+    - 家賃の更新までの日数
+  has_deadline: true
+  stat_keys:
+    - hp
+    - money
+    - skill
+    - regard
+    - day
+    - rent_days
+  clock: day
+  threshold:
+    - stat: regard
+      stages:
+        - at_least: 0
+          name: 知る人ぞ知る店
+        - at_least: 40
+          name: 町の評判の店
+        - at_least: 70
+          name: 町の名物店
+        - at_least: 90
+          name: 行列のできる店
+  craft:
+    recipes:
+      - name: 看板の塩パンを焼く
+        needs:
+          - 小麦粉
+          - 塩
+        days: 1
+        gives: 塩パン
+      - name: メロンパンを焼く
+        needs:
+          - 小麦粉
+          - 砂糖
+        days: 1
+        gives: メロンパン
+      - name: ジャムパンを焼く
+        needs:
+          - 小麦粉
+          - ジャム
+        days: 1
+        gives: ジャムパン
+  growth:
+    - stat: skill
+      xp_per_level: 5
+      step: 1
+- id: kit_court_romance
+  title: 恋と選択（求婚者ごとの好感度）の仕組み
+  stats:
+    - 体力
+    - 宮廷の評判
+    - カイルの好感度
+    - セスの好感度
+    - アレンの好感度
+    - 日数
+    - 彗星祭までの日数
+  has_deadline: true
+  stat_keys:
+    - hp
+    - favor
+    - love_kyle
+    - love_seth
+    - love_aren
+    - day
+    - fest_days
+  clock: day
+  threshold:
+    - stat: favor
+      stages:
+        - at_least: 0
+          name: 楽士の一人
+        - at_least: 40
+          name: 一目置かれる存在
+        - at_least: 70
+          name: 宮廷の寵児
+  flags:
+    - name: カイルと心が通った
+      set_when:
+        stat: love_kyle
+        at_least: 80
+    - name: セスと心が通った
+      set_when:
+        stat: love_seth
+        at_least: 80
+    - name: アレンと心が通った
+      set_when:
+        stat: love_aren
+        at_least: 80
+  table:
+    tables:
+      - name: 宮廷の噂
+        trigger: manual
+        entries:
+          - text: 竪琴の音色が王妃の耳にも届いたという噂が、宮廷に流れた
+            weight: 2
+            effects:
+              - stat: favor
+                delta: 5
+          - text: 王子が舞踏会の相手に、無名の楽士を望んだという噂が立った
+            weight: 1
+            effects:
+              - stat: love_kyle
+                delta: 5
+          - text: 策士が、あなたの演奏会の日程を密かに確かめていたらしい
+            weight: 1
+            effects:
+              - stat: love_seth
+                delta: 5
+          - text: 近衛騎士が訓練場で、あなたの曲を口ずさんでいたという話が伝わった
+            weight: 1
+            effects:
+              - stat: love_aren
+                delta: 5
+          - text: 宮廷の隅で、あなたの出自を訝しむ声が上がった
+            weight: 1
+            effects:
+              - stat: favor
+                delta: -5
+- id: kit_fog_mansion
+  title: 閉ざされた館の推理の仕組み
+  stats:
+    - 体力
+    - 手がかり
+    - あなたへの疑い
+    - 館の落ち着き
+    - 日数
+    - 迎えの船までの日数
+  has_deadline: true
+  stat_keys:
+    - hp
+    - clues
+    - suspicion
+    - calm
+    - day
+    - boat_days
+  clock: day
+  threshold:
+    - stat: suspicion
+      stages:
+        - at_least: 0
+          name: 静観
+        - at_least: 40
+          name: 注視
+        - at_least: 70
+          name: 容疑者扱い
+  table:
+    tables:
+      - name: 館のざわめき
+        trigger: daily
+        entries:
+          - text: 夜のあいだに、廊下の遠くで小さな物音がした
+            weight: 2
+            effects:
+              - stat: calm
+                delta: -3
+          - text: 朝の光の中で、館の空気が少しだけ和らいだ
+            weight: 2
+            effects:
+              - stat: calm
+                delta: 3
+          - text: 誰かが、昨夜の出来事を小声で噂し合っている
+            weight: 2
+            effects:
+              - stat: suspicion
+                delta: 3
+          - text: 窓の外では霧が濃くなり、島の輪郭が消えていく
+            weight: 2
+          - text: 食器の触れ合う音と一緒に、穏やかな朝食の時間が流れた
+            weight: 1
+            effects:
+              - stat: calm
+                delta: 2
+          - text: 館のどこかで、古い時計の鐘が狂った時刻を打った
+            weight: 1
+            effects:
+              - stat: suspicion
+                delta: 2
+  draw:
+    cards:
+      - name: 濡れた足跡
+        count: 1
+      - name: 折れた鍵
+        count: 1
+      - name: 古い写真の裏の走り書き
+        count: 1
+      - name: ほつれた糸
+        count: 1
+      - name: 空の薬瓶
+        count: 1
+      - name: 指紋の残るグラス
+        count: 1
+      - name: 破れた手紙
+        count: 1
+      - name: 止まった懐中時計
+        count: 1
+    reshuffle: false
+- id: kit_guild
+  title: 依頼と成り上がりの仕組み
+  stats:
+    - 体力
+    - 所持金
+    - 名声
+    - 仲間との絆
+    - 日数
+    - 依頼の残り日数
+  has_deadline: true
+  stat_keys:
+    - hp
+    - coins
+    - fame
+    - bond
+    - day
+    - quest_days
+  clock: day
+  table:
+    tables:
+      - name: 街道の出来事
+        trigger: daily
+        entries:
+          - text: 街道で旅の商人とすれ違い、道中の噂を聞いた
+            weight: 2
+          - text: 野犬の群れに追われ、危うく荷物を落とすところだった
+            weight: 1
+            effects:
+              - stat: hp
+                delta: -5
+          - text: 山道で薬草の群生を見つけた。摘んで売れば小銭になりそうだ
+            weight: 1
+            effects:
+              - stat: coins
+                delta: 5
+          - text: 吟遊詩人が、駆け出しの冒険者の歌を歌っていた
+            weight: 1
+            effects:
+              - stat: fame
+                delta: 3
+          - text: 崩れた橋を回り道して、余計に疲れた
+            weight: 1
+            effects:
+              - stat: hp
+                delta: -5
+          - text: 道端の祠に、誰かの供えた花が新しかった
+            weight: 2
+  wound:
+    stat: hp
+    on_drop: 10
+    kinds:
+      - name: 軽傷
+        from: 10
+        days:
+          - 2
+          - 4
+      - name: 重傷
+        from: 25
+        days:
+          - 5
+          - 10
+  shopstock:
+    period_days: 7
+    items:
+      - name: 薬草
+        stock: 5
+        restock: 2
+      - name: 解毒草
+        stock: 3
+        restock: 1
+      - name: 携帯食
+        stock: 8
+        restock: 3
+- id: kit_idol
+  title: 仲間と目指すステージの仕組み
+  stats:
+    - 体力
+    - パフォーマンス
+    - ファン
+    - 三人の絆
+    - 活動資金
+    - 日数
+    - 予選までの日数
+  has_deadline: true
+  stat_keys:
+    - hp
+    - skill
+    - fans
+    - bond
+    - money
+    - day
+    - fes_days
+  clock: day
+  threshold:
+    - stat: fans
+      stages:
+        - at_least: 0
+          name: 駆け出し
+        - at_least: 100
+          name: 顔を覚えられた三人組
+        - at_least: 300
+          name: 注目のグループ
+        - at_least: 1000
+          name: 人気グループ
+  table:
+    tables:
+      - name: 界隈の噂
+        trigger: manual
+        entries:
+          - text: 動画サイトで、三人の路上ライブが話題になっている
+            weight: 2
+            effects:
+              - stat: fans
+                delta: 30
+          - text: メンバーの仲の良さが、ファンの間で評判になっている
+            weight: 1
+            effects:
+              - stat: bond
+                delta: 5
+          - text: 熱心なファンが、駅前に応援の広告を出したという話が届いた
+            weight: 1
+            effects:
+              - stat: fans
+                delta: 50
+          - text: 三人の不仲説が、小さなゴシップ誌に載った
+            weight: 1
+            effects:
+              - stat: bond
+                delta: -5
+  growth:
+    - stat: skill
+      xp_per_level: 5
+      step: 1
+- id: kit_isekai_slowlife
+  title: 異世界ののんびり暮らしの仕組み
+  stats:
+    - 体力
+    - 魔力
+    - 暮らしの充実
+    - 村との仲
+    - 銅貨
+    - 日数
+    - 収穫祭までの日数
+  has_deadline: true
+  stat_keys:
+    - hp
+    - mana
+    - home
+    - village
+    - coins
+    - day
+    - fest_days
+  clock: day
+  season:
+    seasons:
+      - name: 春
+        days: 30
+      - name: 夏
+        days: 30
+      - name: 秋
+        days: 30
+      - name: 冬
+        days: 30
+    offset: 0
+    effects:
+      冬:
+        - stat: hp
+          delta: -5
+  weather:
+    kinds:
+      - name: 晴れ
+        weight: 3
+      - name: 曇り
+        weight: 2
+      - name: 雨
+        weight: 1
+  craft:
+    recipes:
+      - name: 田舎パンを焼く
+        needs:
+          - 小麦
+        days: 1
+        gives: 田舎パン
+      - name: 野菜スープを煮る
+        needs:
+          - 野菜
+        days: 1
+        gives: 野菜スープ
+      - name: 干し肉を作る
+        needs:
+          - 肉
+        days: 2
+        gives: 干し肉
+- id: kit_snow_village
+  title: 限られた物で生き延びるの仕組み
+  stats:
+    - 体力
+    - 村の食料
+    - 薪
+    - 村の結束
+    - 日数
+    - 雪解けまでの日数
+  has_deadline: true
+  stat_keys:
+    - hp
+    - food
+    - firewood
+    - unity
+    - day
+    - thaw_days
+  clock: day
+  weather:
+    kinds:
+      - name: 雪
+        weight: 3
+      - name: 晴れ
+        weight: 2
+      - name: 吹雪
+        weight: 1
+  threshold:
+    - stat: unity
+      stages:
+        - at_least: 0
+          name: ぎくしゃくした空気
+        - at_least: 40
+          name: まとまり始めた村
+        - at_least: 70
+          name: 一丸となった村
+  decay:
+    - stat: food
+      amount: 1
+      event: 村の食料が尽きた。飢えが、村の空気を重くする。
+    - stat: firewood
+      amount: 1
+      event: 薪が尽きた。炉の火が、小さくなっていく。
+- id: kit_young_queen
+  title: 国の舵取りと外交の仕組み
+  stats:
+    - 国庫
+    - 民の支持
+    - 軍の力
+    - 宮廷の結束
+    - 北の帝国との関係
+    - 南の王国との関係
+    - 治世の月
+  has_deadline: false
+  stat_keys:
+    - treasury
+    - people
+    - army
+    - court
+    - envoy_north
+    - envoy_south
+    - month
+  clock: month
+  threshold:
+    - stat: people
+      stages:
+        - at_least: 0
+          name: 揺れる支持
+        - at_least: 50
+          name: 安定した支持
+        - at_least: 75
+          name: 厚い支持
+        - at_least: 90
+          name: 熱狂的な支持
+  factionsim:
+    period_days: 3
+    factions:
+      - name: 北の帝国
+        values:
+          力: 65
+          財力: 80
+      - name: 南の王国
+        values:
+          力: 45
+          財力: 60
+      - name: 海の自由都市
+        values:
+          力: 30
+          財力: 70
+    drift:
+      - faction: 北の帝国
+        key: 力
+        delta: 2
+    contests:
+      - a: 北の帝国
+        b: 南の王国
+        key: 力
+        gain: 4
+      - a: 南の王国
+        b: 海の自由都市
+        key: 財力
+        gain: 3
+- id: kit_madamisu
+  title: マダミス（全員の秘密と告発）の仕組み
+  stats:
+    - 体力
+    - 手がかり
+    - あなたへの疑い
+    - 皆の落ち着き
+    - 日数
+    - 警察の到着までの日数
+  has_deadline: true
+  stat_keys:
+    - hp
+    - clues
+    - suspicion
+    - calm
+    - day
+    - police_days
+  clock: day
+  schedule:
+    events:
+      - day: 2
+        name: 議論の時
+        text: 二日目になった。全員が集まり、事件の夜の出来事を話し合う時間だ。互いの証言を突き合わせ、食い違いを探すこと。
+      - day: 3
+        name: 告発の時
+        text: 三日目になった。警察の到着は明日の朝。今夜、全員の前で犯人を指名しなければならない。
+  threshold:
+    - stages:
+        - at_least: 0
+          name: 静観
+        - at_least: 40
+          name: 注視
+        - at_least: 70
+          name: 容疑者扱い
+      stat: suspicion
+  flags:
+    - name: 議論の時
+      set_when:
+        at_least: 2
+        stat: day
+    - name: 告発の時
+      set_when:
+        at_least: 3
+        stat: day
+  table:
+    tables:
+      - entries:
+          - effects:
+              - delta: -3
+                stat: calm
+            text: 夜のあいだに、廊下の遠くで小さな物音がした
+            weight: 2
+          - effects:
+              - delta: 3
+                stat: calm
+            text: 朝の光の中で、空気が少しだけ和らいだ
+            weight: 2
+          - effects:
+              - delta: 3
+                stat: suspicion
+            text: 誰かが、事件の夜の出来事を小声で噂し合っている
+            weight: 2
+          - text: 外では天気が荒れ、閉ざされた場所の輪郭が消えていく
+            weight: 2
+          - effects:
+              - delta: 2
+                stat: calm
+            text: 食器の触れ合う音と一緒に、穏やかな食事の時間が流れた
+            weight: 1
+          - effects:
+              - delta: 2
+                stat: suspicion
+            text: どこかで、古い時計の鐘が狂った時刻を打った
+            weight: 1
+        name: 閉ざされた場所のざわめき
+        trigger: daily
+  draw:
+    cards:
+      - count: 1
+        name: 空の薬瓶
+      - count: 1
+        name: 濡れた足跡
+      - count: 1
+        name: 書きかけの手紙
+      - count: 1
+        name: 止まった時計
+      - count: 1
+        name: 鍵のかかった小箱
+      - count: 1
+        name: ほつれた糸
+      - count: 1
+        name: 指紋の残るグラス
+      - count: 1
+        name: 破れた写真
+    reshuffle: false
+
+## kits_note
+仕組みのキットは、編集画面と共通の「型」の目録。外部AIは、キットの数値の並びと宣言を下書きに写すことで、同じ出発点から作れる
+
+（このページは宣言カタログの分割版の1つです。索引: https://play.createfreeworld.com/for-ai/modules ／ 全文（1ページ）: https://play.createfreeworld.com/for-ai/modules/all
+これが分割版の最後のページです）

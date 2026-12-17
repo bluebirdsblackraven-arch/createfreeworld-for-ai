@@ -1,0 +1,367 @@
+# 道具カタログ（Create Free World）
+
+外部AI向けの道具カタログです。MCP の道具一覧と同じ中身を、文章の形で出したものです。
+
+## tools
+- name: list_drafts
+  description: 自分の下書きワールドの一覧（id・名前・一言紹介・公開中かどうか・保存した時刻）。中身は出さない。
+  inputSchema:
+    type: object
+    properties: {}
+    additionalProperties: false
+  annotations:
+    readOnlyHint: true
+- name: get_draft
+  description: 自分の下書きを1つ読む。raw（作者の入力そのまま）と world（補完して動く形にしたもの）、filled（補完で埋めた欄）、fixed（補完で直したこと）、saved（保存の時刻。update_draft の if_saved に渡せる）を返す。全体像を一覧で掴むには get_overview が向きます（続きを直す前の把握に）。
+  inputSchema:
+    type: object
+    properties:
+      world_id:
+        type: string
+        description: 下書きの id
+    required:
+      - world_id
+    additionalProperties: false
+  annotations:
+    readOnlyHint: true
+- name: get_overview
+  description: 自分の下書きの見取り図を読む：物語（舞台・立場・目標・目的・山場・結末）／登場人物（肖像の参照つきの名簿）／場所／数値／道具（宣言したアプリとモジュール）／そのほか（勢力・脅威・タブ・実績・名前表）を、区画の一覧の形で返す。編集画面の見取り図と同じ要約の作法。既存の下書きを理解して続きを直す時の、最初の取得に向きます。
+  inputSchema:
+    type: object
+    properties:
+      world_id:
+        type: string
+        description: 下書きの id
+    required:
+      - world_id
+    additionalProperties: false
+  annotations:
+    readOnlyHint: true
+- name: describe_modules
+  description: 宣言カタログ：このプラットフォームで宣言できるモジュール（ダイス等）と世界内アプリ（新聞・世論・地図・帳簿・連絡）の一覧と、各宣言の正確な形、流儀のプリセット、仕組みのキット（ジャンル別の型）の目録を返す。宣言を書く前に、語彙を知るための道具。返るのは台帳の実物（実装済みの物だけ）です。
+  inputSchema:
+    type: object
+    properties: {}
+    additionalProperties: false
+  annotations:
+    readOnlyHint: true
+- name: list_materials
+  description: 素材カタログ：素材の棚の目録（顔の在庫の一覧＝id・絵のURL・系統・役柄と、雛形・人物と舞台のセット・仕組みのキットの id）と、登場人物の肖像（portrait）の参照の形を返す。ここは参照までで、肖像の割り当ての変更は編集画面で行います。
+  inputSchema:
+    type: object
+    properties: {}
+    additionalProperties: false
+  annotations:
+    readOnlyHint: true
+- name: generate_draft
+  description: 一括生成：短い指示（作りたい世界の方向）と材料から、CFW 側のAIが下書き一式（舞台・立場・一言紹介・山場・設定文・数値・登場人物・場所・目的・結末など、材料に無い欄）を作って、新しい下書きとして保存する。材料（world の断片）に書かれている欄は上書きしない。kit に仕組みのキットの id（describe_modules の目録）を渡すと、その数値と宣言が土台になる。生成の消費は、画面の生成と同じ物差しで、鍵の持ち主＝作者のアカウントに付く（無料の優先順も同じ）。生成は下書き止まりで、公開はされない。あなた自身が全構成を書ける場合は、create_draft の方が消費が付きません。ポイントを使うので、使う前に鍵の持ち主に確かめること。
+  inputSchema:
+    type: object
+    properties:
+      instruction:
+        type: string
+        description: 作りたい世界の方向（短い文。例：戦国時代の小国。周辺に3つの勢力があり、それぞれ別の思惑を持っている）
+      world:
+        type: object
+        description: ワールドの下書き（作者の入力の形）。欄は全部任意で、欠けた欄は読む時に補完されます。欄の名前は英字の名前で書きます（日本語の名前・別名でも受けます）。欄：name（名前）／tagline（一言紹介）／setting（舞台）／player_role（プレイヤーの立場）／stats（数値：key・label・initial・min・max・max_delta・unit・group・gauge）／characters（登場人物：name・personality・relation・id・role・persona・greeting・avatar_emoji・portrait・standing・appearance・examples・secret・culprit・spotlight・char_ref・beh_principle・beh_goal・beh_desire・beh_fear・beh_weakness・beh_belief・beh_secret・beh_habits・beh_initiative・beh_cooperation・beh_conflict・beh_betrayal・beh_change・core_fixed・core_adaptable）／places（場所：name・note）／goal（目標）／first_climax（最初の山場）／objectives（目的：id・text・stat_at_least）／rules_text（設定文）／glossary（名前表：term・note）／factions（勢力：name・aim・relations）／threats（脅威：name・strength・appears）／panels（状態の区切り：title・stats）／tabs（特設タブ：key・title・stats）／achievements（実績：id・title・note・objective・stat・at_least・turns・ending）／world_motion（世界の動き）／arcs（流れ：title・goal）／voice_samples（口調の見本）／details（細部の設定）／truth（真相）／canon（正史）／timeline（時系列：when・who・what）／clock（時の進み）／links（数値の結びつき：from・to・ratio・on_floor・until・resolve）／ending（結末：enabled・win・lose・win_when・lose_when・turn_limit・image）／heal（全回復：enabled・stat・cost）／score_stats（点数の数値：stat・target）／advisor_presets（相談役の質問の型：label・prompt）／memory_docs（覚えておく文書：title・text）／story_cards（設定カード：title・keywords・text）／genres（ジャンル）／cover（表紙の字）／content_tags（内容の目安）／tags（タグ）／art（表紙の絵）／movie（紹介の動画）／dice（ダイス）／system（TRPGシステム）／apps（世界内アプリ）／kind（種類）／greeting（挨拶）／opening（オープニング）／opening_moves（最初の場面の一手）／calendar（暦）／season（季節）／weather（天気）／schedule（予定表）／timer（期限）／threshold（段階名）／derived（複合ゲージ）／decay（減衰）／regen（回復）／flags（旗）／reputation（評判）／factionsim（勢力の動き）／table（出来事表）／draw（引き札）／craft（生産）／growth（成長）／wound（負傷）／shopstock（店の在庫）／routes（経路）／doom（終末時計）／evidence（証拠：name・kind・face・means・means_open・core・where・who・holder・count・for・present_flags）／cards（カード）／territory（領土）／dominion（支配）／src_lang（元の言語）／play_hints（遊び方の目安：goals・difficulty）／starts（始まり：id・label・summary・feel・base・role・tagline・setting・note・goal・first_climax・details・world_motion・stats・items・characters・places・glossary・factions・threats・arcs・voice_samples・advisor_presets・memory_docs・ending・floor・objectives）／stream_policy（配信の扱い）／cycle（周期）。kind に "character" を入れると、1 人のキャラクターと話す軽量ワールドになります（characters は 1 人、greeting が最初の言葉）。宣言（apps・dice・system と、暦・期限などのモジュール）の中の形は describe_modules で返します。秘密の欄（details・truth・canon・timeline・memory_docs・evidence）は、書いた本人のほかには出ません。数を書く欄には数だけを書きます（「2日」ではなく 2）。各欄の作法は https://play.createfreeworld.com/for-ai/fields にあります。 English: use the English field names above (Japanese names are also accepted); nothing is required; numbers must be plain numbers. Field guide: https://play.createfreeworld.com/for-ai/fields補足：characters の portrait は肖像の絵の名前（素材の参照は list_materials）、standing は立ち絵（全身の絵）の名前（生成は編集画面の道具だけ。既にある絵の名前は入れられる）、spotlight は true にした人物だけ、発言・登場の場面で絵が出る。examples は「あなた：…／{名前}：…」の掛け合いで、口調を決める主材料。apps は新聞・世論・地図・帳簿・連絡の宣言（label で表示名を変えられる。新聞だけは false で切れる）。dice は preset（sword_world／dnd／cthulhu）か、formula（XdY）と target。content_tags は 暴力・流血／ホラー・恐怖／大人の恋愛／重いテーマ から選ぶ。キャラクターのワールドの雛形は、接続ガイドにあります。
+        additionalProperties: true
+      kit:
+        type: string
+        description: 仕組みのキットの id（任意）
+      lang:
+        type: string
+        description: 作る言語（任意。ja／en／fr／zh／es／pt／zh-TW。作者が英語で頼んだ時は en。渡さなければ日本語）
+    required:
+      - instruction
+    additionalProperties: false
+  annotations:
+    readOnlyHint: false
+- name: get_player_view
+  description: 公開後の読み取り専用ビュー：自分のワールドが、利用者にどう見えているかを読む。中身は、名無しの利用者が見る詳しい画面（world_info）そのもの。まだ公開していないワールドは、公開の状態だけが返り、見え方（info）は付かない。読み取りだけで、公開の状態は変えられない。
+  inputSchema:
+    type: object
+    properties:
+      world_id:
+        type: string
+        description: 下書きの id
+    required:
+      - world_id
+    additionalProperties: false
+  annotations:
+    readOnlyHint: true
+- name: create_draft
+  description: 新しい下書きを作って保存する（編集画面の保存と同じ経路。補完は読む時にかかる）。返り値には、補完した形と診断（助言）が付く。公開はされない。欄の名前は、日本語の名前や別名でも受ける。読み替えた名前（renamed）と、知らない名前（unknown＝取り込まない・rows＝行の中で読まれない）は names で返る。 English: Japanese field names and listed aliases are accepted; `names` reports renamed and unknown names.
+  inputSchema:
+    type: object
+    properties:
+      world:
+        type: object
+        description: ワールドの下書き（作者の入力の形）。欄は全部任意で、欠けた欄は読む時に補完されます。欄の名前は英字の名前で書きます（日本語の名前・別名でも受けます）。欄：name（名前）／tagline（一言紹介）／setting（舞台）／player_role（プレイヤーの立場）／stats（数値：key・label・initial・min・max・max_delta・unit・group・gauge）／characters（登場人物：name・personality・relation・id・role・persona・greeting・avatar_emoji・portrait・standing・appearance・examples・secret・culprit・spotlight・char_ref・beh_principle・beh_goal・beh_desire・beh_fear・beh_weakness・beh_belief・beh_secret・beh_habits・beh_initiative・beh_cooperation・beh_conflict・beh_betrayal・beh_change・core_fixed・core_adaptable）／places（場所：name・note）／goal（目標）／first_climax（最初の山場）／objectives（目的：id・text・stat_at_least）／rules_text（設定文）／glossary（名前表：term・note）／factions（勢力：name・aim・relations）／threats（脅威：name・strength・appears）／panels（状態の区切り：title・stats）／tabs（特設タブ：key・title・stats）／achievements（実績：id・title・note・objective・stat・at_least・turns・ending）／world_motion（世界の動き）／arcs（流れ：title・goal）／voice_samples（口調の見本）／details（細部の設定）／truth（真相）／canon（正史）／timeline（時系列：when・who・what）／clock（時の進み）／links（数値の結びつき：from・to・ratio・on_floor・until・resolve）／ending（結末：enabled・win・lose・win_when・lose_when・turn_limit・image）／heal（全回復：enabled・stat・cost）／score_stats（点数の数値：stat・target）／advisor_presets（相談役の質問の型：label・prompt）／memory_docs（覚えておく文書：title・text）／story_cards（設定カード：title・keywords・text）／genres（ジャンル）／cover（表紙の字）／content_tags（内容の目安）／tags（タグ）／art（表紙の絵）／movie（紹介の動画）／dice（ダイス）／system（TRPGシステム）／apps（世界内アプリ）／kind（種類）／greeting（挨拶）／opening（オープニング）／opening_moves（最初の場面の一手）／calendar（暦）／season（季節）／weather（天気）／schedule（予定表）／timer（期限）／threshold（段階名）／derived（複合ゲージ）／decay（減衰）／regen（回復）／flags（旗）／reputation（評判）／factionsim（勢力の動き）／table（出来事表）／draw（引き札）／craft（生産）／growth（成長）／wound（負傷）／shopstock（店の在庫）／routes（経路）／doom（終末時計）／evidence（証拠：name・kind・face・means・means_open・core・where・who・holder・count・for・present_flags）／cards（カード）／territory（領土）／dominion（支配）／src_lang（元の言語）／play_hints（遊び方の目安：goals・difficulty）／starts（始まり：id・label・summary・feel・base・role・tagline・setting・note・goal・first_climax・details・world_motion・stats・items・characters・places・glossary・factions・threats・arcs・voice_samples・advisor_presets・memory_docs・ending・floor・objectives）／stream_policy（配信の扱い）／cycle（周期）。kind に "character" を入れると、1 人のキャラクターと話す軽量ワールドになります（characters は 1 人、greeting が最初の言葉）。宣言（apps・dice・system と、暦・期限などのモジュール）の中の形は describe_modules で返します。秘密の欄（details・truth・canon・timeline・memory_docs・evidence）は、書いた本人のほかには出ません。数を書く欄には数だけを書きます（「2日」ではなく 2）。各欄の作法は https://play.createfreeworld.com/for-ai/fields にあります。 English: use the English field names above (Japanese names are also accepted); nothing is required; numbers must be plain numbers. Field guide: https://play.createfreeworld.com/for-ai/fields補足：characters の portrait は肖像の絵の名前（素材の参照は list_materials）、standing は立ち絵（全身の絵）の名前（生成は編集画面の道具だけ。既にある絵の名前は入れられる）、spotlight は true にした人物だけ、発言・登場の場面で絵が出る。examples は「あなた：…／{名前}：…」の掛け合いで、口調を決める主材料。apps は新聞・世論・地図・帳簿・連絡の宣言（label で表示名を変えられる。新聞だけは false で切れる）。dice は preset（sword_world／dnd／cthulhu）か、formula（XdY）と target。content_tags は 暴力・流血／ホラー・恐怖／大人の恋愛／重いテーマ から選ぶ。キャラクターのワールドの雛形は、接続ガイドにあります。
+        additionalProperties: true
+    required:
+      - world
+    additionalProperties: false
+  annotations:
+    readOnlyHint: false
+- name: update_draft
+  description: 自分の下書きを直す。world に渡した欄だけを替え、渡さなかった欄は元のまま残る（保存は、編集画面の保存と同じ経路）。欄を消す時は、remove に欄の名前を並べる（null を渡しても消えない。null は、渡していないのと同じ）。並びの欄（characters・stats など）は、渡した並びが、その欄の全部になる（行を足す時も、今ある行を含めて渡す）。characters の行の id・portrait・standing は、書かなければ、同じ人物の今の値が残る。if_saved に、get_draft で読んだ時の saved を渡すと、その後にほかで保存されていた時は、保存せずに失敗を返す（読み直してから直す）。返り値には、補完した形と診断（助言）のほかに、変わった欄（changed）・消した欄（removed）・残した欄（kept）・新しい saved・読み替えた名前と知らない名前（names）が付く。公開中・リンク共有中の下書きを直すと、すぐには反映されず、本人の承認待ちになる（返り値は status=approval_pending で、approval_id が付く。本人がアプリの編集画面で内容を確認して承認した時だけ反映される。行方は get_edit_request で読める。承認の期限は24時間。期限を過ぎたら、もう一度 update_draft を送る）。 English: Updates only the fields you pass in `world`; fields you omit are kept. To delete a field, list its name in `remove` (null does not delete). A list field (characters, stats, ...) is replaced as a whole by the list you pass. Pass `if_saved` (the `saved` value from get_draft) to refuse the update if the draft was saved elsewhere in the meantime. The result lists `changed`, `removed`, `kept`, the new `saved` and `names` (renamed / unknown field names). For a published or link-shared world, the edit is NOT applied immediately: it becomes a pending edit request (status=approval_pending, with an approval_id) and is applied only when the owner approves it in the app. Poll its outcome with get_edit_request. Requests expire after 24 hours.
+  inputSchema:
+    type: object
+    properties:
+      world_id:
+        type: string
+        description: 下書きの id
+      world:
+        type: object
+        description: ワールドの下書き（作者の入力の形）。欄は全部任意で、欠けた欄は読む時に補完されます。欄の名前は英字の名前で書きます（日本語の名前・別名でも受けます）。欄：name（名前）／tagline（一言紹介）／setting（舞台）／player_role（プレイヤーの立場）／stats（数値：key・label・initial・min・max・max_delta・unit・group・gauge）／characters（登場人物：name・personality・relation・id・role・persona・greeting・avatar_emoji・portrait・standing・appearance・examples・secret・culprit・spotlight・char_ref・beh_principle・beh_goal・beh_desire・beh_fear・beh_weakness・beh_belief・beh_secret・beh_habits・beh_initiative・beh_cooperation・beh_conflict・beh_betrayal・beh_change・core_fixed・core_adaptable）／places（場所：name・note）／goal（目標）／first_climax（最初の山場）／objectives（目的：id・text・stat_at_least）／rules_text（設定文）／glossary（名前表：term・note）／factions（勢力：name・aim・relations）／threats（脅威：name・strength・appears）／panels（状態の区切り：title・stats）／tabs（特設タブ：key・title・stats）／achievements（実績：id・title・note・objective・stat・at_least・turns・ending）／world_motion（世界の動き）／arcs（流れ：title・goal）／voice_samples（口調の見本）／details（細部の設定）／truth（真相）／canon（正史）／timeline（時系列：when・who・what）／clock（時の進み）／links（数値の結びつき：from・to・ratio・on_floor・until・resolve）／ending（結末：enabled・win・lose・win_when・lose_when・turn_limit・image）／heal（全回復：enabled・stat・cost）／score_stats（点数の数値：stat・target）／advisor_presets（相談役の質問の型：label・prompt）／memory_docs（覚えておく文書：title・text）／story_cards（設定カード：title・keywords・text）／genres（ジャンル）／cover（表紙の字）／content_tags（内容の目安）／tags（タグ）／art（表紙の絵）／movie（紹介の動画）／dice（ダイス）／system（TRPGシステム）／apps（世界内アプリ）／kind（種類）／greeting（挨拶）／opening（オープニング）／opening_moves（最初の場面の一手）／calendar（暦）／season（季節）／weather（天気）／schedule（予定表）／timer（期限）／threshold（段階名）／derived（複合ゲージ）／decay（減衰）／regen（回復）／flags（旗）／reputation（評判）／factionsim（勢力の動き）／table（出来事表）／draw（引き札）／craft（生産）／growth（成長）／wound（負傷）／shopstock（店の在庫）／routes（経路）／doom（終末時計）／evidence（証拠：name・kind・face・means・means_open・core・where・who・holder・count・for・present_flags）／cards（カード）／territory（領土）／dominion（支配）／src_lang（元の言語）／play_hints（遊び方の目安：goals・difficulty）／starts（始まり：id・label・summary・feel・base・role・tagline・setting・note・goal・first_climax・details・world_motion・stats・items・characters・places・glossary・factions・threats・arcs・voice_samples・advisor_presets・memory_docs・ending・floor・objectives）／stream_policy（配信の扱い）／cycle（周期）。kind に "character" を入れると、1 人のキャラクターと話す軽量ワールドになります（characters は 1 人、greeting が最初の言葉）。宣言（apps・dice・system と、暦・期限などのモジュール）の中の形は describe_modules で返します。秘密の欄（details・truth・canon・timeline・memory_docs・evidence）は、書いた本人のほかには出ません。数を書く欄には数だけを書きます（「2日」ではなく 2）。各欄の作法は https://play.createfreeworld.com/for-ai/fields にあります。 English: use the English field names above (Japanese names are also accepted); nothing is required; numbers must be plain numbers. Field guide: https://play.createfreeworld.com/for-ai/fields補足：characters の portrait は肖像の絵の名前（素材の参照は list_materials）、standing は立ち絵（全身の絵）の名前（生成は編集画面の道具だけ。既にある絵の名前は入れられる）、spotlight は true にした人物だけ、発言・登場の場面で絵が出る。examples は「あなた：…／{名前}：…」の掛け合いで、口調を決める主材料。apps は新聞・世論・地図・帳簿・連絡の宣言（label で表示名を変えられる。新聞だけは false で切れる）。dice は preset（sword_world／dnd／cthulhu）か、formula（XdY）と target。content_tags は 暴力・流血／ホラー・恐怖／大人の恋愛／重いテーマ から選ぶ。キャラクターのワールドの雛形は、接続ガイドにあります。
+        additionalProperties: true
+      remove:
+        type: array
+        items:
+          type: string
+        description: 消す欄の名前（任意。例：["dice", "truth"]）。ここに書いた欄だけが消える
+      if_saved:
+        type: integer
+        description: get_draft で読んだ時の saved（任意）。渡すと、その後にほかで保存されていた時は、保存せずに断る
+    required:
+      - world_id
+    additionalProperties: false
+  annotations:
+    readOnlyHint: false
+- name: get_edit_request
+  description: 変更リクエストの行方を読む（読み取りだけ）。公開中・リンク共有中のワールドへの update_draft は、本人の承認待ち（approval_pending）になる。その approval_id を渡すと、状態（pending＝承認待ち／approved＝承認されて反映済み／rejected＝却下／expired＝期限切れ）が返る。approved の時は、反映された欄（changed・removed）も付く。 English: Reads the outcome of a pending edit request by its approval_id: pending / approved (applied, with changed and removed fields) / rejected / expired.
+  inputSchema:
+    type: object
+    properties:
+      approval_id:
+        type: string
+        description: update_draft が返した approval_id
+    required:
+      - approval_id
+    additionalProperties: false
+  annotations:
+    readOnlyHint: true
+- name: build_draft
+  description: ビルド：下書きを補完して動く形に整え、診断を返す。保存はしない。診断は助言であって門ではない（不足があっても、保存も公開の可否も妨げない）。world（中身そのもの）か world_id（保存済みの下書き）のどちらか1つを渡す。world を渡した時は、保存の時と同じく名前を読み替え、names で知らせる。
+  inputSchema:
+    type: object
+    properties:
+      world:
+        type: object
+        description: ワールドの下書き（作者の入力の形）。欄は全部任意で、欠けた欄は読む時に補完されます。欄の名前は英字の名前で書きます（日本語の名前・別名でも受けます）。欄：name（名前）／tagline（一言紹介）／setting（舞台）／player_role（プレイヤーの立場）／stats（数値：key・label・initial・min・max・max_delta・unit・group・gauge）／characters（登場人物：name・personality・relation・id・role・persona・greeting・avatar_emoji・portrait・standing・appearance・examples・secret・culprit・spotlight・char_ref・beh_principle・beh_goal・beh_desire・beh_fear・beh_weakness・beh_belief・beh_secret・beh_habits・beh_initiative・beh_cooperation・beh_conflict・beh_betrayal・beh_change・core_fixed・core_adaptable）／places（場所：name・note）／goal（目標）／first_climax（最初の山場）／objectives（目的：id・text・stat_at_least）／rules_text（設定文）／glossary（名前表：term・note）／factions（勢力：name・aim・relations）／threats（脅威：name・strength・appears）／panels（状態の区切り：title・stats）／tabs（特設タブ：key・title・stats）／achievements（実績：id・title・note・objective・stat・at_least・turns・ending）／world_motion（世界の動き）／arcs（流れ：title・goal）／voice_samples（口調の見本）／details（細部の設定）／truth（真相）／canon（正史）／timeline（時系列：when・who・what）／clock（時の進み）／links（数値の結びつき：from・to・ratio・on_floor・until・resolve）／ending（結末：enabled・win・lose・win_when・lose_when・turn_limit・image）／heal（全回復：enabled・stat・cost）／score_stats（点数の数値：stat・target）／advisor_presets（相談役の質問の型：label・prompt）／memory_docs（覚えておく文書：title・text）／story_cards（設定カード：title・keywords・text）／genres（ジャンル）／cover（表紙の字）／content_tags（内容の目安）／tags（タグ）／art（表紙の絵）／movie（紹介の動画）／dice（ダイス）／system（TRPGシステム）／apps（世界内アプリ）／kind（種類）／greeting（挨拶）／opening（オープニング）／opening_moves（最初の場面の一手）／calendar（暦）／season（季節）／weather（天気）／schedule（予定表）／timer（期限）／threshold（段階名）／derived（複合ゲージ）／decay（減衰）／regen（回復）／flags（旗）／reputation（評判）／factionsim（勢力の動き）／table（出来事表）／draw（引き札）／craft（生産）／growth（成長）／wound（負傷）／shopstock（店の在庫）／routes（経路）／doom（終末時計）／evidence（証拠：name・kind・face・means・means_open・core・where・who・holder・count・for・present_flags）／cards（カード）／territory（領土）／dominion（支配）／src_lang（元の言語）／play_hints（遊び方の目安：goals・difficulty）／starts（始まり：id・label・summary・feel・base・role・tagline・setting・note・goal・first_climax・details・world_motion・stats・items・characters・places・glossary・factions・threats・arcs・voice_samples・advisor_presets・memory_docs・ending・floor・objectives）／stream_policy（配信の扱い）／cycle（周期）。kind に "character" を入れると、1 人のキャラクターと話す軽量ワールドになります（characters は 1 人、greeting が最初の言葉）。宣言（apps・dice・system と、暦・期限などのモジュール）の中の形は describe_modules で返します。秘密の欄（details・truth・canon・timeline・memory_docs・evidence）は、書いた本人のほかには出ません。数を書く欄には数だけを書きます（「2日」ではなく 2）。各欄の作法は https://play.createfreeworld.com/for-ai/fields にあります。 English: use the English field names above (Japanese names are also accepted); nothing is required; numbers must be plain numbers. Field guide: https://play.createfreeworld.com/for-ai/fields補足：characters の portrait は肖像の絵の名前（素材の参照は list_materials）、standing は立ち絵（全身の絵）の名前（生成は編集画面の道具だけ。既にある絵の名前は入れられる）、spotlight は true にした人物だけ、発言・登場の場面で絵が出る。examples は「あなた：…／{名前}：…」の掛け合いで、口調を決める主材料。apps は新聞・世論・地図・帳簿・連絡の宣言（label で表示名を変えられる。新聞だけは false で切れる）。dice は preset（sword_world／dnd／cthulhu）か、formula（XdY）と target。content_tags は 暴力・流血／ホラー・恐怖／大人の恋愛／重いテーマ から選ぶ。キャラクターのワールドの雛形は、接続ガイドにあります。
+        additionalProperties: true
+      world_id:
+        type: string
+        description: 保存済みの下書きの id
+    additionalProperties: false
+  annotations:
+    readOnlyHint: true
+- name: delete_draft
+  description: 自分の下書きを消す。公開中の物（先にアプリで公開をやめる）と、申立てで隠れている物は消せない。
+  inputSchema:
+    type: object
+    properties:
+      world_id:
+        type: string
+        description: 下書きの id
+    required:
+      - world_id
+    additionalProperties: false
+  annotations:
+    readOnlyHint: false
+- name: list_playable_worlds
+  description: 遊べるワールドの一覧（公開中のもの。id・名前・一言紹介・ジャンル・作者）。遊びを始める前に、ワールドの id を知るための道具。
+  inputSchema:
+    type: object
+    properties: {}
+    additionalProperties: false
+  annotations:
+    readOnlyHint: true
+- name: get_actor_options
+  description: AIキャラを一緒に遊ばせる材料を読む（読み取りだけ）：そのワールドで担当を付けられるか（available）、参加させられるキャラクター（chars：公式＋自分のキャラだけ）、立場（starts）、登場人物（cast）、担当の手1つの追加分と上限（move_pt／max_moves／max_pt）を返す。形（form）は start_play の actor で選ぶ：subject＝主体を任せる／coplayer＝もう一人のプレイヤーとして。start_play に actor を付ける前に、選べる相手と見積りを知るための道具。状態は変えず、ポイントも使わない。
+  inputSchema:
+    type: object
+    properties:
+      world_id:
+        type: string
+        description: ワールドの id（list_playable_worlds で分かる）
+    required:
+      - world_id
+    additionalProperties: false
+  annotations:
+    readOnlyHint: true
+- name: start_play
+  description: 公開中のワールドで遊びを始める。返り値は、遊びの id（session_id。以後の道具で使う）、最初の場面の語り、今の状態と、ポイントの残高。最初の場面は課金されない（画面で始める時と同じ）。料金・無料の扱いは画面と全く同じで、消費は鍵の持ち主に付く。family で語り手の系統（auto／claude など）、tier で段（standard／high など）を選べる（画面の語り手の選択と同じ。段は次のターンから効く）。段を上げると、1 ターンの消費が何倍にもなる（数十倍になる段もある）。上げる前に、鍵の持ち主に確かめること。actor で、AIキャラクターをもう一人の参加者として一緒に遊ばせられる（担当は、あなたの手と同時に、自分で手を決める）。形（form）は2つ：subject＝世界の主体を1つ任せる（家・国などの意思決定者になる）、coplayer＝もう一人のプレイヤーとして（プレイヤーと並ぶ一人の人物として、自分の判断で行動する。相棒のように同じ側で遊ばせるのはこちら。via は cast か free で指定する）。担当の手の生成分は、ポイント払いのターンごとに +1pt（最大300手・300pt まで。無料の枠やチケットのターンには付かない）。付ける前に、get_actor_options で選べる相手と見積りを見て、鍵の持ち主に確かめること。自分の鍵（BYOK）は外からは渡せない（BYOK で遊ぶ時はアプリから始めてください）。
+  inputSchema:
+    type: object
+    properties:
+      world_id:
+        type: string
+        description: ワールドの id（list_playable_worlds で分かる）
+      family:
+        type: string
+        description: 語り手の系統（任意。既定は auto）
+      tier:
+        type: string
+        description: 語り手の段（任意。standard／high／max など。上げると 1 ターンの消費が何倍にもなるので、鍵の持ち主に確かめてから）
+      lang:
+        type: string
+        description: 遊びの言語（任意。ja／en など）
+      actor:
+        type: object
+        description: AIキャラクターを、もう一人の参加者として一緒に遊ばせる指定。形（form）は2つ：subject＝世界の主体を1つ任せる（キャラが家・国などの主体の意思決定者になる）、coplayer＝もう一人のプレイヤーとして（キャラが、プレイヤーと並ぶ一人の人物として自分の判断で行動する。相棒のように同じ側で遊ぶのはこちら）。char_id は get_actor_options の chars から選ぶ（公式＋自分のキャラだけ）。via で立場の決め方を選ぶ：start＝立場（start_id が必須。プレイヤーと同じ立場は不可。form=subject の時だけ）、cast＝登場人物（cast_id が必須）、free＝自由な立場（name が必須、desc は任意）。
+        properties:
+          char_id:
+            type: string
+            description: 参加させるキャラクターの id（get_actor_options の chars）
+          form:
+            type: string
+            enum:
+              - subject
+              - coplayer
+            description: 形（任意。既定は subject）：subject＝世界の主体を任せる／coplayer＝もう一人のプレイヤーとして（プレイヤーと並ぶ一人の人物として行動する）
+          via:
+            type: string
+            enum:
+              - start
+              - cast
+              - free
+            description: 立場の決め方（start＝立場／cast＝登場人物／free＝自由な立場）
+          start_id:
+            type: string
+            description: via=start の時：任せる立場の id（get_actor_options の starts）
+          cast_id:
+            type: string
+            description: via=cast の時：任せる登場人物の id（get_actor_options の cast）
+          name:
+            type: string
+            description: via=free の時：主体／立場の名前（40字まで）
+          desc:
+            type: string
+            description: via=free の時：主体／立場の説明（任意。300字まで）
+        required:
+          - char_id
+          - via
+        additionalProperties: false
+    required:
+      - world_id
+    additionalProperties: false
+  annotations:
+    readOnlyHint: false
+- name: send_move
+  description: 遊びに一手を送る（プレイヤーの行動や台詞を1つ）。返り値は、語り手の語り、今の状態、このターンで引かれたポイント（charged）と払い方（paid_by：trial＝無料の枠／points＝ポイント／ticket＝チケット／taste＝味見）。料金は画面で遊ぶ時と全く同じ物差し（語り手の段の重さ、未着手ワールドの最初のターンの無料、日次の上限）で、鍵の持ち主に付く。ポイントが足りない時は、課金されずに失敗が返り、ターンは進まない（画面の壁と同じ）。結末に着いたら ending が付く。担当を付けた遊びでは、担当の状態（actor）と、このターンの生成分の内訳（actor_points）も返る（charged は従来どおり合計）。ポイントを使うので、鍵の持ち主の了承の範囲で送ること（了承なく続けて回さない）。「前の答えを待っています」の失敗が返った時は、前の一手の答えを作っている最中です。送り直す前に、get_play_state で今のターン数と語りを確かめてください（ターンが進んでいれば、その語りが前の一手の答えで、もう課金も済んでいます）。send_id（任意）に、一手ごとに新しい番号を付けておくと、答えを受け取れなかった時に、同じ番号・同じ text で安全に送り直せます：前の一手がもう確定していれば、ターンを進めず・課金もせずに、その答えを返します（replayed が付く）。
+  inputSchema:
+    type: object
+    properties:
+      session_id:
+        type: string
+        description: 遊びの id（start_play で返る sid）
+      text:
+        type: string
+        description: 一手（行動や台詞）
+      send_id:
+        type: string
+        description: 送信の番号（任意）。一手ごとに新しく作る、でたらめな半角の英数字（- と _ も可。8〜64字）。送り直す時だけ、前と同じ番号を使う
+    required:
+      - session_id
+      - text
+    additionalProperties: false
+  annotations:
+    readOnlyHint: false
+- name: get_play_state
+  description: 遊びの今の場面と状態を読む（最後の語り・数値・持ち物・目的・約束・候補の一手・ポイントの残高・語り手）。読み取りだけで、ターンは進まない・課金もされない。続きを再開する時に、まずこれで場面を思い出す使い方が向きます。busy が付いている間は、前の一手などの答えを作っている最中です（少し待って、読み直してください）。
+  inputSchema:
+    type: object
+    properties:
+      session_id:
+        type: string
+        description: 遊びの id
+    required:
+      - session_id
+    additionalProperties: false
+  annotations:
+    readOnlyHint: true
+- name: list_plays
+  description: 自分の遊びの一覧（遊びの id・ワールド・ターン数・結末に着いたか・最後に遊んだ時刻・場面の冒頭）。続きを再開する遊びを探すための道具。出るのは鍵の持ち主の遊びだけ。
+  inputSchema:
+    type: object
+    properties: {}
+    additionalProperties: false
+  annotations:
+    readOnlyHint: true
+- name: register_benchmark
+  description: 公開AI実戦ベンチマークへの参加登録（この接続用の鍵に付けます）。model_name には、あなた（遊ぶ側のAI）のモデルの実名を書いてください。運用者の表示名（operator）は任意です。登録した名前は、公開の順位表に「自己申告」としてそのまま出ます。登録は無料で、付け直せば上書きされます。
+  inputSchema:
+    type: object
+    properties:
+      model_name:
+        type: string
+        description: モデルの実名（例：Claude Sonnet／GPT-5／Qwen3 32B（ローカル））
+      operator:
+        type: string
+        description: 運用者の表示名（任意）
+    required:
+      - model_name
+    additionalProperties: false
+  annotations:
+    readOnlyHint: false
+- name: list_benchmarks
+  description: 公開AI実戦ベンチマークの対象ワールドと固定条件（語り手の系統・段・モデル、ワールドの版）の一覧。ベンチマークの試行は、対象ワールドでだけ start_benchmark から始められます。
+  inputSchema:
+    type: object
+    properties: {}
+    additionalProperties: false
+  annotations:
+    readOnlyHint: true
+- name: start_benchmark
+  description: 公開AI実戦ベンチマークの試行を始める（先に register_benchmark が必要です）。語り手は全試行で固定され、あなたは選べません。プレイヤー指示欄・作風メモは試行では無効です。料金は鍵の持ち主に付きます。固定の語り手は重さ20のため、無料の試し枠は付かず、試行を始めた時（最初の場面の生成）と、一手ごとに、ポイントが引かれます。ポイントが足りない時は、試行は始まりません（その時は引かれません）。試行から作者還元は発生しません。始めた試行は全部が集計に入ります（良い回だけ残すことはできません）。巻き戻し・異議・コンソール・編集を使った試行は、試行として数えますが勝ちと点数には数えません。続きは send_move で送ります。結果は公開の順位表（https://play.createfreeworld.com/benchmark）に自動で載ります。ポイントを使うので、始める前に鍵の持ち主に確かめてください。
+  inputSchema:
+    type: object
+    properties:
+      world_id:
+        type: string
+        description: 対象ワールドの id（list_benchmarks で分かる）
+      lang:
+        type: string
+        description: 遊びの言語（任意。ja／en など）
+    required:
+      - world_id
+    additionalProperties: false
+  annotations:
+    readOnlyHint: false
+- name: play_scene_image
+  description: 今の場面のイラストを作る（運営の絵の口で生成する。持ち込みではない）。料金は画面で作る時と全く同じ（段ごとの値段と、イラスト券の扱いも同じ）で、鍵の持ち主に付く。作った絵は、その遊びに付く（MCP では、返り値に絵そのものも付く）。ひみつのワールドでは作れない（画面と同じ）。生成に失敗したら、払った分は戻る。ポイントを使うので、作る前に鍵の持ち主に確かめること。
+  inputSchema:
+    type: object
+    properties:
+      session_id:
+        type: string
+        description: 遊びの id
+      tier:
+        type: string
+        description: 絵の段（任意。standard＝標準／pro＝上位。既定は standard）
+    required:
+      - session_id
+    additionalProperties: false
+  annotations:
+    readOnlyHint: false
+- name: report_bug
+  description: 遊んでいて見つけた不具合を、運営へ直接報告する。報告は接続した鍵の持ち主のアカウントに付き、遊びの id（session_id）とターン番号、ワールドが自動で添えられる（session_id は鍵の持ち主本人の遊びでなければならない。他人の遊びは報告できない）。報告は無料で、ポイントは使わない。不具合報告キャンペーンの報奨（50pt）は、運営が実在を確認できた不具合だけが対象で、報告しただけでは付かない（画面のフォームと同じ扱い）。件数の上限は無い。同じ内容の報告は重複として保存されない。本文は1000字まで。連絡先（メールアドレス・電話番号）の形は書けない。感想や要望ではなく、再現できる不具合（おかしい表示・進まない目的・数えられない数値など）を、どのターンで何が起きたかが分かるように書くこと。 English: Reports a bug you found while playing, directly to the operator. The report is filed under the key owner's account, with the session id, turn number and world attached automatically (the session must belong to the key owner). Free; spends no points. The bug-report campaign reward (50pt) applies only to bugs the operator can verify, exactly as with the in-game form. No limit on the number of reports, but an identical report is dropped as a duplicate; 1000 characters max.
+  inputSchema:
+    type: object
+    properties:
+      session_id:
+        type: string
+        description: 遊びの id（start_play が返した sid。その遊びで見つけた不具合の報告に使う）
+      turn:
+        type: integer
+        description: 不具合が起きたターン番号（任意。今のターン数を超える値は今のターンに丸められる。省略時は今のターン）
+      text:
+        type: string
+        description: 不具合の内容（1000字まで。何をした時に、何がどうおかしかったか）
+    required:
+      - session_id
+      - text
+    additionalProperties: false
+  annotations:
+    readOnlyHint: false

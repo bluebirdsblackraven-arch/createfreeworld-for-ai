@@ -1,0 +1,61 @@
+# 道具カタログ（Create Free World）— 直す道具
+
+道具カタログの分割版です。直す道具（更新・組み立て確認・削除）を載せています。道具の全体像は索引にあります。
+
+## tools
+- name: update_draft
+  description: 自分の下書きを直す。world に渡した欄だけを替え、渡さなかった欄は元のまま残る（保存は、編集画面の保存と同じ経路）。欄を消す時は、remove に欄の名前を並べる（null を渡しても消えない。null は、渡していないのと同じ）。並びの欄（characters・stats など）は、渡した並びが、その欄の全部になる（行を足す時も、今ある行を含めて渡す）。characters の行の id・portrait・standing は、書かなければ、同じ人物の今の値が残る。if_saved に、get_draft で読んだ時の saved を渡すと、その後にほかで保存されていた時は、保存せずに失敗を返す（読み直してから直す）。返り値には、補完した形と診断（助言）のほかに、変わった欄（changed）・消した欄（removed）・残した欄（kept）・新しい saved・読み替えた名前と知らない名前（names）が付く。公開中・リンク共有中の下書きを直すと、すぐには反映されず、本人の承認待ちになる（返り値は status=approval_pending で、approval_id が付く。本人がアプリの編集画面で内容を確認して承認した時だけ反映される。行方は get_edit_request で読める。承認の期限は24時間。期限を過ぎたら、もう一度 update_draft を送る）。 English: Updates only the fields you pass in `world`; fields you omit are kept. To delete a field, list its name in `remove` (null does not delete). A list field (characters, stats, ...) is replaced as a whole by the list you pass. Pass `if_saved` (the `saved` value from get_draft) to refuse the update if the draft was saved elsewhere in the meantime. The result lists `changed`, `removed`, `kept`, the new `saved` and `names` (renamed / unknown field names). For a published or link-shared world, the edit is NOT applied immediately: it becomes a pending edit request (status=approval_pending, with an approval_id) and is applied only when the owner approves it in the app. Poll its outcome with get_edit_request. Requests expire after 24 hours.
+  inputSchema:
+    type: object
+    properties:
+      world_id:
+        type: string
+        description: 下書きの id
+      world:
+        type: object
+        description: ワールドの下書き（作者の入力の形）。欄は全部任意で、欠けた欄は読む時に補完されます。欄の名前は英字の名前で書きます（日本語の名前・別名でも受けます）。欄：name（名前）／tagline（一言紹介）／setting（舞台）／player_role（プレイヤーの立場）／stats（数値：key・label・initial・min・max・max_delta・unit・group・gauge）／characters（登場人物：name・personality・relation・id・role・persona・greeting・avatar_emoji・portrait・standing・appearance・examples・secret・culprit・spotlight・char_ref・beh_principle・beh_goal・beh_desire・beh_fear・beh_weakness・beh_belief・beh_secret・beh_habits・beh_initiative・beh_cooperation・beh_conflict・beh_betrayal・beh_change・core_fixed・core_adaptable）／places（場所：name・note）／goal（目標）／first_climax（最初の山場）／objectives（目的：id・text・stat_at_least）／rules_text（設定文）／glossary（名前表：term・note）／factions（勢力：name・aim・relations）／threats（脅威：name・strength・appears）／panels（状態の区切り：title・stats）／tabs（特設タブ：key・title・stats）／achievements（実績：id・title・note・objective・stat・at_least・turns・ending）／world_motion（世界の動き）／arcs（流れ：title・goal）／voice_samples（口調の見本）／details（細部の設定）／truth（真相）／canon（正史）／timeline（時系列：when・who・what）／clock（時の進み）／links（数値の結びつき：from・to・ratio・on_floor・until・resolve）／ending（結末：enabled・win・lose・win_when・lose_when・turn_limit・image）／heal（全回復：enabled・stat・cost）／score_stats（点数の数値：stat・target）／advisor_presets（相談役の質問の型：label・prompt）／memory_docs（覚えておく文書：title・text）／story_cards（設定カード：title・keywords・text）／genres（ジャンル）／cover（表紙の字）／content_tags（内容の目安）／tags（タグ）／art（表紙の絵）／movie（紹介の動画）／dice（ダイス）／system（TRPGシステム）／apps（世界内アプリ）／kind（種類）／greeting（挨拶）／opening（オープニング）／opening_moves（最初の場面の一手）／calendar（暦）／season（季節）／weather（天気）／schedule（予定表）／timer（期限）／threshold（段階名）／derived（複合ゲージ）／decay（減衰）／regen（回復）／flags（旗）／reputation（評判）／factionsim（勢力の動き）／table（出来事表）／draw（引き札）／craft（生産）／growth（成長）／wound（負傷）／shopstock（店の在庫）／routes（経路）／doom（終末時計）／evidence（証拠：name・kind・face・means・means_open・core・where・who・holder・count・for・present_flags）／cards（カード）／territory（領土）／dominion（支配）／src_lang（元の言語）／play_hints（遊び方の目安：goals・difficulty）／starts（始まり：id・label・summary・feel・base・role・tagline・setting・note・goal・first_climax・details・world_motion・stats・items・characters・places・glossary・factions・threats・arcs・voice_samples・advisor_presets・memory_docs・ending・floor・objectives）／stream_policy（配信の扱い）／cycle（周期）。kind に "character" を入れると、1 人のキャラクターと話す軽量ワールドになります（characters は 1 人、greeting が最初の言葉）。宣言（apps・dice・system と、暦・期限などのモジュール）の中の形は describe_modules で返します。秘密の欄（details・truth・canon・timeline・memory_docs・evidence）は、書いた本人のほかには出ません。数を書く欄には数だけを書きます（「2日」ではなく 2）。各欄の作法は https://play.createfreeworld.com/for-ai/fields にあります。 English: use the English field names above (Japanese names are also accepted); nothing is required; numbers must be plain numbers. Field guide: https://play.createfreeworld.com/for-ai/fields補足：characters の portrait は肖像の絵の名前（素材の参照は list_materials）、standing は立ち絵（全身の絵）の名前（生成は編集画面の道具だけ。既にある絵の名前は入れられる）、spotlight は true にした人物だけ、発言・登場の場面で絵が出る。examples は「あなた：…／{名前}：…」の掛け合いで、口調を決める主材料。apps は新聞・世論・地図・帳簿・連絡の宣言（label で表示名を変えられる。新聞だけは false で切れる）。dice は preset（sword_world／dnd／cthulhu）か、formula（XdY）と target。content_tags は 暴力・流血／ホラー・恐怖／大人の恋愛／重いテーマ から選ぶ。キャラクターのワールドの雛形は、接続ガイドにあります。
+        additionalProperties: true
+      remove:
+        type: array
+        items:
+          type: string
+        description: 消す欄の名前（任意。例：["dice", "truth"]）。ここに書いた欄だけが消える
+      if_saved:
+        type: integer
+        description: get_draft で読んだ時の saved（任意）。渡すと、その後にほかで保存されていた時は、保存せずに断る
+    required:
+      - world_id
+    additionalProperties: false
+  annotations:
+    readOnlyHint: false
+- name: build_draft
+  description: ビルド：下書きを補完して動く形に整え、診断を返す。保存はしない。診断は助言であって門ではない（不足があっても、保存も公開の可否も妨げない）。world（中身そのもの）か world_id（保存済みの下書き）のどちらか1つを渡す。world を渡した時は、保存の時と同じく名前を読み替え、names で知らせる。
+  inputSchema:
+    type: object
+    properties:
+      world:
+        type: object
+        description: ワールドの下書き（作者の入力の形）。欄は全部任意で、欠けた欄は読む時に補完されます。欄の名前は英字の名前で書きます（日本語の名前・別名でも受けます）。欄：name（名前）／tagline（一言紹介）／setting（舞台）／player_role（プレイヤーの立場）／stats（数値：key・label・initial・min・max・max_delta・unit・group・gauge）／characters（登場人物：name・personality・relation・id・role・persona・greeting・avatar_emoji・portrait・standing・appearance・examples・secret・culprit・spotlight・char_ref・beh_principle・beh_goal・beh_desire・beh_fear・beh_weakness・beh_belief・beh_secret・beh_habits・beh_initiative・beh_cooperation・beh_conflict・beh_betrayal・beh_change・core_fixed・core_adaptable）／places（場所：name・note）／goal（目標）／first_climax（最初の山場）／objectives（目的：id・text・stat_at_least）／rules_text（設定文）／glossary（名前表：term・note）／factions（勢力：name・aim・relations）／threats（脅威：name・strength・appears）／panels（状態の区切り：title・stats）／tabs（特設タブ：key・title・stats）／achievements（実績：id・title・note・objective・stat・at_least・turns・ending）／world_motion（世界の動き）／arcs（流れ：title・goal）／voice_samples（口調の見本）／details（細部の設定）／truth（真相）／canon（正史）／timeline（時系列：when・who・what）／clock（時の進み）／links（数値の結びつき：from・to・ratio・on_floor・until・resolve）／ending（結末：enabled・win・lose・win_when・lose_when・turn_limit・image）／heal（全回復：enabled・stat・cost）／score_stats（点数の数値：stat・target）／advisor_presets（相談役の質問の型：label・prompt）／memory_docs（覚えておく文書：title・text）／story_cards（設定カード：title・keywords・text）／genres（ジャンル）／cover（表紙の字）／content_tags（内容の目安）／tags（タグ）／art（表紙の絵）／movie（紹介の動画）／dice（ダイス）／system（TRPGシステム）／apps（世界内アプリ）／kind（種類）／greeting（挨拶）／opening（オープニング）／opening_moves（最初の場面の一手）／calendar（暦）／season（季節）／weather（天気）／schedule（予定表）／timer（期限）／threshold（段階名）／derived（複合ゲージ）／decay（減衰）／regen（回復）／flags（旗）／reputation（評判）／factionsim（勢力の動き）／table（出来事表）／draw（引き札）／craft（生産）／growth（成長）／wound（負傷）／shopstock（店の在庫）／routes（経路）／doom（終末時計）／evidence（証拠：name・kind・face・means・means_open・core・where・who・holder・count・for・present_flags）／cards（カード）／territory（領土）／dominion（支配）／src_lang（元の言語）／play_hints（遊び方の目安：goals・difficulty）／starts（始まり：id・label・summary・feel・base・role・tagline・setting・note・goal・first_climax・details・world_motion・stats・items・characters・places・glossary・factions・threats・arcs・voice_samples・advisor_presets・memory_docs・ending・floor・objectives）／stream_policy（配信の扱い）／cycle（周期）。kind に "character" を入れると、1 人のキャラクターと話す軽量ワールドになります（characters は 1 人、greeting が最初の言葉）。宣言（apps・dice・system と、暦・期限などのモジュール）の中の形は describe_modules で返します。秘密の欄（details・truth・canon・timeline・memory_docs・evidence）は、書いた本人のほかには出ません。数を書く欄には数だけを書きます（「2日」ではなく 2）。各欄の作法は https://play.createfreeworld.com/for-ai/fields にあります。 English: use the English field names above (Japanese names are also accepted); nothing is required; numbers must be plain numbers. Field guide: https://play.createfreeworld.com/for-ai/fields補足：characters の portrait は肖像の絵の名前（素材の参照は list_materials）、standing は立ち絵（全身の絵）の名前（生成は編集画面の道具だけ。既にある絵の名前は入れられる）、spotlight は true にした人物だけ、発言・登場の場面で絵が出る。examples は「あなた：…／{名前}：…」の掛け合いで、口調を決める主材料。apps は新聞・世論・地図・帳簿・連絡の宣言（label で表示名を変えられる。新聞だけは false で切れる）。dice は preset（sword_world／dnd／cthulhu）か、formula（XdY）と target。content_tags は 暴力・流血／ホラー・恐怖／大人の恋愛／重いテーマ から選ぶ。キャラクターのワールドの雛形は、接続ガイドにあります。
+        additionalProperties: true
+      world_id:
+        type: string
+        description: 保存済みの下書きの id
+    additionalProperties: false
+  annotations:
+    readOnlyHint: true
+- name: delete_draft
+  description: 自分の下書きを消す。公開中の物（先にアプリで公開をやめる）と、申立てで隠れている物は消せない。
+  inputSchema:
+    type: object
+    properties:
+      world_id:
+        type: string
+        description: 下書きの id
+    required:
+      - world_id
+    additionalProperties: false
+  annotations:
+    readOnlyHint: false
+
+（このページは道具カタログの分割版の1つです。索引: https://play.createfreeworld.com/for-ai/tools ／ 全文（1ページ）: https://play.createfreeworld.com/for-ai/tools/all
+次に読むページ: https://play.createfreeworld.com/for-ai/tools/play）

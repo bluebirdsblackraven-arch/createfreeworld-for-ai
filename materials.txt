@@ -1,0 +1,330 @@
+# 素材カタログ（Create Free World）
+
+外部AI向けの素材カタログです。MCP の list_materials と同じ中身を、文章の形で出したものです。
+
+## faces
+- id: face_fantasy1_01_knight_f
+  art: face_fantasy1_01_knight_f-640.webp
+  url: /art/face_fantasy1_01_knight_f-640.webp
+  set: fantasy1
+  tag: knight_f
+- id: face_fantasy1_02_blacksmith_m
+  art: face_fantasy1_02_blacksmith_m-640.webp
+  url: /art/face_fantasy1_02_blacksmith_m-640.webp
+  set: fantasy1
+  tag: blacksmith_m
+- id: face_fantasy1_03_innkeeper_old
+  art: face_fantasy1_03_innkeeper_old-640.webp
+  url: /art/face_fantasy1_03_innkeeper_old-640.webp
+  set: fantasy1
+  tag: innkeeper_old
+- id: face_fantasy1_04_mage_f
+  art: face_fantasy1_04_mage_f-640.webp
+  url: /art/face_fantasy1_04_mage_f-640.webp
+  set: fantasy1
+  tag: mage_f
+- id: face_fantasy1_05_elf_archer
+  art: face_fantasy1_05_elf_archer-640.webp
+  url: /art/face_fantasy1_05_elf_archer-640.webp
+  set: fantasy1
+  tag: elf_archer
+- id: face_fantasy1_06_dwarf_merchant
+  art: face_fantasy1_06_dwarf_merchant-640.webp
+  url: /art/face_fantasy1_06_dwarf_merchant-640.webp
+  set: fantasy1
+  tag: dwarf_merchant
+- id: face_fantasy1_07_rogue
+  art: face_fantasy1_07_rogue-640.webp
+  url: /art/face_fantasy1_07_rogue-640.webp
+  set: fantasy1
+  tag: rogue
+- id: face_fantasy1_08_priestess_f
+  art: face_fantasy1_08_priestess_f-640.webp
+  url: /art/face_fantasy1_08_priestess_f-640.webp
+  set: fantasy1
+  tag: priestess_f
+- id: face_fantasy1_09_bard
+  art: face_fantasy1_09_bard-640.webp
+  url: /art/face_fantasy1_09_bard-640.webp
+  set: fantasy1
+  tag: bard
+- id: face_modern1_01_barista_f
+  art: face_modern1_01_barista_f-640.webp
+  url: /art/face_modern1_01_barista_f-640.webp
+  set: modern1
+  tag: barista_f
+- id: face_modern1_02_salaryman_m
+  art: face_modern1_02_salaryman_m-640.webp
+  url: /art/face_modern1_02_salaryman_m-640.webp
+  set: modern1
+  tag: salaryman_m
+- id: face_modern1_03_doctor_f
+  art: face_modern1_03_doctor_f-640.webp
+  url: /art/face_modern1_03_doctor_f-640.webp
+  set: modern1
+  tag: doctor_f
+- id: face_modern1_04_nurse_m
+  art: face_modern1_04_nurse_m-640.webp
+  url: /art/face_modern1_04_nurse_m-640.webp
+  set: modern1
+  tag: nurse_m
+- id: face_modern1_05_teacher_f
+  art: face_modern1_05_teacher_f-640.webp
+  url: /art/face_modern1_05_teacher_f-640.webp
+  set: modern1
+  tag: teacher_f
+- id: face_modern1_06_clerk_m
+  art: face_modern1_06_clerk_m-640.webp
+  url: /art/face_modern1_06_clerk_m-640.webp
+  set: modern1
+  tag: clerk_m
+- id: face_modern1_07_taxi_old_m
+  art: face_modern1_07_taxi_old_m-640.webp
+  url: /art/face_modern1_07_taxi_old_m-640.webp
+  set: modern1
+  tag: taxi_old_m
+- id: face_modern1_08_police_f
+  art: face_modern1_08_police_f-640.webp
+  url: /art/face_modern1_08_police_f-640.webp
+  set: modern1
+  tag: police_f
+- id: face_modern1_09_florist_m
+  art: face_modern1_09_florist_m-640.webp
+  url: /art/face_modern1_09_florist_m-640.webp
+  set: modern1
+  tag: florist_m
+- id: face_school1_01_principal_f
+  art: face_school1_01_principal_f-640.webp
+  url: /art/face_school1_01_principal_f-640.webp
+  set: school1
+  tag: principal_f
+- id: face_school1_02_nurse_teacher_f
+  art: face_school1_02_nurse_teacher_f-640.webp
+  url: /art/face_school1_02_nurse_teacher_f-640.webp
+  set: school1
+  tag: nurse_teacher_f
+- id: face_school1_03_pe_teacher_m
+  art: face_school1_03_pe_teacher_m-640.webp
+  url: /art/face_school1_03_pe_teacher_m-640.webp
+  set: school1
+  tag: pe_teacher_m
+- id: face_school1_04_librarian_f
+  art: face_school1_04_librarian_f-640.webp
+  url: /art/face_school1_04_librarian_f-640.webp
+  set: school1
+  tag: librarian_f
+- id: face_school1_05_gradstudent_m
+  art: face_school1_05_gradstudent_m-640.webp
+  url: /art/face_school1_05_gradstudent_m-640.webp
+  set: school1
+  tag: gradstudent_m
+- id: face_school1_06_univstudent_f
+  art: face_school1_06_univstudent_f-640.webp
+  url: /art/face_school1_06_univstudent_f-640.webp
+  set: school1
+  tag: univstudent_f
+- id: face_school1_07_janitor_m
+  art: face_school1_07_janitor_m-640.webp
+  url: /art/face_school1_07_janitor_m-640.webp
+  set: school1
+  tag: janitor_m
+- id: face_school1_08_music_teacher_f
+  art: face_school1_08_music_teacher_f-640.webp
+  url: /art/face_school1_08_music_teacher_f-640.webp
+  set: school1
+  tag: music_teacher_f
+- id: face_school1_09_science_teacher_m
+  art: face_school1_09_science_teacher_m-640.webp
+  url: /art/face_school1_09_science_teacher_m-640.webp
+  set: school1
+  tag: science_teacher_m
+- id: face_sf1_01_captain_f
+  art: face_sf1_01_captain_f-640.webp
+  url: /art/face_sf1_01_captain_f-640.webp
+  set: sf1
+  tag: captain_f
+- id: face_sf1_02_pilot_m
+  art: face_sf1_02_pilot_m-640.webp
+  url: /art/face_sf1_02_pilot_m-640.webp
+  set: sf1
+  tag: pilot_m
+- id: face_sf1_03_engineer_f
+  art: face_sf1_03_engineer_f-640.webp
+  url: /art/face_sf1_03_engineer_f-640.webp
+  set: sf1
+  tag: engineer_f
+- id: face_sf1_04_scientist_old_m
+  art: face_sf1_04_scientist_old_m-640.webp
+  url: /art/face_sf1_04_scientist_old_m-640.webp
+  set: sf1
+  tag: scientist_old_m
+- id: face_sf1_05_medic_f
+  art: face_sf1_05_medic_f-640.webp
+  url: /art/face_sf1_05_medic_f-640.webp
+  set: sf1
+  tag: medic_f
+- id: face_sf1_06_android_f
+  art: face_sf1_06_android_f-640.webp
+  url: /art/face_sf1_06_android_f-640.webp
+  set: sf1
+  tag: android_f
+- id: face_sf1_07_bountyhunter_m
+  art: face_sf1_07_bountyhunter_m-640.webp
+  url: /art/face_sf1_07_bountyhunter_m-640.webp
+  set: sf1
+  tag: bountyhunter_m
+- id: face_sf1_08_comms_f
+  art: face_sf1_08_comms_f-640.webp
+  url: /art/face_sf1_08_comms_f-640.webp
+  set: sf1
+  tag: comms_f
+- id: face_sf1_09_settler_m
+  art: face_sf1_09_settler_m-640.webp
+  url: /art/face_sf1_09_settler_m-640.webp
+  set: sf1
+  tag: settler_m
+- id: face_wa1_01_samurai_m
+  art: face_wa1_01_samurai_m-640.webp
+  url: /art/face_wa1_01_samurai_m-640.webp
+  set: wa1
+  tag: samurai_m
+- id: face_wa1_02_miko_f
+  art: face_wa1_02_miko_f-640.webp
+  url: /art/face_wa1_02_miko_f-640.webp
+  set: wa1
+  tag: miko_f
+- id: face_wa1_03_merchant_old_m
+  art: face_wa1_03_merchant_old_m-640.webp
+  url: /art/face_wa1_03_merchant_old_m-640.webp
+  set: wa1
+  tag: merchant_old_m
+- id: face_wa1_04_farmer_head_m
+  art: face_wa1_04_farmer_head_m-640.webp
+  url: /art/face_wa1_04_farmer_head_m-640.webp
+  set: wa1
+  tag: farmer_head_m
+- id: face_wa1_05_ninja_f
+  art: face_wa1_05_ninja_f-640.webp
+  url: /art/face_wa1_05_ninja_f-640.webp
+  set: wa1
+  tag: ninja_f
+- id: face_wa1_06_teahouse_okami_f
+  art: face_wa1_06_teahouse_okami_f-640.webp
+  url: /art/face_wa1_06_teahouse_okami_f-640.webp
+  set: wa1
+  tag: teahouse_okami_f
+- id: face_wa1_07_carpenter_m
+  art: face_wa1_07_carpenter_m-640.webp
+  url: /art/face_wa1_07_carpenter_m-640.webp
+  set: wa1
+  tag: carpenter_m
+- id: face_wa1_08_monk_old_m
+  art: face_wa1_08_monk_old_m-640.webp
+  url: /art/face_wa1_08_monk_old_m-640.webp
+  set: wa1
+  tag: monk_old_m
+- id: face_wa1_09_geisha_f
+  art: face_wa1_09_geisha_f-640.webp
+  url: /art/face_wa1_09_geisha_f-640.webp
+  set: wa1
+  tag: geisha_f
+
+## faces_note
+顔の在庫（素材の棚）。編集画面の「素材から選ぶ」で人物に付けると、その作者の肖像の絵（名前 i_…）になって、登場人物の portrait に入る
+
+## portrait_how_to
+登場人物の肖像は、characters の各行の portrait 欄（絵の名前 i_…の形）で参照する。行の id は保存の時にサーバーが付ける安定した印で、portrait と一緒に返す。顔の在庫そのもの（face_…の id）は下書きに直接は入らない：在庫から選ぶ操作は編集画面の「素材から選ぶ」が担い、選んだ結果が portrait の名前になる
+
+## standing_how_to
+登場人物の立ち絵（全身）は、characters の各行の standing 欄（絵の名前 i_…の形）で参照する。立ち絵の生成そのものは編集画面の道具が担う（作者が注文の文を書いて作る。外部の道具からは生成できない）。既に作ってある絵の名前を standing に入れることは、下書きの更新で肖像と同じにできる
+
+## spotlight_how_to
+発言時の立ち絵の印は、characters の各行の spotlight 欄（true の時だけ）。印を付けた人物は、発言・登場の場面で立ち絵（無ければ肖像）が画面に出る。印が無ければ、絵があっても出ない。出すかどうかは作者が人物ごとに決める特別な設定で、既定では付かない
+
+## shelf
+templates:
+  - id: tmpl_academy
+    title: 桜ヶ丘学園、約束の一学期
+  - id: tmpl_bakery
+    title: 潮風通りのパン屋
+  - id: tmpl_court_romance
+    title: 月下の王宮と三人の求婚者
+  - id: tmpl_fog_mansion
+    title: 霧の館の七日間
+  - id: tmpl_guild
+    title: 辺境ギルドの新人
+  - id: tmpl_idol
+    title: 百日後のステージ
+  - id: tmpl_isekai_slowlife
+    title: 辺境の村でのんびり開拓
+  - id: tmpl_oshi_neighbor
+    title: 朔
+  - id: tmpl_snow_village
+    title: 雪に閉ざされた村
+  - id: tmpl_young_queen
+    title: 小国の若き女王
+  - id: tmpl_madamisu
+    title: 雪の山荘の毒
+characters:
+  - id: chars_academy
+    title: 桜ヶ丘学園、約束の一学期の人々
+  - id: chars_bakery
+    title: 潮風通りのパン屋の人々
+  - id: chars_court_romance
+    title: 月下の王宮と三人の求婚者の人々
+  - id: chars_fog_mansion
+    title: 霧の館の七日間の人々
+  - id: chars_guild
+    title: 辺境ギルドの新人の人々
+  - id: chars_idol
+    title: 百日後のステージの人々
+  - id: chars_isekai_slowlife
+    title: 辺境の村でのんびり開拓の人々
+  - id: chars_oshi_neighbor
+    title: 朔の人々
+  - id: chars_snow_village
+    title: 雪に閉ざされた村の人々
+  - id: chars_young_queen
+    title: 小国の若き女王の人々
+places:
+  - id: places_academy
+    title: 桜ヶ丘学園、約束の一学期の舞台
+  - id: places_bakery
+    title: 潮風通りのパン屋の舞台
+  - id: places_court_romance
+    title: 月下の王宮と三人の求婚者の舞台
+  - id: places_fog_mansion
+    title: 霧の館の七日間の舞台
+  - id: places_guild
+    title: 辺境ギルドの新人の舞台
+  - id: places_idol
+    title: 百日後のステージの舞台
+  - id: places_isekai_slowlife
+    title: 辺境の村でのんびり開拓の舞台
+  - id: places_oshi_neighbor
+    title: 朔の舞台
+  - id: places_snow_village
+    title: 雪に閉ざされた村の舞台
+  - id: places_young_queen
+    title: 小国の若き女王の舞台
+kits:
+  - id: kit_academy
+    title: 学園の約束と恋の仕組み
+  - id: kit_bakery
+    title: 小さな店の経営の仕組み
+  - id: kit_court_romance
+    title: 恋と選択（求婚者ごとの好感度）の仕組み
+  - id: kit_fog_mansion
+    title: 閉ざされた館の推理の仕組み
+  - id: kit_guild
+    title: 依頼と成り上がりの仕組み
+  - id: kit_idol
+    title: 仲間と目指すステージの仕組み
+  - id: kit_isekai_slowlife
+    title: 異世界ののんびり暮らしの仕組み
+  - id: kit_snow_village
+    title: 限られた物で生き延びるの仕組み
+  - id: kit_young_queen
+    title: 国の舵取りと外交の仕組み
+  - id: kit_madamisu
+    title: マダミス（全員の秘密と告発）の仕組み

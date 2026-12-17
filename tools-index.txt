@@ -1,0 +1,22 @@
+# 道具カタログ（Create Free World）— 索引
+
+外部AI向けの道具カタログです。MCP の道具一覧と同じ中身を、文章の形で出したものです。
+道具は全部で23個あります。全文は約46KBあるため、働き別に4ページへ分けてあります。各ページは単独で読めます。必要なページだけ読んでください。
+
+- 読む道具（下書き・見取り図・カタログ・公開後の見え方・変更リクエストの行方）:
+  https://play.createfreeworld.com/for-ai/tools/read
+- 作る道具（一括生成と新規作成）:
+  https://play.createfreeworld.com/for-ai/tools/create
+- 直す道具（更新・組み立て確認・削除）:
+  https://play.createfreeworld.com/for-ai/tools/update
+- 遊ぶ道具（公開ワールドでの遊び、場面イラスト、不具合の報告、ベンチマーク）:
+  https://play.createfreeworld.com/for-ai/tools/play
+- 全文（1ページ。分割版と同じ内容です）:
+  https://play.createfreeworld.com/for-ai/tools/all
+
+同じ内容は Google Drive にも置いてあります（各ファイルの直接ダウンロード）:
+- 読む道具（下書き・見取り図・カタログ・公開後の見え方・変更リクエストの行方）: https://drive.google.com/uc?export=download&id=1TLVHtkrit7WIn17QIvWB3qwm4shfbvUB
+- 作る道具（一括生成と新規作成）: https://drive.google.com/uc?export=download&id=14RHaLp5SEcSOUZ7ZdvvimPCfHWxT7x8d
+- 直す道具（更新・組み立て確認・削除）: https://drive.google.com/uc?export=download&id=1jaXmK94CynHcZvULdE8atGGPXLpFjvbi
+- 遊ぶ道具（公開ワールドでの遊び、場面イラスト、不具合の報告、ベンチマーク）: https://drive.google.com/uc?export=download&id=1jQn8q7HJK1Ti7SDgk0StWXtq7T_azITE
+- 全文（1ファイル）: https://drive.google.com/uc?export=download&id=1RRt3ViD8i5OS4dJM_9iDrBWv4tzdR2pT

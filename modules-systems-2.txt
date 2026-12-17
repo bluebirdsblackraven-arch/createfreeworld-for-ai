@@ -1,0 +1,679 @@
+# 宣言カタログ（Create Free World）— TRPGシステム
+
+宣言カタログの分割版（TRPGシステム・後半）です。使えるシステムの一覧の後半（12件）を載せています。前半と system モジュールの形は https://play.createfreeworld.com/for-ai/modules/systems-1 にあります。
+
+## systems
+- id: fudge
+  name: Fudge 系（段階の言葉）
+  license: OGL 1.0a
+  dice:
+    formula: 4dF
+    target_type: at_least
+    tiers:
+      easy: -1
+      normal: 0
+      hard: 1
+  stats_profile:
+    - key: body
+      label: 体力
+      initial: 0
+      min: -3
+      max: 3
+    - key: agility
+      label: 敏捷
+      initial: 0
+      min: -3
+      max: 3
+    - key: mind
+      label: 知力
+      initial: 0
+      min: -3
+      max: 3
+    - key: charm
+      label: 魅力
+      initial: 0
+      min: -3
+      max: 3
+  skills_vocab:
+    - 体力
+    - 敏捷
+    - 知力
+    - 魅力
+  progression: false
+  excluded: Fudge のロゴは別ライセンスなので使わない。
+  provenance:
+    - element: dice
+      source: Fudge SRD の 4dF と段階
+      verified: confirmed
+    - element: profile
+      source: 段階の物差しに寄せた型紙
+      verified: estimate
+    - element: material
+      source: SRD から起こした要約
+      verified: confirmed
+- id: blades
+  name: Blades 系（池ダイスと進行時計）
+  license: CC-BY 3.0
+  dice:
+    formula: 2d6
+    target_type: pool_max
+    success: 6
+    cost: 4
+  stats_profile:
+    - key: hunt
+      label: 狩り
+      initial: 0
+      min: 0
+      max: 4
+    - key: study
+      label: 調査
+      initial: 0
+      min: 0
+      max: 4
+    - key: survey
+      label: 観察
+      initial: 0
+      min: 0
+      max: 4
+    - key: tinker
+      label: 細工
+      initial: 0
+      min: 0
+      max: 4
+    - key: prowl
+      label: 潜行
+      initial: 0
+      min: 0
+      max: 4
+    - key: skirmish
+      label: 格闘
+      initial: 0
+      min: 0
+      max: 4
+    - key: attune
+      label: 交感
+      initial: 0
+      min: 0
+      max: 4
+    - key: command
+      label: 指揮
+      initial: 0
+      min: 0
+      max: 4
+    - key: sway
+      label: 口説き
+      initial: 0
+      min: 0
+      max: 4
+  skills_vocab:
+    - 狩り
+    - 調査
+    - 観察
+    - 細工
+    - 潜行
+    - 格闘
+    - 交感
+    - 指揮
+    - 口説き
+  progression: false
+  excluded: 舞台 Duskwall・NPC・絵・地図は全部対象外。使うのは仕組みだけ。
+  provenance:
+    - element: dice
+      source: Blades SRD の池ダイスと3帯
+      verified: confirmed
+    - element: profile
+      source: 行動レーティングから起こした型紙（個数は CFW の既定2個に固定）
+      verified: estimate
+    - element: material
+      source: SRD から起こした要約
+      verified: confirmed
+- id: dungeonworld
+  name: ダンジョンワールド系（ムーブ）
+  license: CC-BY 3.0
+  dice:
+    formula: 2d6
+    target_type: at_least
+    tiers:
+      easy: 9
+      normal: 10
+      hard: 11
+  stats_profile:
+    - key: str
+      label: 筋力
+      initial: 0
+      min: -3
+      max: 3
+    - key: dex
+      label: 敏捷
+      initial: 0
+      min: -3
+      max: 3
+    - key: con
+      label: 耐久
+      initial: 0
+      min: -3
+      max: 3
+    - key: int
+      label: 知力
+      initial: 0
+      min: -3
+      max: 3
+    - key: wis
+      label: 賢さ
+      initial: 0
+      min: -3
+      max: 3
+    - key: cha
+      label: 魅力
+      initial: 0
+      min: -3
+      max: 3
+  skills_vocab:
+    - 力づく
+    - 危険をかわす
+    - 知る
+    - 見抜く
+    - 交渉
+    - 探索
+  progression: false
+  excluded: なし（本文ほぼ全部が CC-BY）。
+  provenance:
+    - element: dice
+      source: Dungeon World 本文の 2d6 と3帯
+      verified: confirmed
+    - element: profile
+      source: 能力修正の物差し（−3〜+3）に寄せた型紙
+      verified: estimate
+    - element: material
+      source: 本文から起こした要約
+      verified: confirmed
+- id: gumshoe
+  name: GUMSHOE 系（調査）
+  license: CC-BY 3.0
+  dice:
+    formula: 1d6
+    target_type: at_least
+    tiers:
+      easy: 3
+      normal: 4
+      hard: 5
+  stats_profile:
+    - key: notice
+      label: 観察
+      initial: 2
+      min: 0
+      max: 8
+    - key: interview
+      label: 聞き込み
+      initial: 2
+      min: 0
+      max: 8
+    - key: research
+      label: 資料調査
+      initial: 2
+      min: 0
+      max: 8
+    - key: forensics
+      label: 鑑識
+      initial: 2
+      min: 0
+      max: 8
+    - key: social
+      label: 対人
+      initial: 2
+      min: 0
+      max: 8
+    - key: infiltration
+      label: 潜入
+      initial: 2
+      min: 0
+      max: 8
+  skills_vocab:
+    - 観察
+    - 聞き込み
+    - 資料調査
+    - 鑑識
+    - 対人
+    - 潜入
+    - 医学
+    - 法学
+  progression: false
+  excluded: Pelgrane の設定（各タイトルの世界観）は対象外。
+  provenance:
+    - element: dice
+      source: GUMSHOE SRD の d6 と難しさ4の考え方
+      verified: confirmed
+    - element: profile
+      source: 調査能力の物差しに寄せた型紙
+      verified: estimate
+    - element: material
+      source: SRD から起こした要約
+      verified: confirmed
+- id: cepheus
+  name: セフェウス系（SF・2d6）
+  license: OGL 1.0a
+  dice:
+    formula: 2d6
+    target_type: at_least
+    tiers:
+      easy: 6
+      normal: 8
+      hard: 10
+  stats_profile:
+    - key: str
+      label: 筋力
+      initial: 7
+      min: 0
+      max: 15
+    - key: dex
+      label: 敏捷
+      initial: 7
+      min: 0
+      max: 15
+    - key: end
+      label: 耐久
+      initial: 7
+      min: 0
+      max: 15
+    - key: int
+      label: 知力
+      initial: 7
+      min: 0
+      max: 15
+    - key: edu
+      label: 教育
+      initial: 7
+      min: 0
+      max: 15
+    - key: soc
+      label: 社交
+      initial: 7
+      min: 0
+      max: 15
+  skills_vocab:
+    - 操縦
+    - 工学
+    - 医学
+    - 航法
+    - 交渉
+    - 隠密
+    - 射撃
+    - 生存
+  progression: false
+  excluded: 「Traveller」の商標は使えない。無改変の丸写し販売は CSL で不可（CFW は素材を要約して使う）。
+  provenance:
+    - element: dice
+      source: Cepheus Engine SRD の 2d6 と目標8
+      verified: confirmed
+    - element: profile
+      source: 特性値6種（2d6 の物差し）
+      verified: confirmed
+    - element: material
+      source: SRD から起こした要約
+      verified: confirmed
+- id: wwn
+  name: Without Number 系（サンドボックス）
+  license: CC0
+  dice:
+    formula: 2d6
+    target_type: at_least
+    tiers:
+      easy: 8
+      normal: 10
+      hard: 12
+  stats_profile:
+    - key: str
+      label: 筋力
+      initial: 10
+      min: 1
+      max: 30
+    - key: dex
+      label: 敏捷
+      initial: 10
+      min: 1
+      max: 30
+    - key: con
+      label: 耐久
+      initial: 10
+      min: 1
+      max: 30
+    - key: int
+      label: 知力
+      initial: 10
+      min: 1
+      max: 30
+    - key: wis
+      label: 判断力
+      initial: 10
+      min: 1
+      max: 30
+    - key: cha
+      label: 魅力
+      initial: 10
+      min: 1
+      max: 30
+  skills_vocab:
+    - 戦闘
+    - 交渉
+    - 探索
+    - 工作
+    - 知識
+    - 生存
+    - 治療
+    - 隠密
+  progression: false
+  excluded: 設定・固有名詞は SRD に含まれない。
+  provenance:
+    - element: dice
+      source: WWN/CWN SRD の技能判定（2d6）
+      verified: confirmed
+    - element: profile
+      source: 能力値6種
+      verified: confirmed
+    - element: material
+      source: SRD から起こした要約
+      verified: confirmed
+- id: ironsworn
+  name: アイアンスウォーン系（ソロ・ムーブ）
+  license: CC-BY 4.0
+  dice:
+    formula: 1d6
+    target_type: challenge
+  stats_profile:
+    - key: edge
+      label: 素早さ
+      initial: 2
+      min: 1
+      max: 3
+    - key: heart
+      label: 心
+      initial: 2
+      min: 1
+      max: 3
+    - key: iron
+      label: 鉄
+      initial: 2
+      min: 1
+      max: 3
+    - key: shadow
+      label: 影
+      initial: 2
+      min: 1
+      max: 3
+    - key: wits
+      label: 知恵
+      initial: 2
+      min: 1
+      max: 3
+  skills_vocab:
+    - 素早さ
+    - 心
+    - 鉄
+    - 影
+    - 知恵
+  progression: false
+  excluded: ルールブック全文（CC BY-NC-SA）は使わない。SRD と CC BY 側の素材だけ。
+  provenance:
+    - element: dice
+      source: Ironsworn SRD の行動ロールと挑戦ダイス
+      verified: confirmed
+    - element: profile
+      source: 能力値5種（1〜3）
+      verified: confirmed
+    - element: material
+      source: SRD から起こした要約
+      verified: confirmed
+- id: lancer
+  name: ランサー系（メカ）
+  license: Lancer Third Party License
+  dice:
+    formula: 1d20
+    target_type: at_least
+    tiers:
+      easy: 8
+      normal: 10
+      hard: 14
+  stats_profile:
+    - key: hull
+      label: 船体
+      initial: 0
+      min: -2
+      max: 6
+    - key: agility
+      label: 敏捷
+      initial: 0
+      min: -2
+      max: 6
+    - key: systems
+      label: システム
+      initial: 0
+      min: -2
+      max: 6
+    - key: engineering
+      label: 工学
+      initial: 0
+      min: -2
+      max: 6
+  skills_vocab:
+    - 船体
+    - 敏捷
+    - システム
+    - 工学
+    - 操縦
+    - ハッキング
+  progression: false
+  excluded: Massif の文章・絵の流用は不可。ロゴ不可、公式を名乗れない。
+  provenance:
+    - element: dice
+      source: Lancer の判定の芯（d20、成功線10）
+      verified: confirmed
+    - element: profile
+      source: 機体の能力4種
+      verified: confirmed
+    - element: material
+      source: 仕組みを自前の言葉で書いた要約（文章の流用なし）
+      verified: confirmed
+- id: troika
+  name: トロイカ系（奇想・軽量）
+  license: Troika! Third Party Licence
+  dice:
+    formula: 2d6
+    target_type: at_most
+  stats_profile:
+    - key: skill
+      label: 技能
+      initial: 6
+      min: 1
+      max: 12
+    - key: stamina
+      label: 体力
+      initial: 18
+      min: 0
+      max: 24
+    - key: luck
+      label: 運
+      initial: 9
+      min: 0
+      max: 12
+  skills_vocab:
+    - 技能
+    - 運
+  progression: false
+  excluded: 文章の逐語使用は不可。絵は各画家の権利。
+  provenance:
+    - element: dice
+      source: Troika! の 2d6 ロールアンダー
+      verified: confirmed
+    - element: profile
+      source: 技能・体力・運の物差しに寄せた型紙
+      verified: estimate
+    - element: material
+      source: 仕組みを自前の言葉で書いた要約（逐語なし）
+      verified: confirmed
+- id: mausritter
+  name: マウスリッター系（小さな冒険者）
+  license: CC-BY 4.0（SRD）＋ Third Party Licence
+  dice:
+    formula: 1d20
+    target_type: at_most
+  stats_profile:
+    - key: str
+      label: 力
+      initial: 10
+      min: 1
+      max: 20
+    - key: dex
+      label: 敏捷
+      initial: 10
+      min: 1
+      max: 20
+    - key: wil
+      label: 意志
+      initial: 10
+      min: 1
+      max: 20
+  skills_vocab:
+    - 力
+    - 敏捷
+    - 意志
+  progression: false
+  excluded: ロゴ不可。差別的・憎悪的内容は素材の条件で禁止。
+  provenance:
+    - element: dice
+      source: Mausritter SRD の d20 ロールアンダー
+      verified: confirmed
+    - element: profile
+      source: 能力3種
+      verified: confirmed
+    - element: material
+      source: SRD から起こした要約
+      verified: confirmed
+- id: knave
+  name: ネイヴ系（軽量 OSR）
+  license: CC-BY 4.0
+  dice:
+    formula: 1d20
+    target_type: at_least
+    tiers:
+      easy: 11
+      normal: 16
+      hard: 21
+  stats_profile:
+    - key: str
+      label: 筋力
+      initial: 11
+      min: 1
+      max: 30
+    - key: dex
+      label: 敏捷
+      initial: 11
+      min: 1
+      max: 30
+    - key: con
+      label: 耐久
+      initial: 11
+      min: 1
+      max: 30
+    - key: int
+      label: 知力
+      initial: 11
+      min: 1
+      max: 30
+    - key: wis
+      label: 判断力
+      initial: 11
+      min: 1
+      max: 30
+    - key: cha
+      label: 魅力
+      initial: 11
+      min: 1
+      max: 30
+  skills_vocab:
+    - 運動
+    - 曲芸
+    - 隠密
+    - 捜査
+    - 知覚
+    - 説得
+    - 威圧
+    - 欺瞞
+    - 治療
+    - 生存
+    - 歴史
+    - 魔法学
+  progression: false
+  excluded: 製品名としての名乗りと絵は対象外。2版のライセンスは未確認なので1版だけ。
+  provenance:
+    - element: dice
+      source: Knave 1版の判定の芯
+      verified: confirmed
+    - element: profile
+      source: 能力値の物差し（11〜20）
+      verified: estimate
+    - element: material
+      source: ルール文章から起こした要約
+      verified: confirmed
+- id: opend6
+  name: オープン D6 系（池ダイス合計）
+  license: OGL 1.0a
+  dice:
+    formula: 3d6
+    target_type: at_least
+    tiers:
+      easy: 10
+      normal: 13
+      hard: 16
+  stats_profile:
+    - key: body
+      label: 体力
+      initial: 3
+      min: 1
+      max: 5
+    - key: agility
+      label: 敏捷
+      initial: 3
+      min: 1
+      max: 5
+    - key: knowledge
+      label: 知識
+      initial: 3
+      min: 1
+      max: 5
+    - key: perception
+      label: 知覚
+      initial: 3
+      min: 1
+      max: 5
+    - key: technical
+      label: 技術
+      initial: 3
+      min: 1
+      max: 5
+    - key: presence
+      label: 存在感
+      initial: 3
+      min: 1
+      max: 5
+  skills_vocab:
+    - 体力
+    - 敏捷
+    - 知識
+    - 知覚
+    - 技術
+    - 存在感
+  progression: false
+  excluded: 「D6 System」の名は Product Identity（商標）なので、帰属文以外では使わない。
+  provenance:
+    - element: dice
+      source: D6 の池ダイス合計と難しさの物差し
+      verified: confirmed
+    - element: profile
+      source: 属性6種（ダイス数の物差し）
+      verified: estimate
+    - element: material
+      source: SRD から起こした要約。個数の固定は CFW の写像
+      verified: estimate
+
+（このページは宣言カタログの分割版の1つです。索引: https://play.createfreeworld.com/for-ai/modules ／ 全文（1ページ）: https://play.createfreeworld.com/for-ai/modules/all
+次に読むページ: https://play.createfreeworld.com/for-ai/modules/kits）

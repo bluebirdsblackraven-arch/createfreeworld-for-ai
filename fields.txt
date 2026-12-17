@@ -1,0 +1,278 @@
+# Create Free World：ワールドの欄の一覧（取り込みと道具が受ける名前）
+
+ワールドの JSON は、下の欄の名前で書きます。日本語の名前や、（）の中の別名で書いても受けます。
+ここに無い名前は取り込めません（取り込みの結果に「知らない名前」として出ます）。
+欄は全部任意です。欠けた欄は、読む時に標準の内容で補完されます。
+作者が編集画面の取り込みの欄に貼る JSON は、先頭に "cfw": 1 を入れてください。今の取り込みは、
+貼った中身で編集画面の欄を置き換えます。今の下書きを直す時も、変えない欄を含めて、ワールド全体を書いてください。
+接続の道具（update_draft）で直す時は、変えた欄だけを渡せば足ります（渡さなかった欄は残ります）。
+
+English: write the world JSON with the field names below (Japanese names and the listed aliases are
+also accepted). Unknown names are reported, not imported. Nothing is required. For the editor's import
+box, put "cfw": 1 at the top and write the whole world, unchanged fields included (the import
+replaces the editor fields).
+With the update_draft tool, pass only the fields you change.
+
+## 上の段の欄 (top-level fields)
+
+- name（名前／ワールド名、ワールドの名前、タイトル、題名、title、world_name）：ワールドの名前。 — The world's name.
+- tagline（一言紹介／ひとこと紹介、紹介文、キャッチコピー、catchphrase、logline）：一覧の札に出る短い紹介。 — Short pitch shown on the card.
+- setting（舞台／舞台設定、世界観、背景）：世界と場所の説明。 — The world and where the story happens.
+- player_role（プレイヤーの立場／立場、主人公、プレイヤーの役、player）：プレイヤーが演じる人物と、その境遇。 — Who the player is.
+- stats（数値／数値の一覧、パラメーター、ステータス、parameters、status）：物語の中で増減する数（3 つ以上が目安。12 個まで）。 — Numbers that change in play (up to 12).
+- characters（登場人物／人物、キャラクター、キャラ、人物の一覧、cast、npcs）：登場人物の名簿（人数の上限は無い）。 — Cast of characters.
+- places（場所／場所の一覧、ロケーション、locations）：場所の一覧（20 か所まで）。 — Places (up to 20).
+- goal（目標／最終目標、大きな目標）：プレイヤーの大きな目標（空でもよい）。 — The player's long-term goal (may be empty).
+- first_climax（最初の山場／山場、最初の見せ場）：最初に向かう山場。 — The first big moment.
+- objectives（目的／目的の一覧、小さな目的、クエスト、quests、missions）：達成を判定する目的（20 個まで）。 — Objectives that can be achieved (up to 20).
+- rules_text（設定文／語りの決まり、ルール、作者の決まり、rules）：語り手が守る決まり（語り口・世界の約束）。 — Rules the narrator follows.
+- glossary（名前表／用語集、用語、言葉の一覧、terms）：固有の言葉と、その意味。 — Terms and their meanings.
+- factions（勢力／勢力の一覧、組織、派閥）：勢力と、その狙い・関係。 — Factions.
+- threats（脅威／脅威の一覧、敵、危険、enemies、dangers）：脅威と、その強さ・現れ方。 — Threats.
+- panels（状態の区切り／状態パネル、パネル）：状態の欄で、数値をまとめる区切り。 — Groups of stats in the status panel.
+- tabs（特設タブ／タブ）：状態の板に足す、作者のタブ（4 つまで）。数値の key か名前で指す。 — Author tabs (up to 4).
+- achievements（実績／実績の一覧、トロフィー、trophies）：実績（12 個まで）。条件は 1 つだけ：objective か、stat と at_least か、turns か、ending。 — Achievements (up to 12), each with exactly one condition.
+- world_motion（世界の動き／世界の流れ、背景の動き）：プレイヤーと関係なく世界で進む事。 — What moves in the world on its own.
+- arcs（流れ／章立て、物語の流れ、章）：物語の大きな流れ（章）。 — Story arcs.
+- voice_samples（口調の見本／語りの見本、文体の見本）：語りの文の見本（5 つまで。文の並び）。 — Narration samples (up to 5 strings).
+- details（細部の設定／細かい設定、詳細）【秘密】：細かい設定（秘密の欄。プレイヤーには出ない）。 — Fine details (secret).
+- truth（真相／事件の真相、真実）【秘密】：作者が決めた裏の事実（秘密の欄）。 — Hidden truth (secret).
+- canon（正史／本来の歴史、既定の進路）【秘密】：何も介入が無ければ世界がたどる進路（秘密の欄）。 — Default course of events (secret).
+- timeline（時系列／事件の時系列）【秘密】：いつ・誰が・何をした、の行（24 行まで。秘密の欄）。 — Timeline rows (secret, up to 24).
+- clock（時の進み／時計、日数の数値）：時間を数える数値の key（文字でよい）。単位はその数値の unit（日・時間・刻・年など、どの単位でもよい）。false で無し。 — Stat key that counts time (its unit may be days, hours, or any other unit), or false.
+- links（数値の結びつき／連動、連動する決まり、つながり）：ある数値が動いたら、別の数値を倍率で動かす決まり（8 個まで）。 — Stat links (up to 8).
+- ending（結末／結末の条件、エンディング）：結末の条件。false で結末なし。 — Ending conditions, or false.
+- heal（全回復／行動力での回復、回復の値段）：行動力での全回復を入れるか。 — Full heal for action points (optional).
+- score_stats（点数の数値／採点する数値）：点数に入れる数値（3 つまで）。 — Stats that count toward the score (up to 3).
+- advisor_presets（相談役の質問の型／相談役の型、質問の型）：相談役に押せる質問（6 つまで）。 — Advisor quick questions (up to 6).
+- memory_docs（覚えておく文書／文書、資料、覚えておくこと）【秘密】：毎ターン語り手が読む文書（5 つまで・1 つ 1,500 字まで。秘密の欄）。 — Documents the narrator reads (secret).
+- story_cards（設定カード／ストーリーカード、物語の札）：場面で要る時だけ出す設定（30 枚まで）。 — Story cards shown when relevant (up to 30).
+- genres（ジャンル／ジャンルの一覧、genre）：ジャンル（3 つまで。決まった一覧から）。 — Genres (up to 3).
+- cover（表紙の字／表紙の指定）：札に出す 1〜2 字。 — One or two characters for the cover.
+- content_tags（内容の目安／内容の札、注意書き）：作者の申告（暴力・流血／ホラー・恐怖／大人の恋愛／重いテーマ）。 — Content notes declared by the author.
+- tags（タグ／タグの一覧、tag）：物語の要素のタグ（5 つまで・1 つ 12 字まで）。 — Tags (up to 5).
+- art（表紙の絵／札の絵）：札の絵の名前（作者が上げた絵）。 — Name of the cover image.
+- movie（紹介の動画／動画）：紹介の動画の名前（作者が上げた動画）。 — Name of the intro video.
+- dice（ダイス／サイコロ、判定）：ダイスと判定の宣言：preset（sword_world／dnd／cthulhu）か、formula（XdY）と target。 — Dice declaration.
+- system（TRPGシステム／システム、ルールシステム）：TRPG システムの宣言（使えるシステムは /for-ai/modules の systems）。 — TRPG system declaration.
+- apps（世界内アプリ／アプリ）：世界内アプリの宣言（新聞・世論・地図・帳簿・連絡）。 — In-world apps declaration.
+- kind（種類／種別）："character" で、1 人のキャラクターと話す軽量ワールド。 — "character" makes a one-character chat world.
+- greeting（挨拶／あいさつ、最初の言葉）：キャラクターの最初の言葉（kind が character の時だけ）。 — First line of a character chat.
+- opening（オープニング／最初の場面、開幕、書き出し）：入口でそのまま出す、最初の場面の文章（書いてあれば生成しない。2026-12-16）。 — Opening prose shown as-is at the entrance (when written, no scene is generated).
+- opening_moves（最初の場面の一手／最初の場面の札、開幕の札）：オープニングに添える、最初の一手の例（3つまで）。 — Example first moves shown with the opening (up to 3).
+- calendar（暦／カレンダー）：世界の暦。宣言の形は /for-ai/modules（describe_modules）の shape のとおり。 — Declaration; shape as in /for-ai/modules (describe_modules).
+- season（季節／季節の巡り）：季節の巡り。宣言の形は /for-ai/modules（describe_modules）の shape のとおり。 — Declaration; shape as in /for-ai/modules (describe_modules).
+- weather（天気／天候）：その日の天気。宣言の形は /for-ai/modules（describe_modules）の shape のとおり。 — Declaration; shape as in /for-ai/modules (describe_modules).
+- schedule（予定表／予定）：決まった時（時計の単位で数えた時点）に起きる出来事。宣言の形は /for-ai/modules（describe_modules）の shape のとおり。 — Declaration; shape as in /for-ai/modules (describe_modules).
+- timer（期限／タイマー、残り時間）：時計で数える期限。宣言の形は /for-ai/modules（describe_modules）の shape のとおり。 — Declaration; shape as in /for-ai/modules (describe_modules).
+- threshold（段階名／段階、しきい値）：数値の帯の名前。宣言の形は /for-ai/modules（describe_modules）の shape のとおり。 — Declaration; shape as in /for-ai/modules (describe_modules).
+- derived（複合ゲージ／自動で決まる数値）：数値から計算する物差し。宣言の形は /for-ai/modules（describe_modules）の shape のとおり。 — Declaration; shape as in /for-ai/modules (describe_modules).
+- decay（減衰／減っていく数値）：日ごとに減る数値。宣言の形は /for-ai/modules（describe_modules）の shape のとおり。 — Declaration; shape as in /for-ai/modules (describe_modules).
+- regen（回復／戻る数値、自然回復）：日ごとに戻る数値。宣言の形は /for-ai/modules（describe_modules）の shape のとおり。 — Declaration; shape as in /for-ai/modules (describe_modules).
+- flags（旗／フラグ）：物語の分岐の印。宣言の形は /for-ai/modules（describe_modules）の shape のとおり。 — Declaration; shape as in /for-ai/modules (describe_modules).
+- reputation（評判／評判の一覧）：相手ごとの評判。宣言の形は /for-ai/modules（describe_modules）の shape のとおり。 — Declaration; shape as in /for-ai/modules (describe_modules).
+- factionsim（勢力の動き／勢力シミュレーション）：勢力の力の推移。宣言の形は /for-ai/modules（describe_modules）の shape のとおり。 — Declaration; shape as in /for-ai/modules (describe_modules).
+- table（出来事表／ランダム表）：ランダムな出来事の表。宣言の形は /for-ai/modules（describe_modules）の shape のとおり。 — Declaration; shape as in /for-ai/modules (describe_modules).
+- draw（引き札／山札、くじ）：山札。宣言の形は /for-ai/modules（describe_modules）の shape のとおり。 — Declaration; shape as in /for-ai/modules (describe_modules).
+- craft（生産／工作、製作、クラフト）：材料と日数が要る生産。宣言の形は /for-ai/modules（describe_modules）の shape のとおり。 — Declaration; shape as in /for-ai/modules (describe_modules).
+- growth（成長／経験）：使うほど育つ数値。宣言の形は /for-ai/modules（describe_modules）の shape のとおり。 — Declaration; shape as in /for-ai/modules (describe_modules).
+- wound（負傷／傷、けが）：大きく下がった時に残る傷。宣言の形は /for-ai/modules（describe_modules）の shape のとおり。 — Declaration; shape as in /for-ai/modules (describe_modules).
+- shopstock（店の在庫／店の品ぞろえ、在庫）：店の在庫。宣言の形は /for-ai/modules（describe_modules）の shape のとおり。 — Declaration; shape as in /for-ai/modules (describe_modules).
+- routes（経路／行き先、移動、ルート）：場所のつながりと移動の日数（days は数だけを書く。「2日」と書くと読めない）。宣言の形は /for-ai/modules（describe_modules）の shape のとおり。 — Declaration; shape as in /for-ai/modules (describe_modules).
+- doom（終末時計／破滅の時計）：満ちると結末へ渡る時計。宣言の形は /for-ai/modules（describe_modules）の shape のとおり。 — Declaration; shape as in /for-ai/modules (describe_modules).
+- evidence（証拠／証拠の一覧、証拠品、手がかり、clues）【秘密】：証明できる物（24 個まで。秘密の欄：見かけのほかはプレイヤーに出ない）。 — Evidence items (secret, up to 24).
+- cards（カード／カードゲーム、デッキ）：オリジナルカードゲーム。宣言の形は /for-ai/modules（describe_modules）の shape のとおり。 — Declaration; shape as in /for-ai/modules (describe_modules).
+- territory（領土／領地、実地図）：実地図の領土。宣言の形は /for-ai/modules（describe_modules）の shape のとおり。 — Declaration; shape as in /for-ai/modules (describe_modules).
+- dominion（支配／場所の支配）：架空の場所地図の支配。宣言の形は /for-ai/modules（describe_modules）の shape のとおり。 — Declaration; shape as in /for-ai/modules (describe_modules).
+- src_lang（元の言語／原典の言語、書いた言語、language）：このワールドを書いた言語（ja／en など。書かなければ自動で判定）。 — Language the world is written in.
+- play_hints（遊び方の目安／遊び方の助言）：札に出す目安：goals（目的の有無を出すか）・difficulty（gentle／normal／severe）。 — Play hints for the card.
+- starts（始まり／始まりの一覧、開始の選択肢、スタート）：始める時に選べる立場（12 個まで）。 — Selectable starts (up to 12).
+- stream_policy（配信の扱い／配信）：ask（事前に連絡）か ng（配信しない）。書かなければ、配信してよい。 — "ask" or "ng"; omit to allow streaming.
+- cycle（周期／サイクル、繰り返し）：時計で巡る周期と、戻りの決まり。宣言の形は /for-ai/modules（describe_modules）の shape のとおり。 — Declaration; shape as in /for-ai/modules (describe_modules).
+
+## 行の中の欄 (fields inside rows)
+
+### stats（数値）
+- key（内部キー／キー、id）：英小文字の短い名前（省くと自動）
+- label（名前／ラベル、表示名、name）：画面に出る名前（必須）
+- initial（初期値／初めの値、最初の値）
+- min（最小／最小値、下限）
+- max（最大／最大値、上限）
+- max_delta（1回の増減の上限／増減の上限）
+- unit（単位）
+- group（対象／グループ）：束ねる対象の名前（自由な文）
+- gauge（棒／ゲージ）：状態の欄で棒にするか（true／false）
+
+### characters（登場人物）
+- name（名前／名）：必須
+- personality（性格）
+- relation（関係／プレイヤーとの関係、間柄）
+- id（印）：保存の時にサーバーが付ける
+- role（役割／役）
+- persona（人物像）
+- greeting（第一声／出会った時の第一声）
+- avatar_emoji（絵文字）
+- portrait（顔絵／肖像）：作った絵の名前
+- standing（立ち絵／全身の絵）：作った絵の名前
+- appearance（見た目／外見、容姿）
+- examples（会話例／台詞の例）：「あなた：…／{名前}：…」の掛け合い
+- secret（秘密／人物の秘密）：この人物だけが知ること（秘密）
+- culprit（犯人／犯人の印）：true で犯人（秘密）
+- spotlight（発言時の立ち絵）：true で、発言の時に立ち絵を出す
+- char_ref（本体参照／キャラ本体、本体）：{"id": 本体の id, "version": 版}。本体（characters/ の正本）を指す。行に書いた欄が本体より勝つ
+- beh_principle（行動原理／どう行動するか）：どう行動するかの核（任意）
+- beh_goal（目的（行動）／目指すもの）：この人物が目指していること（任意）
+- beh_desire（欲望／欲しいもの）：本当は欲しいもの（任意）
+- beh_fear（恐怖／恐れていること）：恐れていること（任意）
+- beh_weakness（弱点）：弱点・苦手（任意）
+- beh_belief（信念／価値観）：譲れない考え（任意）
+- beh_secret（秘密（行動）／隠していること）：人には言えない事情。行動の出方に影響する（任意）
+- beh_habits（習慣／癖）：普段の習慣・癖（任意）
+- beh_initiative（自発性／自分からすること）：相手を待たず自分からすること（任意）
+- beh_cooperation（協調性／協力のしかた）：人と協力する時の出方（任意）
+- beh_conflict（対立時の対応／揉めた時）：対立した時の出方（任意）
+- beh_betrayal（裏切りの条件／裏切り）：どんな時に裏切るか／裏切らないか（任意）
+- beh_change（変化する条件／変わる条件）：どんな出来事で変わっていくか（任意）
+- core_fixed（絶対に変えてほしくない設定／変えない設定）：どの世界でも変えない核（任意）
+- core_adaptable（世界に合わせて変更可能な設定／変えてよい設定）：置く世界に合わせて変えてよい部分（任意）
+
+### places（場所）
+- name（名前／名）：必須
+- note（説明／メモ、概要、description）
+
+### objectives（目的）
+- id（印）：英小文字（省くと自動）。実績や結末から指す
+- text（内容／文、目的、説明、description）：必須
+- stat_at_least（数値の条件／条件）：{"stat": 数値の key, "at_least": 数} で達成
+
+### glossary（名前表）
+- term（言葉／用語、名前、name）：必須
+- note（説明／意味、description）
+
+### factions（勢力）
+- name（名前／名）：必須
+- aim（狙い／目的、目標）
+- relations（関係／他との関係）
+
+### threats（脅威）
+- name（名前／名）：必須
+- strength（強さ／規模、危険度）
+- appears（現れ方／現れる時、出現）
+
+### panels（状態の区切り）
+- title（名前／題、name）
+- stats（数値）：数値の key の並び
+
+### tabs（特設タブ）
+- key（内部キー／キー）
+- title（名前／題、name）：必須
+- stats（数値）：数値の key か名前の並び（必須）
+
+### achievements（実績）
+- id（印）
+- title（名前／題、name）：必須
+- note（説明／説明文、description）
+- objective（目的）：条件：この目的の id を果たした
+- stat（数値）：条件：この数値の key が at_least 以上
+- at_least（以上）：stat と組で使う数
+- turns（ターン数）：条件：このターン数を遊んだ
+- ending（結末）：条件：win／lose／any の結末に着いた
+- 条件を {"condition": {"stat": …, "at_least": …}} の形で書いても受けます。条件を文で書いた実績は、取り込めません（直したことに理由が出ます）。
+
+### arcs（流れ）
+- title（題／名前、name）：必須
+- goal（目標／目的）
+
+### timeline（時系列）
+- when（いつ／時刻、時）：必須
+- who（誰が／誰、人物）
+- what（何をした／出来事、できごと、event）：必須
+
+### links（数値の結びつき）
+- from（元の数値／元）：数値の key
+- to（先の数値／先）：数値の key
+- ratio（倍率）：-10〜10（0 は不可）
+- on_floor（尽きた時の文）
+- until（止める目的）：この目的の id が果たされたら止まる
+- resolve（解決）：{"if_achieved": 目的の id, "then_achieve": 目的の id}
+
+### ending（結末）
+- enabled（入れる）
+- win（勝ち／勝ちの条件）：文
+- lose（負け／負けの条件）：文
+- win_when（勝ちの判定）：all_objectives／none／目的の id の並び
+- lose_when（負けの判定）：[{"stat": 数値の key, "at_most": 数}]
+- turn_limit（ターン数／短編のターン数）：短編の目安のターン数（5〜60）。短編集の棚とテストプレイの長さの目安で、遊びがこのターン数で終わることはない
+- image（絵／エンディングの絵）：結末の札に出す絵の名前
+
+### heal（全回復）
+- enabled（入れる）：true で入れる
+- stat（数値）：回復する数値の key
+- cost（値段）：5〜200
+
+### score_stats（点数の数値）
+- stat（数値）：数値の key
+- target（目標値／満点の値）
+
+### advisor_presets（相談役の質問の型）
+- label（ボタンの名前／名前、name）：必須（12 字まで）
+- prompt（質問／問い、質問文）：必須（160 字まで）
+
+### memory_docs（覚えておく文書）
+- title（題／見出し、名前）
+- text（本文／内容、content、body）：必須
+
+### story_cards（設定カード）
+- title（見出し／題、名前、name）
+- keywords（キーワード／keys、key）：語の並び（読点・カンマ区切りの文でもよい）
+- text（本文／内容、entry、content、body）：必須（600 字まで）
+
+### play_hints（遊び方の目安）
+- goals（目的を出す）：true／false
+- difficulty（難易度）：gentle／normal／severe
+
+### evidence（証拠）
+- name（名前／名）：必須
+- kind（種類）：thing（物証）／doc（文書）／word（証言）／proof（達成の証）
+- face（見かけ／見た目、外見）：見つけた時にプレイヤーが知る見かけ
+- means（実際に示すこと／示すこと、意味）：何を証明するか（語り手だけが持つ）
+- means_open（意味を見せる）：true で、実際に示すことをプレイヤーにも見せる
+- core（核心／核心の印）：true で、核心の証拠
+- where（置き場所／場所、在り処、ありか、location、place）：見つかる場所
+- who（話す人／証言者）：証言（word）の時、話す人
+- holder（最初の持ち主／持ち主、所持者、owner）：最初に持っている人物
+- count（数える）：true で、個数で数える
+- for（何の証明／証明）：達成の証（proof）の時、何の証明か
+- present_flags（提示の旗）：[{"present_to": 相手, "flag": 旗の名前}]
+
+### starts（始まり）
+- id（印）：英小文字で始まる（必須）
+- label（名前／name）：選ぶ札の名前（必須）
+- summary（要約／説明）：選ぶ札の説明（120 字まで）
+- feel（手触り／雰囲気）：30 字まで
+- base（元のまま）：true で、元のワールドそのままの始まり
+- role（立場／プレイヤーの立場）：プレイヤーの立場を上書き
+- tagline（一言紹介）
+- setting（舞台）
+- note（追記）：設定文の終わりに足す
+- goal（目標）
+- first_climax（最初の山場）
+- details（細部の設定）
+- world_motion（世界の動き）
+- stats（初めの数値）：{数値の key: 初めの値}
+- items（初めの持ち物／持ち物）：品物の名前の並び
+- characters（登場人物）
+- places（場所）
+- glossary（名前表）
+- factions（勢力）
+- threats（脅威）
+- arcs（流れ）
+- voice_samples（口調の見本）
+- advisor_presets（相談役の質問の型）
+- memory_docs（覚えておく文書）
+- ending（結末）：{"win": 文, "lose": 文}
+- floor（期限の文）：{受け側の数値の key: 文}
+- objectives（目的の文）：{目的の id: 文}
+
+数を書く欄（日数・初期値など）には、数だけを書きます（「2日」ではなく 2）。
+Numbers must be plain numbers (2, not "2 days").

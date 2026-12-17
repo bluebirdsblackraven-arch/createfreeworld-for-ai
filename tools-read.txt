@@ -1,0 +1,84 @@
+# 道具カタログ（Create Free World）— 読む道具
+
+道具カタログの分割版です。読む道具（下書き・見取り図・カタログ・公開後の見え方・変更リクエストの行方）を載せています。道具の全体像は索引にあります。
+
+## tools
+- name: list_drafts
+  description: 自分の下書きワールドの一覧（id・名前・一言紹介・公開中かどうか・保存した時刻）。中身は出さない。
+  inputSchema:
+    type: object
+    properties: {}
+    additionalProperties: false
+  annotations:
+    readOnlyHint: true
+- name: get_draft
+  description: 自分の下書きを1つ読む。raw（作者の入力そのまま）と world（補完して動く形にしたもの）、filled（補完で埋めた欄）、fixed（補完で直したこと）、saved（保存の時刻。update_draft の if_saved に渡せる）を返す。全体像を一覧で掴むには get_overview が向きます（続きを直す前の把握に）。
+  inputSchema:
+    type: object
+    properties:
+      world_id:
+        type: string
+        description: 下書きの id
+    required:
+      - world_id
+    additionalProperties: false
+  annotations:
+    readOnlyHint: true
+- name: get_overview
+  description: 自分の下書きの見取り図を読む：物語（舞台・立場・目標・目的・山場・結末）／登場人物（肖像の参照つきの名簿）／場所／数値／道具（宣言したアプリとモジュール）／そのほか（勢力・脅威・タブ・実績・名前表）を、区画の一覧の形で返す。編集画面の見取り図と同じ要約の作法。既存の下書きを理解して続きを直す時の、最初の取得に向きます。
+  inputSchema:
+    type: object
+    properties:
+      world_id:
+        type: string
+        description: 下書きの id
+    required:
+      - world_id
+    additionalProperties: false
+  annotations:
+    readOnlyHint: true
+- name: describe_modules
+  description: 宣言カタログ：このプラットフォームで宣言できるモジュール（ダイス等）と世界内アプリ（新聞・世論・地図・帳簿・連絡）の一覧と、各宣言の正確な形、流儀のプリセット、仕組みのキット（ジャンル別の型）の目録を返す。宣言を書く前に、語彙を知るための道具。返るのは台帳の実物（実装済みの物だけ）です。
+  inputSchema:
+    type: object
+    properties: {}
+    additionalProperties: false
+  annotations:
+    readOnlyHint: true
+- name: list_materials
+  description: 素材カタログ：素材の棚の目録（顔の在庫の一覧＝id・絵のURL・系統・役柄と、雛形・人物と舞台のセット・仕組みのキットの id）と、登場人物の肖像（portrait）の参照の形を返す。ここは参照までで、肖像の割り当ての変更は編集画面で行います。
+  inputSchema:
+    type: object
+    properties: {}
+    additionalProperties: false
+  annotations:
+    readOnlyHint: true
+- name: get_player_view
+  description: 公開後の読み取り専用ビュー：自分のワールドが、利用者にどう見えているかを読む。中身は、名無しの利用者が見る詳しい画面（world_info）そのもの。まだ公開していないワールドは、公開の状態だけが返り、見え方（info）は付かない。読み取りだけで、公開の状態は変えられない。
+  inputSchema:
+    type: object
+    properties:
+      world_id:
+        type: string
+        description: 下書きの id
+    required:
+      - world_id
+    additionalProperties: false
+  annotations:
+    readOnlyHint: true
+- name: get_edit_request
+  description: 変更リクエストの行方を読む（読み取りだけ）。公開中・リンク共有中のワールドへの update_draft は、本人の承認待ち（approval_pending）になる。その approval_id を渡すと、状態（pending＝承認待ち／approved＝承認されて反映済み／rejected＝却下／expired＝期限切れ）が返る。approved の時は、反映された欄（changed・removed）も付く。 English: Reads the outcome of a pending edit request by its approval_id: pending / approved (applied, with changed and removed fields) / rejected / expired.
+  inputSchema:
+    type: object
+    properties:
+      approval_id:
+        type: string
+        description: update_draft が返した approval_id
+    required:
+      - approval_id
+    additionalProperties: false
+  annotations:
+    readOnlyHint: true
+
+（このページは道具カタログの分割版の1つです。索引: https://play.createfreeworld.com/for-ai/tools ／ 全文（1ページ）: https://play.createfreeworld.com/for-ai/tools/all
+次に読むページ: https://play.createfreeworld.com/for-ai/tools/create）

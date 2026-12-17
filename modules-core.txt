@@ -1,0 +1,239 @@
+# 宣言カタログ（Create Free World）— 中核モジュール
+
+宣言カタログの分割版（中核モジュール）です。宣言の作法と、TRPGシステム以外のモジュール、世界内アプリの宣言、数値の欄を載せています。system モジュールと使えるシステムの一覧は https://play.createfreeworld.com/for-ai/modules/systems-1 と https://play.createfreeworld.com/for-ai/modules/systems-2 にあります。
+
+## how_to
+宣言は、create_draft／update_draft の world の中の欄として渡す（apps は apps 欄、ダイスは dice 欄）。保存はそのまま受け付け、読む時に補完（normalize）が整える。使えない宣言は静かに落とされ、get_draft／build_draft の fixed に理由が出る。宣言は、編集画面のフォームからも同じ物が書ける（外部だけの宣言は無い）
+
+## modules
+- name: dice
+  kind: module
+  field: dice
+  shape:
+    preset: 流儀の名前（sword_world／dnd／cthulhu）。formula と target をまとめて展開する
+    formula: ダイスの式（XdY の形。例：2d6、1d20、1d100）
+    target:
+      type: at_least（目標値以上で成功）／at_most（対象値以下で成功）
+      at_least:
+        tiers:
+          easy: 数値
+          normal: 数値（必須）
+          hard: 数値
+        margin: 成功と代償つき成功の境（既定2）
+      at_most:
+        from_stat: 対象を、その判定に使う数値の現在値にするか
+        value: 対象の固定値（from_stat でない時は必須）
+        offsets:
+          easy: 20
+          normal: 0
+          hard: -20
+        margin: 成功と代償つき成功の境（既定20）
+    skills: 判定に使う数値の key の並び（空なら、時計と所持金を除く全数値）
+    hidden: 出目をプレイヤーに見せない（true）
+  presets:
+    sword_world:
+      formula: 2d6
+      target:
+        type: at_least
+        tiers:
+          easy: 7
+          normal: 9
+          hard: 11
+        margin: 2
+    dnd:
+      formula: 1d20
+      target:
+        type: at_least
+        tiers:
+          easy: 10
+          normal: 15
+          hard: 20
+        margin: 5
+    cthulhu:
+      formula: 1d100
+      target:
+        type: at_most
+        from_stat: true
+        margin: 20
+        offsets:
+          easy: 20
+          normal: 0
+          hard: -20
+  note: 判定（ダイス）をコードが振る仕組み。宣言したワールドでだけ動く
+- name: calendar
+  kind: module
+  field: calendar
+  shape: {"months": [{"name": "月名", "days": 30}], "weekdays": ["曜日の名前"], "start": {"year": 1, "month": 1, "day": 1}}
+  note: 世界の暦。時計の値から年月日と曜日をコードが数える（日付換算は時計の単位が日の時だけ。時間などの時計では日付を作らず、経過を単位のまま出す）。状態は持たない。
+- name: season
+  kind: module
+  field: season
+  shape: {"seasons": [{"name": "春", "days": 90}], "offset": 0, "effects": {"冬": [{"stat": "数値", "delta": -1}]}}
+  note: 季節の巡り。変わり目に季節ごとの効果（数値の増減など）をコードが適用する。
+- name: weather
+  kind: module
+  field: weather
+  shape: {"kinds": [{"name": "晴れ", "weight": 3}, {"name": "雨", "weight": 1}]}
+  note: その日の天気。重みつきの抽選はコード側（種はセッションと日で決まる）。
+- name: schedule
+  kind: module
+  field: schedule
+  shape: {"events": [{"day": 10, "name": "祭りの日", "text": "当日の出来事の文", "effects": [{"stat": "数値", "delta": 1}]}]}
+  note: 決まった時（時計の値）に起きる出来事。その時が来たらコードが届け、効果も適用する（届けた印は台帳側）。day は時計の単位で数える（日単位の時計なら日数、時間の時計なら時間）。
+- name: timer
+  kind: module
+  field: timer
+  shape: {"timers": [{"name": "援軍の到着", "days": 5, "start": {"flag": "旗の名前"}, "effects": [{"stat": "数値", "delta": 1}], "text": "到着した時の文"}]}
+  note: 時計の単位で数える期限。始まりの条件・残り・到着はコード側で数え、到着はその時に届く（プレイヤーを勝手に動かさない）。days は時計の単位で数える（日単位の時計なら日数、時間の時計なら時間）。
+- name: cycle
+  kind: module
+  field: cycle
+  shape: {"every": 7, "times": 7, "count": "数値", "until": "目的のid", "reset": {"items": true, "stats": ["数値"], "promises": true, "evidence": true}, "text": "戻った時に語り手へ渡す文"}
+  note: 周期の戻り：時計が every 進むごとに、宣言した物を最初の状態へ戻す。周の数は時計からコードが計算し、count の数値へ入れる（語り手の申告は当てない）。times は周の数の上限（最後の周の終わりでは戻らない）。until の目的を果たしたら戻らない。
+- name: threshold
+  kind: module
+  field: threshold
+  shape: [{"stat": "数値のキー", "stages": [{"at_least": 0, "name": "清浄"}, {"at_least": 50, "name": "汚染"}]}]
+  note: 数値の帯に名前を付ける。段階が変わったターンは台帳に残る。
+- name: derived
+  kind: module
+  field: derived
+  shape: [{"label": "戦力", "terms": [{"stat": "数値のキー", "weight": 1.0}], "base": 0, "min": 0, "max": 999}]
+  note: 複数の数値から計算する物差し。保存せず、表示のたびにコードが計算する。
+- name: decay
+  kind: module
+  field: decay
+  shape: [{"stat": "数値のキー", "amount": 2, "event": "底に届いた時の文"}]（amount の代わりに rate（％）も可）
+  note: 日が過ぎるごとに減る数値。下限に届いたターンは出来事として語り手へ渡る。
+- name: regen
+  kind: module
+  field: regen
+  shape: [{"stat": "数値のキー", "amount": 3, "up_to": 80}]
+  note: 日が過ぎるごとに回復する数値（up_to まで）。
+- name: flags
+  kind: module
+  field: flags
+  shape: [{"name": "旗の名前", "set_when": {"stat": "数値のキー", "at_least": 10}, "clear_when": {"stat": "数値のキー", "at_most": 3}}]
+  note: 物語の分岐の印。条件はコードが判定し、立った旗は語り手へ毎ターン渡る。旗の名前が特定の相手や出来事を指す時は、set_when に "match": "根拠の言葉" を足すこと：その数値が動いたターンの記録（変化の理由）に根拠の言葉がある時にだけ立つ。数だけの一致では立てない（例：仲間の数だけで「猿が仲間になった」は立てない）。
+- name: reputation
+  kind: module
+  field: reputation
+  shape: [{"name": "相手の名前", "initial": 0, "min": -100, "max": 100, "stages": [{"at_least": -100, "name": "敵視"}, {"at_least": 30, "name": "信頼"}], "rules": [{"when": {"objective": "目的のid"}, "delta": 10}], "per_day": 0}]
+  note: 相手ごとの評判の数値と段階。条件が成り立つターンに規則の分だけ動く（台帳側で保持）。
+- name: factionsim
+  kind: module
+  field: factionsim
+  shape: {"period_days": 7, "factions": [{"name": "勢力名", "values": {"力": 50}}], "drift": [{"faction": "勢力名", "key": "力", "delta": 1}], "contests": [{"a": "勢力名", "b": "勢力名", "key": "力", "gain": 5}]}
+  note: 勢力ごとの力・影響が期間ごとに動く。推移（drift）と抗争（contest）はコードが精算する。
+- name: territory
+  kind: module
+  field: territory
+  shape: {"base": "japan_pref", "bind": {"場所の名前": "地域id"}, "control": {"地域id": "勢力名"}}
+  note: 実地図（土台は japan_pref＝都道府県／world_countries＝世界の国／japan_provinces＝日本の旧国）の領土。bind は場所を地図の地域へ結び、control は地域ごとの支配勢力（初期値）。支配の変化は語り手の合図（mods.territory）でコードが記録し、地図に色で出る。
+- name: dominion
+  kind: module
+  field: dominion
+  shape: {"control": {"場所の名前": "勢力名"}}
+  note: 架空の場所地図の支配。control は場所ごとの支配勢力（初期値）で、勢力名はfactions 名簿の名前（名簿が無い世界では自由な文字列）。支配の変化は語り手の合図（mods.dominion）でコードが記録し、地図に色で出る。
+- name: table
+  kind: module
+  field: table
+  shape: {"tables": [{"name": "表の名前", "trigger": "daily|manual|both", "entries": [{"text": "出来事の文", "weight": 1, "effects": [{"stat": "数値のキー", "delta": 1}]}]}]}
+  note: ランダムな出来事の表。抽選はコード側。daily は日が変わるたび、manual は語り手の合図で引く。
+- name: draw
+  kind: module
+  field: draw
+  shape: {"cards": [{"name": "札の名前", "count": 2}], "reshuffle": true}
+  note: 山札。語り手の合図（mods.draw）でコードが引き、残りと引いた札は台帳側で持つ。
+- name: craft
+  kind: module
+  field: craft
+  shape: {"recipes": [{"name": "品物の名前", "needs": ["材料の名前"], "days": 2, "gives": "出来上がる物の名前"}]}
+  note: 材料と日数が要る生産。語り手の合図（mods.craft）で材料を消費して仕掛かり、日が来たら完成する（台帳側）。
+- name: growth
+  kind: module
+  field: growth
+  shape: [{"stat": "数値のキー", "xp_per_level": 5, "step": 1}]
+  note: 使うほど育つ数値。判定に使った回数と伸びたターンをコードが数え、経験値が満ちると値が上がる。
+- name: wound
+  kind: module
+  field: wound
+  shape: {"stat": "体の数値のキー", "on_drop": 10, "kinds": [{"name": "軽傷", "from": 10, "days": [2, 4]}, {"name": "重傷", "from": 25, "days": [5, 10]}]}
+  note: 体の数値が大きく下がったターンに傷が残る。重さで種類が決まり、治る日はコードが数える。
+- name: shopstock
+  kind: module
+  field: shopstock
+  shape: {"period_days": 7, "items": [{"name": "品物の名前", "stock": 5, "restock": 2}]}
+  note: 店の在庫。手に入れた分だけ減り（0 で止まる）、期間ごとに補充される。在庫は語り手への事実で、手に入れた物を取り上げはしない（数は台帳側）。
+- name: routes
+  kind: module
+  field: routes
+  shape: {"start": "場所の名前", "routes": [{"from": "場所", "to": "場所", "days": 2, "oneway": false}]}
+  note: 場所のつながりと移動の日数。語り手の合図（mods.travel）でコードが時計を進め、現在地は台帳側で持つ。
+- name: doom
+  kind: module
+  field: doom
+  shape: {"name": "時計の名前", "marks": 10, "triggers": [{"per_day": 1}, {"when": {"flag": "旗の名前"}, "add": 3}], "effects": [{"stat": "数値のキー", "set": 0}], "text": "満ちた時の文"}
+  note: 満ちると結末側へ渡る時計。進みは条件の立ち上がりと日数でコードが数える（満ちた時の効果で結末の条件につなげる）。
+- name: evidence
+  kind: module
+  field: evidence
+  shape: [{"name": "証拠の名前", "kind": "thing（物証）／doc（文書）／word（証言）／proof（達成の証）", "face": "見つけた時にプレイヤーが知る見かけ", "means": "実際に示すこと（その証拠が何を証明するか。語り手だけが持つ）", "core": true, "where": "置き場所・出どころ", "holder": "最初に握っている人物", "who": "証言を話す人物（kind が word の時）", "count": true, "for": "何の証明か（proof の時。依頼名や提出先）", "means_open": false, "present_flags": [{"present_to": "人物名", "flag": "旗の名前"}]}]
+  note: 台帳の事実に裏づけられた「証明できる物」。見つける・聞き取る・提示する・提出する・公にする・破棄する動きをコードが検証して記録する（数値は動かさない）。未発見の証拠と「実際に示すこと」はプレイヤーに見えず、語り手だけが裏で持つ。
+- name: cards
+  kind: module
+  field: cards
+  shape: {"deck": [{"name": "カードの名前", "text": "説明", "count": 3, "cost": {"stat": "数値のキー", "amount": 1}, "effects": [{"stat": "数値のキー", "delta": -3}, {"draw": 1}], "stay": false, "rare": "レア"}], "hand_size": 5, "draw_per_turn": 1, "hand_limit": 7, "reshuffle": true, "opponent": {"name": "相手の名前", "deck": [{"name": "カードの名前", "count": 2}], "hand_size": 4, "draw_per_turn": 1}}
+  note: オリジナルカードゲーム。山札・手札・場・捨て札はコードが持ち、持っていないカードは出せない。効果は決まった型（数値・旗・持ち物・出来事・カードを引く）だけで書く。opponent を書くと相手の山札・手札もコードが持つ（中身はプレイヤーに見せない）。
+
+## apps_declaration
+field: apps
+shape:
+  <アプリ名>:
+    label: 世界に合わせた表示名（24字まで。空なら通常の名前）
+  paper: false と書くと新聞を明示的に切る（紙だけの特別な形）。それ以外は上の形
+  feed:
+    skin: sns／board／rumor／camp（世論の皮）
+    gen: 生成の有無
+note: 宣言はワールドの apps 欄に書く。新聞（paper）だけは宣言が無くても出る（既定で入っている）。他のアプリは宣言した時だけ出る。壊れた宣言は静かに落とされ、get_draft／build_draft の fixed に出る
+
+## apps
+- name: paper
+  label_default: 新聞
+  shelf: true
+  ready: true
+  note: 面が実装済み
+- name: feed
+  label_default: 世論
+  shelf: true
+  ready: true
+  note: 面が実装済み
+- name: map
+  label_default: 地図
+  shelf: true
+  ready: true
+  note: 面が実装済み
+- name: book
+  label_default: 帳簿
+  shelf: true
+  ready: true
+  note: 面が実装済み
+- name: contact
+  label_default: 連絡
+  shelf: false
+  ready: true
+  note: 面が実装済み
+
+## stat_fields
+label: 名前
+key: 英小文字の key（任意）
+initial: 初期値
+min: 下限
+max: 上限
+max_delta: 1ターンで動いてよい幅
+unit: 単位
+group: 対象（その数値がつく相手。任意）
+gauge: 棒で出すか
+
+（このページは宣言カタログの分割版の1つです。索引: https://play.createfreeworld.com/for-ai/modules ／ 全文（1ページ）: https://play.createfreeworld.com/for-ai/modules/all
+次に読むページ: https://play.createfreeworld.com/for-ai/modules/systems-1）

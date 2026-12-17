@@ -1,0 +1,3969 @@
+# 宣言カタログ（Create Free World）
+
+外部AI向けの宣言カタログです。MCP の describe_modules と同じ中身を、文章の形で出したものです。
+
+## how_to
+宣言は、create_draft／update_draft の world の中の欄として渡す（apps は apps 欄、ダイスは dice 欄）。保存はそのまま受け付け、読む時に補完（normalize）が整える。使えない宣言は静かに落とされ、get_draft／build_draft の fixed に理由が出る。宣言は、編集画面のフォームからも同じ物が書ける（外部だけの宣言は無い）
+
+## modules
+- name: dice
+  kind: module
+  field: dice
+  shape:
+    preset: 流儀の名前（sword_world／dnd／cthulhu）。formula と target をまとめて展開する
+    formula: ダイスの式（XdY の形。例：2d6、1d20、1d100）
+    target:
+      type: at_least（目標値以上で成功）／at_most（対象値以下で成功）
+      at_least:
+        tiers:
+          easy: 数値
+          normal: 数値（必須）
+          hard: 数値
+        margin: 成功と代償つき成功の境（既定2）
+      at_most:
+        from_stat: 対象を、その判定に使う数値の現在値にするか
+        value: 対象の固定値（from_stat でない時は必須）
+        offsets:
+          easy: 20
+          normal: 0
+          hard: -20
+        margin: 成功と代償つき成功の境（既定20）
+    skills: 判定に使う数値の key の並び（空なら、時計と所持金を除く全数値）
+    hidden: 出目をプレイヤーに見せない（true）
+  presets:
+    sword_world:
+      formula: 2d6
+      target:
+        type: at_least
+        tiers:
+          easy: 7
+          normal: 9
+          hard: 11
+        margin: 2
+    dnd:
+      formula: 1d20
+      target:
+        type: at_least
+        tiers:
+          easy: 10
+          normal: 15
+          hard: 20
+        margin: 5
+    cthulhu:
+      formula: 1d100
+      target:
+        type: at_most
+        from_stat: true
+        margin: 20
+        offsets:
+          easy: 20
+          normal: 0
+          hard: -20
+  note: 判定（ダイス）をコードが振る仕組み。宣言したワールドでだけ動く
+- name: system
+  kind: module
+  field: system
+  shape: {"id": "登録簿のシステム id", "dice": {"formula": "上書き（任意）"}, "notes": "作者の自由メモ（任意）"}
+  note: オープンライセンスの TRPG システムを束ねて宣言する。ダイス宣言はシステム既定に合成され、帰属表示はコードが自動で出す（作者は消せない）。使えるシステムの一覧と型紙は宣言カタログの systems にある
+  systems:
+    - id: srd521
+      name: SRD 5.2 系ファンタジー
+      license: CC-BY 4.0
+      dice:
+        formula: 1d20
+        target_type: at_least
+        tiers:
+          easy: 10
+          normal: 15
+          hard: 20
+      stats_profile:
+        - key: str
+          label: 筋力
+          initial: 10
+          min: 1
+          max: 30
+        - key: dex
+          label: 敏捷
+          initial: 10
+          min: 1
+          max: 30
+        - key: con
+          label: 耐久
+          initial: 10
+          min: 1
+          max: 30
+        - key: int
+          label: 知力
+          initial: 10
+          min: 1
+          max: 30
+        - key: wis
+          label: 判断力
+          initial: 10
+          min: 1
+          max: 30
+        - key: cha
+          label: 魅力
+          initial: 10
+          min: 1
+          max: 30
+      skills_vocab:
+        - 運動
+        - 曲芸
+        - 隠密
+        - 捜査
+        - 知覚
+        - 説得
+        - 威圧
+        - 欺瞞
+        - 治療
+        - 生存
+        - 歴史
+        - 魔法学
+      progression: true
+      excluded: 製品版だけのクラス・呪文・モンスターの固有名は使わない（SRD の範囲だけ）。
+      provenance:
+        - element: dice
+          source: SRD 5.2.1 の判定の芯（d20＋修正 vs DC）
+          verified: confirmed
+        - element: profile
+          source: SRD 5.2.1 の能力値6種
+          verified: confirmed
+        - element: material
+          source: SRD 5.2.1 から起こした要約
+          verified: confirmed
+        - element: progression
+          source: 経験点の表は SRD 外の空白を CFW が自前で埋めた値
+          verified: estimate
+    - id: srd35
+      name: SRD 3.5 系ファンタジー（旧版）
+      license: OGL 1.0a
+      dice:
+        formula: 1d20
+        target_type: at_least
+        tiers:
+          easy: 10
+          normal: 15
+          hard: 20
+      stats_profile:
+        - key: str
+          label: 筋力
+          initial: 10
+          min: 1
+          max: 30
+        - key: dex
+          label: 敏捷
+          initial: 10
+          min: 1
+          max: 30
+        - key: con
+          label: 耐久
+          initial: 10
+          min: 1
+          max: 30
+        - key: int
+          label: 知力
+          initial: 10
+          min: 1
+          max: 30
+        - key: wis
+          label: 判断力
+          initial: 10
+          min: 1
+          max: 30
+        - key: cha
+          label: 魅力
+          initial: 10
+          min: 1
+          max: 30
+      skills_vocab:
+        - 運動
+        - 曲芸
+        - 隠密
+        - 捜査
+        - 知覚
+        - 説得
+        - 威圧
+        - 欺瞞
+        - 治療
+        - 生存
+        - 歴史
+        - 魔法学
+        - 聞き耳
+        - 目星
+        - 忍び足
+        - 開錠
+        - 装置無力化
+      progression: true
+      excluded: 経験点の表・能力値の決め方など SRD に無い部分は CFW の自前値。ビホルダー等の固有モンスターは Product Identity で対象外。
+      provenance:
+        - element: dice
+          source: Revised SRD の判定の芯
+          verified: confirmed
+        - element: profile
+          source: Revised SRD の能力値6種
+          verified: confirmed
+        - element: material
+          source: Revised SRD から起こした要約
+          verified: confirmed
+        - element: progression
+          source: 経験点の表は SRD 外（深掘り §1.5）。式の形は 3.5 の通例に寄せた CFW の自前値
+          verified: estimate
+    - id: pf2
+      name: パスファインダー2版リマスター系
+      license: ORC
+      dice:
+        formula: 1d20
+        target_type: at_least
+        tiers:
+          easy: 10
+          normal: 15
+          hard: 20
+      stats_profile:
+        - key: str
+          label: 筋力
+          initial: 10
+          min: 1
+          max: 30
+        - key: dex
+          label: 敏捷
+          initial: 10
+          min: 1
+          max: 30
+        - key: con
+          label: 耐久
+          initial: 10
+          min: 1
+          max: 30
+        - key: int
+          label: 知力
+          initial: 10
+          min: 1
+          max: 30
+        - key: wis
+          label: 判断力
+          initial: 10
+          min: 1
+          max: 30
+        - key: cha
+          label: 魅力
+          initial: 10
+          min: 1
+          max: 30
+      skills_vocab:
+        - 運動
+        - 曲芸
+        - 隠密
+        - 捜査
+        - 知覚
+        - 説得
+        - 威圧
+        - 欺瞞
+        - 治療
+        - 生存
+        - 歴史
+        - 魔法学
+      progression: true
+      excluded: 設定・固有名詞・絵は Reserved Material で対象外。「Pathfinder 互換」の名乗りはしない。
+      provenance:
+        - element: dice
+          source: Player Core の判定の芯（d20＋修正 vs DC、4段階）
+          verified: confirmed
+        - element: profile
+          source: Player Core の能力値6種
+          verified: confirmed
+        - element: material
+          source: Player Core から起こした要約
+          verified: confirmed
+        - element: progression
+          source: 1レベル1000点の形に寄せた CFW の数え方
+          verified: estimate
+    - id: pf1
+      name: パスファインダー1版系
+      license: OGL 1.0a
+      dice:
+        formula: 1d20
+        target_type: at_least
+        tiers:
+          easy: 10
+          normal: 15
+          hard: 20
+      stats_profile:
+        - key: str
+          label: 筋力
+          initial: 10
+          min: 1
+          max: 30
+        - key: dex
+          label: 敏捷
+          initial: 10
+          min: 1
+          max: 30
+        - key: con
+          label: 耐久
+          initial: 10
+          min: 1
+          max: 30
+        - key: int
+          label: 知力
+          initial: 10
+          min: 1
+          max: 30
+        - key: wis
+          label: 判断力
+          initial: 10
+          min: 1
+          max: 30
+        - key: cha
+          label: 魅力
+          initial: 10
+          min: 1
+          max: 30
+      skills_vocab:
+        - 運動
+        - 曲芸
+        - 隠密
+        - 捜査
+        - 知覚
+        - 説得
+        - 威圧
+        - 欺瞞
+        - 治療
+        - 生存
+        - 歴史
+        - 魔法学
+        - 聞き耳
+        - 目星
+        - 知識（地域）
+        - 知識（自然）
+      progression: true
+      excluded: PRD（OGC だけを切り分けた素材）の範囲だけを使う。
+      provenance:
+        - element: dice
+          source: PRD の判定の芯
+          verified: confirmed
+        - element: profile
+          source: PRD の能力値6種
+          verified: confirmed
+        - element: material
+          source: PRD から起こした要約
+          verified: confirmed
+        - element: progression
+          source: 中速の表に寄せた CFW の自前値
+          verified: estimate
+    - id: age13
+      name: 13th Age 系（物語寄り d20）
+      license: OGL 1.0a
+      dice:
+        formula: 1d20
+        target_type: at_least
+        tiers:
+          easy: 10
+          normal: 15
+          hard: 20
+      stats_profile:
+        - key: str
+          label: 筋力
+          initial: 10
+          min: 1
+          max: 30
+        - key: dex
+          label: 敏捷
+          initial: 10
+          min: 1
+          max: 30
+        - key: con
+          label: 耐久
+          initial: 10
+          min: 1
+          max: 30
+        - key: int
+          label: 知力
+          initial: 10
+          min: 1
+          max: 30
+        - key: wis
+          label: 判断力
+          initial: 10
+          min: 1
+          max: 30
+        - key: cha
+          label: 魅力
+          initial: 10
+          min: 1
+          max: 30
+      skills_vocab:
+        - 背景を活かす
+        - 交渉
+        - 探索
+        - 戦闘の駆け引き
+        - 知識
+        - 潜入
+      progression: true
+      excluded: アイコン（大物たち）等の固有名は Product Identity 寄りなので、世界の側で自作する。
+      provenance:
+        - element: dice
+          source: Archmage Engine SRD の判定の芯
+          verified: confirmed
+        - element: profile
+          source: Archmage Engine の能力値6種
+          verified: confirmed
+        - element: material
+          source: SRD から起こした要約
+          verified: confirmed
+        - element: progression
+          source: CFW の自前値
+          verified: estimate
+    - id: d20modern
+      name: d20 モダン系（現代物）
+      license: OGL 1.0a
+      dice:
+        formula: 1d20
+        target_type: at_least
+        tiers:
+          easy: 10
+          normal: 15
+          hard: 20
+      stats_profile:
+        - key: str
+          label: 筋力
+          initial: 10
+          min: 1
+          max: 30
+        - key: dex
+          label: 敏捷
+          initial: 10
+          min: 1
+          max: 30
+        - key: con
+          label: 耐久
+          initial: 10
+          min: 1
+          max: 30
+        - key: int
+          label: 知力
+          initial: 10
+          min: 1
+          max: 30
+        - key: wis
+          label: 判断力
+          initial: 10
+          min: 1
+          max: 30
+        - key: cha
+          label: 魅力
+          initial: 10
+          min: 1
+          max: 30
+      skills_vocab:
+        - 運転
+        - コンピュータ
+        - 調査
+        - 治療
+        - 修理
+        - 交渉
+        - 変装
+        - 水泳
+        - 知識（時事）
+        - 知識（科学技術）
+      progression: true
+      excluded: 富・名声の細かい表は持たない（数値の宣言で代える）。
+      provenance:
+        - element: dice
+          source: MSRD の判定の芯
+          verified: confirmed
+        - element: profile
+          source: MSRD の能力値6種
+          verified: confirmed
+        - element: material
+          source: MSRD から起こした要約
+          verified: confirmed
+        - element: progression
+          source: 3.5 と同じ式に寄せた CFW の自前値
+          verified: estimate
+    - id: blackflag
+      name: ブラックフラッグ系（5版系の変種）
+      license: ORC
+      dice:
+        formula: 1d20
+        target_type: at_least
+        tiers:
+          easy: 10
+          normal: 15
+          hard: 20
+      stats_profile:
+        - key: str
+          label: 筋力
+          initial: 10
+          min: 1
+          max: 30
+        - key: dex
+          label: 敏捷
+          initial: 10
+          min: 1
+          max: 30
+        - key: con
+          label: 耐久
+          initial: 10
+          min: 1
+          max: 30
+        - key: int
+          label: 知力
+          initial: 10
+          min: 1
+          max: 30
+        - key: wis
+          label: 判断力
+          initial: 10
+          min: 1
+          max: 30
+        - key: cha
+          label: 魅力
+          initial: 10
+          min: 1
+          max: 30
+      skills_vocab:
+        - 運動
+        - 曲芸
+        - 隠密
+        - 捜査
+        - 知覚
+        - 説得
+        - 威圧
+        - 欺瞞
+        - 治療
+        - 生存
+        - 歴史
+        - 魔法学
+      progression: true
+      excluded: Kobold Press の設定・固有名は Reserved Material で対象外。
+      provenance:
+        - element: dice
+          source: Black Flag Reference Document の判定の芯
+          verified: confirmed
+        - element: profile
+          source: 同 SRD の能力値6種
+          verified: confirmed
+        - element: material
+          source: 同 SRD から起こした要約
+          verified: confirmed
+        - element: progression
+          source: CFW の自前値
+          verified: estimate
+    - id: starfinder2
+      name: スターファインダー2版系（SF）
+      license: ORC
+      dice:
+        formula: 1d20
+        target_type: at_least
+        tiers:
+          easy: 10
+          normal: 15
+          hard: 20
+      stats_profile:
+        - key: str
+          label: 筋力
+          initial: 10
+          min: 1
+          max: 30
+        - key: dex
+          label: 敏捷
+          initial: 10
+          min: 1
+          max: 30
+        - key: con
+          label: 耐久
+          initial: 10
+          min: 1
+          max: 30
+        - key: int
+          label: 知力
+          initial: 10
+          min: 1
+          max: 30
+        - key: wis
+          label: 判断力
+          initial: 10
+          min: 1
+          max: 30
+        - key: cha
+          label: 魅力
+          initial: 10
+          min: 1
+          max: 30
+      skills_vocab:
+        - 操縦
+        - 工学
+        - コンピュータ
+        - 科学
+        - 医学
+        - 交渉
+        - 隠密
+        - 知覚
+      progression: true
+      excluded: 設定・固有名詞は Reserved Material で対象外。
+      provenance:
+        - element: dice
+          source: PF2 と完全互換の骨格（調査3で確認）
+          verified: confirmed
+        - element: profile
+          source: 能力値6種
+          verified: confirmed
+        - element: material
+          source: 骨格の要約
+          verified: estimate
+        - element: progression
+          source: PF2 に寄せた CFW の数え方
+          verified: estimate
+    - id: brp
+      name: BRP パーセンタイル
+      license: ORC
+      dice:
+        formula: 1d100
+        target_type: at_most
+      stats_profile:
+        - key: spot
+          label: 観察
+          initial: 55
+          min: 1
+          max: 99
+        - key: listen
+          label: 聞き取り
+          initial: 45
+          min: 1
+          max: 99
+        - key: stealth
+          label: 隠密
+          initial: 40
+          min: 1
+          max: 99
+        - key: firstaid
+          label: 治療
+          initial: 30
+          min: 1
+          max: 99
+        - key: persuade
+          label: 交渉
+          initial: 35
+          min: 1
+          max: 99
+        - key: research
+          label: 調査
+          initial: 50
+          min: 1
+          max: 99
+        - key: insight
+          label: 洞察
+          initial: 40
+          min: 1
+          max: 99
+        - key: dodge
+          label: 回避
+          initial: 35
+          min: 1
+          max: 99
+      skills_vocab:
+        - 観察
+        - 聞き取り
+        - 隠密
+        - 治療
+        - 交渉
+        - 調査
+        - 洞察
+        - 回避
+        - 知識
+        - 工作
+      progression: false
+      excluded: クトゥルフ神話まわりの商標・固有名は Product Identity で対象外。正気度の仕組みが UGE に含まれるかは未確認なので、世界の数値で自作する。
+      provenance:
+        - element: dice
+          source: UGE のパーセンタイル判定（技能値以下）
+          verified: confirmed
+        - element: profile
+          source: UGE の技能群から起こした型紙
+          verified: confirmed
+        - element: material
+          source: UGE から起こした要約
+          verified: confirmed
+    - id: mythras
+      name: ミスラス・インペラティブ系パーセンタイル
+      license: ORC
+      dice:
+        formula: 1d100
+        target_type: at_most
+      stats_profile:
+        - key: perception
+          label: 観察
+          initial: 50
+          min: 1
+          max: 99
+        - key: stealth
+          label: 隠密
+          initial: 40
+          min: 1
+          max: 99
+        - key: firstaid
+          label: 治療
+          initial: 30
+          min: 1
+          max: 99
+        - key: influence
+          label: 影響
+          initial: 40
+          min: 1
+          max: 99
+        - key: insight
+          label: 洞察
+          initial: 45
+          min: 1
+          max: 99
+        - key: willpower
+          label: 意志
+          initial: 50
+          min: 1
+          max: 99
+        - key: athletics
+          label: 運動
+          initial: 40
+          min: 1
+          max: 99
+        - key: evade
+          label: 回避
+          initial: 35
+          min: 1
+          max: 99
+      skills_vocab:
+        - 観察
+        - 隠密
+        - 治療
+        - 影響
+        - 洞察
+        - 意志
+        - 運動
+        - 回避
+        - 航海
+        - 騎乗
+      progression: false
+      excluded: フル版 Mythras 本体の素材は Reserved Material（別ライセンス）。使うのは Imperative の範囲だけ。
+      provenance:
+        - element: dice
+          source: Mythras Imperative SRD のパーセンタイル判定
+          verified: confirmed
+        - element: profile
+          source: 同 SRD の技能群
+          verified: confirmed
+        - element: material
+          source: 同 SRD から起こした要約。難しさの倍率→加減への写像は CFW の翻案
+          verified: estimate
+    - id: openquest
+      name: オープンクエスト系パーセンタイル
+      license: CC-BY 4.0
+      dice:
+        formula: 1d100
+        target_type: at_most
+      stats_profile:
+        - key: perception
+          label: 観察
+          initial: 50
+          min: 1
+          max: 99
+        - key: stealth
+          label: 隠密
+          initial: 40
+          min: 1
+          max: 99
+        - key: healing
+          label: 治療
+          initial: 30
+          min: 1
+          max: 99
+        - key: persuade
+          label: 交渉
+          initial: 35
+          min: 1
+          max: 99
+        - key: knowledge
+          label: 知識
+          initial: 45
+          min: 1
+          max: 99
+        - key: athletics
+          label: 運動
+          initial: 40
+          min: 1
+          max: 99
+      skills_vocab:
+        - 観察
+        - 隠密
+        - 治療
+        - 交渉
+        - 知識
+        - 運動
+        - 工作
+        - 追跡
+      progression: false
+      excluded: 「OpenQuest」の商標は帰属文以外では使わない。
+      provenance:
+        - element: dice
+          source: OpenQuest SRD のパーセンタイル判定
+          verified: confirmed
+        - element: profile
+          source: 同 SRD の技能群
+          verified: confirmed
+        - element: material
+          source: 同 SRD から起こした要約
+          verified: confirmed
+    - id: questworlds
+      name: クエストワールズ系（物語型の対決）
+      license: ORC
+      dice:
+        formula: 1d20
+        target_type: at_most
+      stats_profile:
+        - key: sword
+          label: 剣術
+          initial: 13
+          min: 1
+          max: 20
+        - key: lore
+          label: 知識
+          initial: 13
+          min: 1
+          max: 20
+        - key: talk
+          label: 交渉
+          initial: 13
+          min: 1
+          max: 20
+        - key: explore
+          label: 探索
+          initial: 13
+          min: 1
+          max: 20
+      skills_vocab:
+        - 剣術
+        - 知識
+        - 交渉
+        - 探索
+        - 共同体の絆
+        - 神話の理解
+      progression: false
+      excluded: グローランサ／クトゥルフ神話（公有部分も含む）／アーサー王物語は、この素材の利用内では禁止。
+      provenance:
+        - element: dice
+          source: QuestWorlds SRD 0.97 の対決解決（d20・値以下）
+          verified: confirmed
+        - element: profile
+          source: 能力の値の物差し（13〜20）に寄せた型紙
+          verified: estimate
+        - element: material
+          source: SRD から起こした要約
+          verified: confirmed
+    - id: fate
+      name: Fate 系（物語型）
+      license: CC-BY 3.0
+      dice:
+        formula: 4dF
+        target_type: at_least
+        tiers:
+          easy: -1
+          normal: 0
+          hard: 2
+      stats_profile:
+        - key: careful
+          label: 慎重
+          initial: 1
+          min: 0
+          max: 4
+        - key: bold
+          label: 大胆
+          initial: 1
+          min: 0
+          max: 4
+        - key: flashy
+          label: 華麗
+          initial: 1
+          min: 0
+          max: 4
+        - key: forceful
+          label: 力強い
+          initial: 1
+          min: 0
+          max: 4
+        - key: quick
+          label: 素早い
+          initial: 1
+          min: 0
+          max: 4
+        - key: sneaky
+          label: 狡猾
+          initial: 1
+          min: 0
+          max: 4
+      skills_vocab:
+        - 慎重に
+        - 大胆に
+        - 華麗に
+        - 力強く
+        - 素早く
+        - 狡猾に
+      progression: false
+      excluded: 「Fate」の名は帰属文の形でのみ使う。
+      provenance:
+        - element: dice
+          source: Fate Core SRD の 4dF と段階の考え方
+          verified: confirmed
+        - element: profile
+          source: Fate Accelerated のアプローチ6種
+          verified: confirmed
+        - element: material
+          source: SRD から起こした要約
+          verified: confirmed
+    - id: fudge
+      name: Fudge 系（段階の言葉）
+      license: OGL 1.0a
+      dice:
+        formula: 4dF
+        target_type: at_least
+        tiers:
+          easy: -1
+          normal: 0
+          hard: 1
+      stats_profile:
+        - key: body
+          label: 体力
+          initial: 0
+          min: -3
+          max: 3
+        - key: agility
+          label: 敏捷
+          initial: 0
+          min: -3
+          max: 3
+        - key: mind
+          label: 知力
+          initial: 0
+          min: -3
+          max: 3
+        - key: charm
+          label: 魅力
+          initial: 0
+          min: -3
+          max: 3
+      skills_vocab:
+        - 体力
+        - 敏捷
+        - 知力
+        - 魅力
+      progression: false
+      excluded: Fudge のロゴは別ライセンスなので使わない。
+      provenance:
+        - element: dice
+          source: Fudge SRD の 4dF と段階
+          verified: confirmed
+        - element: profile
+          source: 段階の物差しに寄せた型紙
+          verified: estimate
+        - element: material
+          source: SRD から起こした要約
+          verified: confirmed
+    - id: blades
+      name: Blades 系（池ダイスと進行時計）
+      license: CC-BY 3.0
+      dice:
+        formula: 2d6
+        target_type: pool_max
+        success: 6
+        cost: 4
+      stats_profile:
+        - key: hunt
+          label: 狩り
+          initial: 0
+          min: 0
+          max: 4
+        - key: study
+          label: 調査
+          initial: 0
+          min: 0
+          max: 4
+        - key: survey
+          label: 観察
+          initial: 0
+          min: 0
+          max: 4
+        - key: tinker
+          label: 細工
+          initial: 0
+          min: 0
+          max: 4
+        - key: prowl
+          label: 潜行
+          initial: 0
+          min: 0
+          max: 4
+        - key: skirmish
+          label: 格闘
+          initial: 0
+          min: 0
+          max: 4
+        - key: attune
+          label: 交感
+          initial: 0
+          min: 0
+          max: 4
+        - key: command
+          label: 指揮
+          initial: 0
+          min: 0
+          max: 4
+        - key: sway
+          label: 口説き
+          initial: 0
+          min: 0
+          max: 4
+      skills_vocab:
+        - 狩り
+        - 調査
+        - 観察
+        - 細工
+        - 潜行
+        - 格闘
+        - 交感
+        - 指揮
+        - 口説き
+      progression: false
+      excluded: 舞台 Duskwall・NPC・絵・地図は全部対象外。使うのは仕組みだけ。
+      provenance:
+        - element: dice
+          source: Blades SRD の池ダイスと3帯
+          verified: confirmed
+        - element: profile
+          source: 行動レーティングから起こした型紙（個数は CFW の既定2個に固定）
+          verified: estimate
+        - element: material
+          source: SRD から起こした要約
+          verified: confirmed
+    - id: dungeonworld
+      name: ダンジョンワールド系（ムーブ）
+      license: CC-BY 3.0
+      dice:
+        formula: 2d6
+        target_type: at_least
+        tiers:
+          easy: 9
+          normal: 10
+          hard: 11
+      stats_profile:
+        - key: str
+          label: 筋力
+          initial: 0
+          min: -3
+          max: 3
+        - key: dex
+          label: 敏捷
+          initial: 0
+          min: -3
+          max: 3
+        - key: con
+          label: 耐久
+          initial: 0
+          min: -3
+          max: 3
+        - key: int
+          label: 知力
+          initial: 0
+          min: -3
+          max: 3
+        - key: wis
+          label: 賢さ
+          initial: 0
+          min: -3
+          max: 3
+        - key: cha
+          label: 魅力
+          initial: 0
+          min: -3
+          max: 3
+      skills_vocab:
+        - 力づく
+        - 危険をかわす
+        - 知る
+        - 見抜く
+        - 交渉
+        - 探索
+      progression: false
+      excluded: なし（本文ほぼ全部が CC-BY）。
+      provenance:
+        - element: dice
+          source: Dungeon World 本文の 2d6 と3帯
+          verified: confirmed
+        - element: profile
+          source: 能力修正の物差し（−3〜+3）に寄せた型紙
+          verified: estimate
+        - element: material
+          source: 本文から起こした要約
+          verified: confirmed
+    - id: gumshoe
+      name: GUMSHOE 系（調査）
+      license: CC-BY 3.0
+      dice:
+        formula: 1d6
+        target_type: at_least
+        tiers:
+          easy: 3
+          normal: 4
+          hard: 5
+      stats_profile:
+        - key: notice
+          label: 観察
+          initial: 2
+          min: 0
+          max: 8
+        - key: interview
+          label: 聞き込み
+          initial: 2
+          min: 0
+          max: 8
+        - key: research
+          label: 資料調査
+          initial: 2
+          min: 0
+          max: 8
+        - key: forensics
+          label: 鑑識
+          initial: 2
+          min: 0
+          max: 8
+        - key: social
+          label: 対人
+          initial: 2
+          min: 0
+          max: 8
+        - key: infiltration
+          label: 潜入
+          initial: 2
+          min: 0
+          max: 8
+      skills_vocab:
+        - 観察
+        - 聞き込み
+        - 資料調査
+        - 鑑識
+        - 対人
+        - 潜入
+        - 医学
+        - 法学
+      progression: false
+      excluded: Pelgrane の設定（各タイトルの世界観）は対象外。
+      provenance:
+        - element: dice
+          source: GUMSHOE SRD の d6 と難しさ4の考え方
+          verified: confirmed
+        - element: profile
+          source: 調査能力の物差しに寄せた型紙
+          verified: estimate
+        - element: material
+          source: SRD から起こした要約
+          verified: confirmed
+    - id: cepheus
+      name: セフェウス系（SF・2d6）
+      license: OGL 1.0a
+      dice:
+        formula: 2d6
+        target_type: at_least
+        tiers:
+          easy: 6
+          normal: 8
+          hard: 10
+      stats_profile:
+        - key: str
+          label: 筋力
+          initial: 7
+          min: 0
+          max: 15
+        - key: dex
+          label: 敏捷
+          initial: 7
+          min: 0
+          max: 15
+        - key: end
+          label: 耐久
+          initial: 7
+          min: 0
+          max: 15
+        - key: int
+          label: 知力
+          initial: 7
+          min: 0
+          max: 15
+        - key: edu
+          label: 教育
+          initial: 7
+          min: 0
+          max: 15
+        - key: soc
+          label: 社交
+          initial: 7
+          min: 0
+          max: 15
+      skills_vocab:
+        - 操縦
+        - 工学
+        - 医学
+        - 航法
+        - 交渉
+        - 隠密
+        - 射撃
+        - 生存
+      progression: false
+      excluded: 「Traveller」の商標は使えない。無改変の丸写し販売は CSL で不可（CFW は素材を要約して使う）。
+      provenance:
+        - element: dice
+          source: Cepheus Engine SRD の 2d6 と目標8
+          verified: confirmed
+        - element: profile
+          source: 特性値6種（2d6 の物差し）
+          verified: confirmed
+        - element: material
+          source: SRD から起こした要約
+          verified: confirmed
+    - id: wwn
+      name: Without Number 系（サンドボックス）
+      license: CC0
+      dice:
+        formula: 2d6
+        target_type: at_least
+        tiers:
+          easy: 8
+          normal: 10
+          hard: 12
+      stats_profile:
+        - key: str
+          label: 筋力
+          initial: 10
+          min: 1
+          max: 30
+        - key: dex
+          label: 敏捷
+          initial: 10
+          min: 1
+          max: 30
+        - key: con
+          label: 耐久
+          initial: 10
+          min: 1
+          max: 30
+        - key: int
+          label: 知力
+          initial: 10
+          min: 1
+          max: 30
+        - key: wis
+          label: 判断力
+          initial: 10
+          min: 1
+          max: 30
+        - key: cha
+          label: 魅力
+          initial: 10
+          min: 1
+          max: 30
+      skills_vocab:
+        - 戦闘
+        - 交渉
+        - 探索
+        - 工作
+        - 知識
+        - 生存
+        - 治療
+        - 隠密
+      progression: false
+      excluded: 設定・固有名詞は SRD に含まれない。
+      provenance:
+        - element: dice
+          source: WWN/CWN SRD の技能判定（2d6）
+          verified: confirmed
+        - element: profile
+          source: 能力値6種
+          verified: confirmed
+        - element: material
+          source: SRD から起こした要約
+          verified: confirmed
+    - id: ironsworn
+      name: アイアンスウォーン系（ソロ・ムーブ）
+      license: CC-BY 4.0
+      dice:
+        formula: 1d6
+        target_type: challenge
+      stats_profile:
+        - key: edge
+          label: 素早さ
+          initial: 2
+          min: 1
+          max: 3
+        - key: heart
+          label: 心
+          initial: 2
+          min: 1
+          max: 3
+        - key: iron
+          label: 鉄
+          initial: 2
+          min: 1
+          max: 3
+        - key: shadow
+          label: 影
+          initial: 2
+          min: 1
+          max: 3
+        - key: wits
+          label: 知恵
+          initial: 2
+          min: 1
+          max: 3
+      skills_vocab:
+        - 素早さ
+        - 心
+        - 鉄
+        - 影
+        - 知恵
+      progression: false
+      excluded: ルールブック全文（CC BY-NC-SA）は使わない。SRD と CC BY 側の素材だけ。
+      provenance:
+        - element: dice
+          source: Ironsworn SRD の行動ロールと挑戦ダイス
+          verified: confirmed
+        - element: profile
+          source: 能力値5種（1〜3）
+          verified: confirmed
+        - element: material
+          source: SRD から起こした要約
+          verified: confirmed
+    - id: lancer
+      name: ランサー系（メカ）
+      license: Lancer Third Party License
+      dice:
+        formula: 1d20
+        target_type: at_least
+        tiers:
+          easy: 8
+          normal: 10
+          hard: 14
+      stats_profile:
+        - key: hull
+          label: 船体
+          initial: 0
+          min: -2
+          max: 6
+        - key: agility
+          label: 敏捷
+          initial: 0
+          min: -2
+          max: 6
+        - key: systems
+          label: システム
+          initial: 0
+          min: -2
+          max: 6
+        - key: engineering
+          label: 工学
+          initial: 0
+          min: -2
+          max: 6
+      skills_vocab:
+        - 船体
+        - 敏捷
+        - システム
+        - 工学
+        - 操縦
+        - ハッキング
+      progression: false
+      excluded: Massif の文章・絵の流用は不可。ロゴ不可、公式を名乗れない。
+      provenance:
+        - element: dice
+          source: Lancer の判定の芯（d20、成功線10）
+          verified: confirmed
+        - element: profile
+          source: 機体の能力4種
+          verified: confirmed
+        - element: material
+          source: 仕組みを自前の言葉で書いた要約（文章の流用なし）
+          verified: confirmed
+    - id: troika
+      name: トロイカ系（奇想・軽量）
+      license: Troika! Third Party Licence
+      dice:
+        formula: 2d6
+        target_type: at_most
+      stats_profile:
+        - key: skill
+          label: 技能
+          initial: 6
+          min: 1
+          max: 12
+        - key: stamina
+          label: 体力
+          initial: 18
+          min: 0
+          max: 24
+        - key: luck
+          label: 運
+          initial: 9
+          min: 0
+          max: 12
+      skills_vocab:
+        - 技能
+        - 運
+      progression: false
+      excluded: 文章の逐語使用は不可。絵は各画家の権利。
+      provenance:
+        - element: dice
+          source: Troika! の 2d6 ロールアンダー
+          verified: confirmed
+        - element: profile
+          source: 技能・体力・運の物差しに寄せた型紙
+          verified: estimate
+        - element: material
+          source: 仕組みを自前の言葉で書いた要約（逐語なし）
+          verified: confirmed
+    - id: mausritter
+      name: マウスリッター系（小さな冒険者）
+      license: CC-BY 4.0（SRD）＋ Third Party Licence
+      dice:
+        formula: 1d20
+        target_type: at_most
+      stats_profile:
+        - key: str
+          label: 力
+          initial: 10
+          min: 1
+          max: 20
+        - key: dex
+          label: 敏捷
+          initial: 10
+          min: 1
+          max: 20
+        - key: wil
+          label: 意志
+          initial: 10
+          min: 1
+          max: 20
+      skills_vocab:
+        - 力
+        - 敏捷
+        - 意志
+      progression: false
+      excluded: ロゴ不可。差別的・憎悪的内容は素材の条件で禁止。
+      provenance:
+        - element: dice
+          source: Mausritter SRD の d20 ロールアンダー
+          verified: confirmed
+        - element: profile
+          source: 能力3種
+          verified: confirmed
+        - element: material
+          source: SRD から起こした要約
+          verified: confirmed
+    - id: knave
+      name: ネイヴ系（軽量 OSR）
+      license: CC-BY 4.0
+      dice:
+        formula: 1d20
+        target_type: at_least
+        tiers:
+          easy: 11
+          normal: 16
+          hard: 21
+      stats_profile:
+        - key: str
+          label: 筋力
+          initial: 11
+          min: 1
+          max: 30
+        - key: dex
+          label: 敏捷
+          initial: 11
+          min: 1
+          max: 30
+        - key: con
+          label: 耐久
+          initial: 11
+          min: 1
+          max: 30
+        - key: int
+          label: 知力
+          initial: 11
+          min: 1
+          max: 30
+        - key: wis
+          label: 判断力
+          initial: 11
+          min: 1
+          max: 30
+        - key: cha
+          label: 魅力
+          initial: 11
+          min: 1
+          max: 30
+      skills_vocab:
+        - 運動
+        - 曲芸
+        - 隠密
+        - 捜査
+        - 知覚
+        - 説得
+        - 威圧
+        - 欺瞞
+        - 治療
+        - 生存
+        - 歴史
+        - 魔法学
+      progression: false
+      excluded: 製品名としての名乗りと絵は対象外。2版のライセンスは未確認なので1版だけ。
+      provenance:
+        - element: dice
+          source: Knave 1版の判定の芯
+          verified: confirmed
+        - element: profile
+          source: 能力値の物差し（11〜20）
+          verified: estimate
+        - element: material
+          source: ルール文章から起こした要約
+          verified: confirmed
+    - id: opend6
+      name: オープン D6 系（池ダイス合計）
+      license: OGL 1.0a
+      dice:
+        formula: 3d6
+        target_type: at_least
+        tiers:
+          easy: 10
+          normal: 13
+          hard: 16
+      stats_profile:
+        - key: body
+          label: 体力
+          initial: 3
+          min: 1
+          max: 5
+        - key: agility
+          label: 敏捷
+          initial: 3
+          min: 1
+          max: 5
+        - key: knowledge
+          label: 知識
+          initial: 3
+          min: 1
+          max: 5
+        - key: perception
+          label: 知覚
+          initial: 3
+          min: 1
+          max: 5
+        - key: technical
+          label: 技術
+          initial: 3
+          min: 1
+          max: 5
+        - key: presence
+          label: 存在感
+          initial: 3
+          min: 1
+          max: 5
+      skills_vocab:
+        - 体力
+        - 敏捷
+        - 知識
+        - 知覚
+        - 技術
+        - 存在感
+      progression: false
+      excluded: 「D6 System」の名は Product Identity（商標）なので、帰属文以外では使わない。
+      provenance:
+        - element: dice
+          source: D6 の池ダイス合計と難しさの物差し
+          verified: confirmed
+        - element: profile
+          source: 属性6種（ダイス数の物差し）
+          verified: estimate
+        - element: material
+          source: SRD から起こした要約。個数の固定は CFW の写像
+          verified: estimate
+- name: calendar
+  kind: module
+  field: calendar
+  shape: {"months": [{"name": "月名", "days": 30}], "weekdays": ["曜日の名前"], "start": {"year": 1, "month": 1, "day": 1}}
+  note: 世界の暦。時計の値から年月日と曜日をコードが数える（日付換算は時計の単位が日の時だけ。時間などの時計では日付を作らず、経過を単位のまま出す）。状態は持たない。
+- name: season
+  kind: module
+  field: season
+  shape: {"seasons": [{"name": "春", "days": 90}], "offset": 0, "effects": {"冬": [{"stat": "数値", "delta": -1}]}}
+  note: 季節の巡り。変わり目に季節ごとの効果（数値の増減など）をコードが適用する。
+- name: weather
+  kind: module
+  field: weather
+  shape: {"kinds": [{"name": "晴れ", "weight": 3}, {"name": "雨", "weight": 1}]}
+  note: その日の天気。重みつきの抽選はコード側（種はセッションと日で決まる）。
+- name: schedule
+  kind: module
+  field: schedule
+  shape: {"events": [{"day": 10, "name": "祭りの日", "text": "当日の出来事の文", "effects": [{"stat": "数値", "delta": 1}]}]}
+  note: 決まった時（時計の値）に起きる出来事。その時が来たらコードが届け、効果も適用する（届けた印は台帳側）。day は時計の単位で数える（日単位の時計なら日数、時間の時計なら時間）。
+- name: timer
+  kind: module
+  field: timer
+  shape: {"timers": [{"name": "援軍の到着", "days": 5, "start": {"flag": "旗の名前"}, "effects": [{"stat": "数値", "delta": 1}], "text": "到着した時の文"}]}
+  note: 時計の単位で数える期限。始まりの条件・残り・到着はコード側で数え、到着はその時に届く（プレイヤーを勝手に動かさない）。days は時計の単位で数える（日単位の時計なら日数、時間の時計なら時間）。
+- name: cycle
+  kind: module
+  field: cycle
+  shape: {"every": 7, "times": 7, "count": "数値", "until": "目的のid", "reset": {"items": true, "stats": ["数値"], "promises": true, "evidence": true}, "text": "戻った時に語り手へ渡す文"}
+  note: 周期の戻り：時計が every 進むごとに、宣言した物を最初の状態へ戻す。周の数は時計からコードが計算し、count の数値へ入れる（語り手の申告は当てない）。times は周の数の上限（最後の周の終わりでは戻らない）。until の目的を果たしたら戻らない。
+- name: threshold
+  kind: module
+  field: threshold
+  shape: [{"stat": "数値のキー", "stages": [{"at_least": 0, "name": "清浄"}, {"at_least": 50, "name": "汚染"}]}]
+  note: 数値の帯に名前を付ける。段階が変わったターンは台帳に残る。
+- name: derived
+  kind: module
+  field: derived
+  shape: [{"label": "戦力", "terms": [{"stat": "数値のキー", "weight": 1.0}], "base": 0, "min": 0, "max": 999}]
+  note: 複数の数値から計算する物差し。保存せず、表示のたびにコードが計算する。
+- name: decay
+  kind: module
+  field: decay
+  shape: [{"stat": "数値のキー", "amount": 2, "event": "底に届いた時の文"}]（amount の代わりに rate（％）も可）
+  note: 日が過ぎるごとに減る数値。下限に届いたターンは出来事として語り手へ渡る。
+- name: regen
+  kind: module
+  field: regen
+  shape: [{"stat": "数値のキー", "amount": 3, "up_to": 80}]
+  note: 日が過ぎるごとに回復する数値（up_to まで）。
+- name: flags
+  kind: module
+  field: flags
+  shape: [{"name": "旗の名前", "set_when": {"stat": "数値のキー", "at_least": 10}, "clear_when": {"stat": "数値のキー", "at_most": 3}}]
+  note: 物語の分岐の印。条件はコードが判定し、立った旗は語り手へ毎ターン渡る。旗の名前が特定の相手や出来事を指す時は、set_when に "match": "根拠の言葉" を足すこと：その数値が動いたターンの記録（変化の理由）に根拠の言葉がある時にだけ立つ。数だけの一致では立てない（例：仲間の数だけで「猿が仲間になった」は立てない）。
+- name: reputation
+  kind: module
+  field: reputation
+  shape: [{"name": "相手の名前", "initial": 0, "min": -100, "max": 100, "stages": [{"at_least": -100, "name": "敵視"}, {"at_least": 30, "name": "信頼"}], "rules": [{"when": {"objective": "目的のid"}, "delta": 10}], "per_day": 0}]
+  note: 相手ごとの評判の数値と段階。条件が成り立つターンに規則の分だけ動く（台帳側で保持）。
+- name: factionsim
+  kind: module
+  field: factionsim
+  shape: {"period_days": 7, "factions": [{"name": "勢力名", "values": {"力": 50}}], "drift": [{"faction": "勢力名", "key": "力", "delta": 1}], "contests": [{"a": "勢力名", "b": "勢力名", "key": "力", "gain": 5}]}
+  note: 勢力ごとの力・影響が期間ごとに動く。推移（drift）と抗争（contest）はコードが精算する。
+- name: territory
+  kind: module
+  field: territory
+  shape: {"base": "japan_pref", "bind": {"場所の名前": "地域id"}, "control": {"地域id": "勢力名"}}
+  note: 実地図（土台は japan_pref＝都道府県／world_countries＝世界の国／japan_provinces＝日本の旧国）の領土。bind は場所を地図の地域へ結び、control は地域ごとの支配勢力（初期値）。支配の変化は語り手の合図（mods.territory）でコードが記録し、地図に色で出る。
+- name: dominion
+  kind: module
+  field: dominion
+  shape: {"control": {"場所の名前": "勢力名"}}
+  note: 架空の場所地図の支配。control は場所ごとの支配勢力（初期値）で、勢力名はfactions 名簿の名前（名簿が無い世界では自由な文字列）。支配の変化は語り手の合図（mods.dominion）でコードが記録し、地図に色で出る。
+- name: table
+  kind: module
+  field: table
+  shape: {"tables": [{"name": "表の名前", "trigger": "daily|manual|both", "entries": [{"text": "出来事の文", "weight": 1, "effects": [{"stat": "数値のキー", "delta": 1}]}]}]}
+  note: ランダムな出来事の表。抽選はコード側。daily は日が変わるたび、manual は語り手の合図で引く。
+- name: draw
+  kind: module
+  field: draw
+  shape: {"cards": [{"name": "札の名前", "count": 2}], "reshuffle": true}
+  note: 山札。語り手の合図（mods.draw）でコードが引き、残りと引いた札は台帳側で持つ。
+- name: craft
+  kind: module
+  field: craft
+  shape: {"recipes": [{"name": "品物の名前", "needs": ["材料の名前"], "days": 2, "gives": "出来上がる物の名前"}]}
+  note: 材料と日数が要る生産。語り手の合図（mods.craft）で材料を消費して仕掛かり、日が来たら完成する（台帳側）。
+- name: growth
+  kind: module
+  field: growth
+  shape: [{"stat": "数値のキー", "xp_per_level": 5, "step": 1}]
+  note: 使うほど育つ数値。判定に使った回数と伸びたターンをコードが数え、経験値が満ちると値が上がる。
+- name: wound
+  kind: module
+  field: wound
+  shape: {"stat": "体の数値のキー", "on_drop": 10, "kinds": [{"name": "軽傷", "from": 10, "days": [2, 4]}, {"name": "重傷", "from": 25, "days": [5, 10]}]}
+  note: 体の数値が大きく下がったターンに傷が残る。重さで種類が決まり、治る日はコードが数える。
+- name: shopstock
+  kind: module
+  field: shopstock
+  shape: {"period_days": 7, "items": [{"name": "品物の名前", "stock": 5, "restock": 2}]}
+  note: 店の在庫。手に入れた分だけ減り（0 で止まる）、期間ごとに補充される。在庫は語り手への事実で、手に入れた物を取り上げはしない（数は台帳側）。
+- name: routes
+  kind: module
+  field: routes
+  shape: {"start": "場所の名前", "routes": [{"from": "場所", "to": "場所", "days": 2, "oneway": false}]}
+  note: 場所のつながりと移動の日数。語り手の合図（mods.travel）でコードが時計を進め、現在地は台帳側で持つ。
+- name: doom
+  kind: module
+  field: doom
+  shape: {"name": "時計の名前", "marks": 10, "triggers": [{"per_day": 1}, {"when": {"flag": "旗の名前"}, "add": 3}], "effects": [{"stat": "数値のキー", "set": 0}], "text": "満ちた時の文"}
+  note: 満ちると結末側へ渡る時計。進みは条件の立ち上がりと日数でコードが数える（満ちた時の効果で結末の条件につなげる）。
+- name: evidence
+  kind: module
+  field: evidence
+  shape: [{"name": "証拠の名前", "kind": "thing（物証）／doc（文書）／word（証言）／proof（達成の証）", "face": "見つけた時にプレイヤーが知る見かけ", "means": "実際に示すこと（その証拠が何を証明するか。語り手だけが持つ）", "core": true, "where": "置き場所・出どころ", "holder": "最初に握っている人物", "who": "証言を話す人物（kind が word の時）", "count": true, "for": "何の証明か（proof の時。依頼名や提出先）", "means_open": false, "present_flags": [{"present_to": "人物名", "flag": "旗の名前"}]}]
+  note: 台帳の事実に裏づけられた「証明できる物」。見つける・聞き取る・提示する・提出する・公にする・破棄する動きをコードが検証して記録する（数値は動かさない）。未発見の証拠と「実際に示すこと」はプレイヤーに見えず、語り手だけが裏で持つ。
+- name: cards
+  kind: module
+  field: cards
+  shape: {"deck": [{"name": "カードの名前", "text": "説明", "count": 3, "cost": {"stat": "数値のキー", "amount": 1}, "effects": [{"stat": "数値のキー", "delta": -3}, {"draw": 1}], "stay": false, "rare": "レア"}], "hand_size": 5, "draw_per_turn": 1, "hand_limit": 7, "reshuffle": true, "opponent": {"name": "相手の名前", "deck": [{"name": "カードの名前", "count": 2}], "hand_size": 4, "draw_per_turn": 1}}
+  note: オリジナルカードゲーム。山札・手札・場・捨て札はコードが持ち、持っていないカードは出せない。効果は決まった型（数値・旗・持ち物・出来事・カードを引く）だけで書く。opponent を書くと相手の山札・手札もコードが持つ（中身はプレイヤーに見せない）。
+
+## apps_declaration
+field: apps
+shape:
+  <アプリ名>:
+    label: 世界に合わせた表示名（24字まで。空なら通常の名前）
+  paper: false と書くと新聞を明示的に切る（紙だけの特別な形）。それ以外は上の形
+  feed:
+    skin: sns／board／rumor／camp（世論の皮）
+    gen: 生成の有無
+note: 宣言はワールドの apps 欄に書く。新聞（paper）だけは宣言が無くても出る（既定で入っている）。他のアプリは宣言した時だけ出る。壊れた宣言は静かに落とされ、get_draft／build_draft の fixed に出る
+
+## apps
+- name: paper
+  label_default: 新聞
+  shelf: true
+  ready: true
+  note: 面が実装済み
+- name: feed
+  label_default: 世論
+  shelf: true
+  ready: true
+  note: 面が実装済み
+- name: map
+  label_default: 地図
+  shelf: true
+  ready: true
+  note: 面が実装済み
+- name: book
+  label_default: 帳簿
+  shelf: true
+  ready: true
+  note: 面が実装済み
+- name: contact
+  label_default: 連絡
+  shelf: false
+  ready: true
+  note: 面が実装済み
+
+## stat_fields
+label: 名前
+key: 英小文字の key（任意）
+initial: 初期値
+min: 下限
+max: 上限
+max_delta: 1ターンで動いてよい幅
+unit: 単位
+group: 対象（その数値がつく相手。任意）
+gauge: 棒で出すか
+
+## kits
+- id: kit_academy
+  title: 学園の約束と恋の仕組み
+  stats:
+    - 元気
+    - 成績
+    - クラスでの居場所
+    - 写真部の部員
+    - 玲との距離
+    - 悠との距離
+    - 紫苑との距離
+    - 日数
+    - 夏休みまでの日数
+  has_deadline: true
+  stat_keys:
+    - hp
+    - grades
+    - friends
+    - members
+    - heart_rei
+    - heart_yuu
+    - heart_shion
+    - day
+    - summer_days
+  clock: day
+  calendar:
+    months:
+      - name: 4月
+        days: 30
+      - name: 5月
+        days: 31
+      - name: 6月
+        days: 30
+      - name: 7月
+        days: 31
+      - name: 8月
+        days: 31
+      - name: 9月
+        days: 30
+      - name: 10月
+        days: 31
+      - name: 11月
+        days: 30
+      - name: 12月
+        days: 31
+      - name: 1月
+        days: 31
+      - name: 2月
+        days: 28
+      - name: 3月
+        days: 31
+    weekdays:
+      - 月
+      - 火
+      - 水
+      - 木
+      - 金
+      - 土
+      - 日
+    start:
+      year: 1
+      month: 1
+      day: 1
+  threshold:
+    - stat: friends
+      stages:
+        - at_least: 0
+          name: まだ馴染めていない
+        - at_least: 30
+          name: 顔見知りができた
+        - at_least: 60
+          name: クラスの一員
+        - at_least: 85
+          name: 人気者
+  growth:
+    - stat: grades
+      xp_per_level: 5
+      step: 1
+- id: kit_bakery
+  title: 小さな店の経営の仕組み
+  stats:
+    - 体力
+    - 店の資金
+    - パンの腕
+    - 町の評判
+    - 日数
+    - 家賃の更新までの日数
+  has_deadline: true
+  stat_keys:
+    - hp
+    - money
+    - skill
+    - regard
+    - day
+    - rent_days
+  clock: day
+  threshold:
+    - stat: regard
+      stages:
+        - at_least: 0
+          name: 知る人ぞ知る店
+        - at_least: 40
+          name: 町の評判の店
+        - at_least: 70
+          name: 町の名物店
+        - at_least: 90
+          name: 行列のできる店
+  craft:
+    recipes:
+      - name: 看板の塩パンを焼く
+        needs:
+          - 小麦粉
+          - 塩
+        days: 1
+        gives: 塩パン
+      - name: メロンパンを焼く
+        needs:
+          - 小麦粉
+          - 砂糖
+        days: 1
+        gives: メロンパン
+      - name: ジャムパンを焼く
+        needs:
+          - 小麦粉
+          - ジャム
+        days: 1
+        gives: ジャムパン
+  growth:
+    - stat: skill
+      xp_per_level: 5
+      step: 1
+- id: kit_court_romance
+  title: 恋と選択（求婚者ごとの好感度）の仕組み
+  stats:
+    - 体力
+    - 宮廷の評判
+    - カイルの好感度
+    - セスの好感度
+    - アレンの好感度
+    - 日数
+    - 彗星祭までの日数
+  has_deadline: true
+  stat_keys:
+    - hp
+    - favor
+    - love_kyle
+    - love_seth
+    - love_aren
+    - day
+    - fest_days
+  clock: day
+  threshold:
+    - stat: favor
+      stages:
+        - at_least: 0
+          name: 楽士の一人
+        - at_least: 40
+          name: 一目置かれる存在
+        - at_least: 70
+          name: 宮廷の寵児
+  flags:
+    - name: カイルと心が通った
+      set_when:
+        stat: love_kyle
+        at_least: 80
+    - name: セスと心が通った
+      set_when:
+        stat: love_seth
+        at_least: 80
+    - name: アレンと心が通った
+      set_when:
+        stat: love_aren
+        at_least: 80
+  table:
+    tables:
+      - name: 宮廷の噂
+        trigger: manual
+        entries:
+          - text: 竪琴の音色が王妃の耳にも届いたという噂が、宮廷に流れた
+            weight: 2
+            effects:
+              - stat: favor
+                delta: 5
+          - text: 王子が舞踏会の相手に、無名の楽士を望んだという噂が立った
+            weight: 1
+            effects:
+              - stat: love_kyle
+                delta: 5
+          - text: 策士が、あなたの演奏会の日程を密かに確かめていたらしい
+            weight: 1
+            effects:
+              - stat: love_seth
+                delta: 5
+          - text: 近衛騎士が訓練場で、あなたの曲を口ずさんでいたという話が伝わった
+            weight: 1
+            effects:
+              - stat: love_aren
+                delta: 5
+          - text: 宮廷の隅で、あなたの出自を訝しむ声が上がった
+            weight: 1
+            effects:
+              - stat: favor
+                delta: -5
+- id: kit_fog_mansion
+  title: 閉ざされた館の推理の仕組み
+  stats:
+    - 体力
+    - 手がかり
+    - あなたへの疑い
+    - 館の落ち着き
+    - 日数
+    - 迎えの船までの日数
+  has_deadline: true
+  stat_keys:
+    - hp
+    - clues
+    - suspicion
+    - calm
+    - day
+    - boat_days
+  clock: day
+  threshold:
+    - stat: suspicion
+      stages:
+        - at_least: 0
+          name: 静観
+        - at_least: 40
+          name: 注視
+        - at_least: 70
+          name: 容疑者扱い
+  table:
+    tables:
+      - name: 館のざわめき
+        trigger: daily
+        entries:
+          - text: 夜のあいだに、廊下の遠くで小さな物音がした
+            weight: 2
+            effects:
+              - stat: calm
+                delta: -3
+          - text: 朝の光の中で、館の空気が少しだけ和らいだ
+            weight: 2
+            effects:
+              - stat: calm
+                delta: 3
+          - text: 誰かが、昨夜の出来事を小声で噂し合っている
+            weight: 2
+            effects:
+              - stat: suspicion
+                delta: 3
+          - text: 窓の外では霧が濃くなり、島の輪郭が消えていく
+            weight: 2
+          - text: 食器の触れ合う音と一緒に、穏やかな朝食の時間が流れた
+            weight: 1
+            effects:
+              - stat: calm
+                delta: 2
+          - text: 館のどこかで、古い時計の鐘が狂った時刻を打った
+            weight: 1
+            effects:
+              - stat: suspicion
+                delta: 2
+  draw:
+    cards:
+      - name: 濡れた足跡
+        count: 1
+      - name: 折れた鍵
+        count: 1
+      - name: 古い写真の裏の走り書き
+        count: 1
+      - name: ほつれた糸
+        count: 1
+      - name: 空の薬瓶
+        count: 1
+      - name: 指紋の残るグラス
+        count: 1
+      - name: 破れた手紙
+        count: 1
+      - name: 止まった懐中時計
+        count: 1
+    reshuffle: false
+- id: kit_guild
+  title: 依頼と成り上がりの仕組み
+  stats:
+    - 体力
+    - 所持金
+    - 名声
+    - 仲間との絆
+    - 日数
+    - 依頼の残り日数
+  has_deadline: true
+  stat_keys:
+    - hp
+    - coins
+    - fame
+    - bond
+    - day
+    - quest_days
+  clock: day
+  table:
+    tables:
+      - name: 街道の出来事
+        trigger: daily
+        entries:
+          - text: 街道で旅の商人とすれ違い、道中の噂を聞いた
+            weight: 2
+          - text: 野犬の群れに追われ、危うく荷物を落とすところだった
+            weight: 1
+            effects:
+              - stat: hp
+                delta: -5
+          - text: 山道で薬草の群生を見つけた。摘んで売れば小銭になりそうだ
+            weight: 1
+            effects:
+              - stat: coins
+                delta: 5
+          - text: 吟遊詩人が、駆け出しの冒険者の歌を歌っていた
+            weight: 1
+            effects:
+              - stat: fame
+                delta: 3
+          - text: 崩れた橋を回り道して、余計に疲れた
+            weight: 1
+            effects:
+              - stat: hp
+                delta: -5
+          - text: 道端の祠に、誰かの供えた花が新しかった
+            weight: 2
+  wound:
+    stat: hp
+    on_drop: 10
+    kinds:
+      - name: 軽傷
+        from: 10
+        days:
+          - 2
+          - 4
+      - name: 重傷
+        from: 25
+        days:
+          - 5
+          - 10
+  shopstock:
+    period_days: 7
+    items:
+      - name: 薬草
+        stock: 5
+        restock: 2
+      - name: 解毒草
+        stock: 3
+        restock: 1
+      - name: 携帯食
+        stock: 8
+        restock: 3
+- id: kit_idol
+  title: 仲間と目指すステージの仕組み
+  stats:
+    - 体力
+    - パフォーマンス
+    - ファン
+    - 三人の絆
+    - 活動資金
+    - 日数
+    - 予選までの日数
+  has_deadline: true
+  stat_keys:
+    - hp
+    - skill
+    - fans
+    - bond
+    - money
+    - day
+    - fes_days
+  clock: day
+  threshold:
+    - stat: fans
+      stages:
+        - at_least: 0
+          name: 駆け出し
+        - at_least: 100
+          name: 顔を覚えられた三人組
+        - at_least: 300
+          name: 注目のグループ
+        - at_least: 1000
+          name: 人気グループ
+  table:
+    tables:
+      - name: 界隈の噂
+        trigger: manual
+        entries:
+          - text: 動画サイトで、三人の路上ライブが話題になっている
+            weight: 2
+            effects:
+              - stat: fans
+                delta: 30
+          - text: メンバーの仲の良さが、ファンの間で評判になっている
+            weight: 1
+            effects:
+              - stat: bond
+                delta: 5
+          - text: 熱心なファンが、駅前に応援の広告を出したという話が届いた
+            weight: 1
+            effects:
+              - stat: fans
+                delta: 50
+          - text: 三人の不仲説が、小さなゴシップ誌に載った
+            weight: 1
+            effects:
+              - stat: bond
+                delta: -5
+  growth:
+    - stat: skill
+      xp_per_level: 5
+      step: 1
+- id: kit_isekai_slowlife
+  title: 異世界ののんびり暮らしの仕組み
+  stats:
+    - 体力
+    - 魔力
+    - 暮らしの充実
+    - 村との仲
+    - 銅貨
+    - 日数
+    - 収穫祭までの日数
+  has_deadline: true
+  stat_keys:
+    - hp
+    - mana
+    - home
+    - village
+    - coins
+    - day
+    - fest_days
+  clock: day
+  season:
+    seasons:
+      - name: 春
+        days: 30
+      - name: 夏
+        days: 30
+      - name: 秋
+        days: 30
+      - name: 冬
+        days: 30
+    offset: 0
+    effects:
+      冬:
+        - stat: hp
+          delta: -5
+  weather:
+    kinds:
+      - name: 晴れ
+        weight: 3
+      - name: 曇り
+        weight: 2
+      - name: 雨
+        weight: 1
+  craft:
+    recipes:
+      - name: 田舎パンを焼く
+        needs:
+          - 小麦
+        days: 1
+        gives: 田舎パン
+      - name: 野菜スープを煮る
+        needs:
+          - 野菜
+        days: 1
+        gives: 野菜スープ
+      - name: 干し肉を作る
+        needs:
+          - 肉
+        days: 2
+        gives: 干し肉
+- id: kit_snow_village
+  title: 限られた物で生き延びるの仕組み
+  stats:
+    - 体力
+    - 村の食料
+    - 薪
+    - 村の結束
+    - 日数
+    - 雪解けまでの日数
+  has_deadline: true
+  stat_keys:
+    - hp
+    - food
+    - firewood
+    - unity
+    - day
+    - thaw_days
+  clock: day
+  weather:
+    kinds:
+      - name: 雪
+        weight: 3
+      - name: 晴れ
+        weight: 2
+      - name: 吹雪
+        weight: 1
+  threshold:
+    - stat: unity
+      stages:
+        - at_least: 0
+          name: ぎくしゃくした空気
+        - at_least: 40
+          name: まとまり始めた村
+        - at_least: 70
+          name: 一丸となった村
+  decay:
+    - stat: food
+      amount: 1
+      event: 村の食料が尽きた。飢えが、村の空気を重くする。
+    - stat: firewood
+      amount: 1
+      event: 薪が尽きた。炉の火が、小さくなっていく。
+- id: kit_young_queen
+  title: 国の舵取りと外交の仕組み
+  stats:
+    - 国庫
+    - 民の支持
+    - 軍の力
+    - 宮廷の結束
+    - 北の帝国との関係
+    - 南の王国との関係
+    - 治世の月
+  has_deadline: false
+  stat_keys:
+    - treasury
+    - people
+    - army
+    - court
+    - envoy_north
+    - envoy_south
+    - month
+  clock: month
+  threshold:
+    - stat: people
+      stages:
+        - at_least: 0
+          name: 揺れる支持
+        - at_least: 50
+          name: 安定した支持
+        - at_least: 75
+          name: 厚い支持
+        - at_least: 90
+          name: 熱狂的な支持
+  factionsim:
+    period_days: 3
+    factions:
+      - name: 北の帝国
+        values:
+          力: 65
+          財力: 80
+      - name: 南の王国
+        values:
+          力: 45
+          財力: 60
+      - name: 海の自由都市
+        values:
+          力: 30
+          財力: 70
+    drift:
+      - faction: 北の帝国
+        key: 力
+        delta: 2
+    contests:
+      - a: 北の帝国
+        b: 南の王国
+        key: 力
+        gain: 4
+      - a: 南の王国
+        b: 海の自由都市
+        key: 財力
+        gain: 3
+- id: kit_madamisu
+  title: マダミス（全員の秘密と告発）の仕組み
+  stats:
+    - 体力
+    - 手がかり
+    - あなたへの疑い
+    - 皆の落ち着き
+    - 日数
+    - 警察の到着までの日数
+  has_deadline: true
+  stat_keys:
+    - hp
+    - clues
+    - suspicion
+    - calm
+    - day
+    - police_days
+  clock: day
+  schedule:
+    events:
+      - day: 2
+        name: 議論の時
+        text: 二日目になった。全員が集まり、事件の夜の出来事を話し合う時間だ。互いの証言を突き合わせ、食い違いを探すこと。
+      - day: 3
+        name: 告発の時
+        text: 三日目になった。警察の到着は明日の朝。今夜、全員の前で犯人を指名しなければならない。
+  threshold:
+    - stages:
+        - at_least: 0
+          name: 静観
+        - at_least: 40
+          name: 注視
+        - at_least: 70
+          name: 容疑者扱い
+      stat: suspicion
+  flags:
+    - name: 議論の時
+      set_when:
+        at_least: 2
+        stat: day
+    - name: 告発の時
+      set_when:
+        at_least: 3
+        stat: day
+  table:
+    tables:
+      - entries:
+          - effects:
+              - delta: -3
+                stat: calm
+            text: 夜のあいだに、廊下の遠くで小さな物音がした
+            weight: 2
+          - effects:
+              - delta: 3
+                stat: calm
+            text: 朝の光の中で、空気が少しだけ和らいだ
+            weight: 2
+          - effects:
+              - delta: 3
+                stat: suspicion
+            text: 誰かが、事件の夜の出来事を小声で噂し合っている
+            weight: 2
+          - text: 外では天気が荒れ、閉ざされた場所の輪郭が消えていく
+            weight: 2
+          - effects:
+              - delta: 2
+                stat: calm
+            text: 食器の触れ合う音と一緒に、穏やかな食事の時間が流れた
+            weight: 1
+          - effects:
+              - delta: 2
+                stat: suspicion
+            text: どこかで、古い時計の鐘が狂った時刻を打った
+            weight: 1
+        name: 閉ざされた場所のざわめき
+        trigger: daily
+  draw:
+    cards:
+      - count: 1
+        name: 空の薬瓶
+      - count: 1
+        name: 濡れた足跡
+      - count: 1
+        name: 書きかけの手紙
+      - count: 1
+        name: 止まった時計
+      - count: 1
+        name: 鍵のかかった小箱
+      - count: 1
+        name: ほつれた糸
+      - count: 1
+        name: 指紋の残るグラス
+      - count: 1
+        name: 破れた写真
+    reshuffle: false
+
+## kits_note
+仕組みのキットは、編集画面と共通の「型」の目録。外部AIは、キットの数値の並びと宣言を下書きに写すことで、同じ出発点から作れる
+
+## systems
+- id: srd521
+  name: SRD 5.2 系ファンタジー
+  license: CC-BY 4.0
+  dice:
+    formula: 1d20
+    target_type: at_least
+    tiers:
+      easy: 10
+      normal: 15
+      hard: 20
+  stats_profile:
+    - key: str
+      label: 筋力
+      initial: 10
+      min: 1
+      max: 30
+    - key: dex
+      label: 敏捷
+      initial: 10
+      min: 1
+      max: 30
+    - key: con
+      label: 耐久
+      initial: 10
+      min: 1
+      max: 30
+    - key: int
+      label: 知力
+      initial: 10
+      min: 1
+      max: 30
+    - key: wis
+      label: 判断力
+      initial: 10
+      min: 1
+      max: 30
+    - key: cha
+      label: 魅力
+      initial: 10
+      min: 1
+      max: 30
+  skills_vocab:
+    - 運動
+    - 曲芸
+    - 隠密
+    - 捜査
+    - 知覚
+    - 説得
+    - 威圧
+    - 欺瞞
+    - 治療
+    - 生存
+    - 歴史
+    - 魔法学
+  progression: true
+  excluded: 製品版だけのクラス・呪文・モンスターの固有名は使わない（SRD の範囲だけ）。
+  provenance:
+    - element: dice
+      source: SRD 5.2.1 の判定の芯（d20＋修正 vs DC）
+      verified: confirmed
+    - element: profile
+      source: SRD 5.2.1 の能力値6種
+      verified: confirmed
+    - element: material
+      source: SRD 5.2.1 から起こした要約
+      verified: confirmed
+    - element: progression
+      source: 経験点の表は SRD 外の空白を CFW が自前で埋めた値
+      verified: estimate
+- id: srd35
+  name: SRD 3.5 系ファンタジー（旧版）
+  license: OGL 1.0a
+  dice:
+    formula: 1d20
+    target_type: at_least
+    tiers:
+      easy: 10
+      normal: 15
+      hard: 20
+  stats_profile:
+    - key: str
+      label: 筋力
+      initial: 10
+      min: 1
+      max: 30
+    - key: dex
+      label: 敏捷
+      initial: 10
+      min: 1
+      max: 30
+    - key: con
+      label: 耐久
+      initial: 10
+      min: 1
+      max: 30
+    - key: int
+      label: 知力
+      initial: 10
+      min: 1
+      max: 30
+    - key: wis
+      label: 判断力
+      initial: 10
+      min: 1
+      max: 30
+    - key: cha
+      label: 魅力
+      initial: 10
+      min: 1
+      max: 30
+  skills_vocab:
+    - 運動
+    - 曲芸
+    - 隠密
+    - 捜査
+    - 知覚
+    - 説得
+    - 威圧
+    - 欺瞞
+    - 治療
+    - 生存
+    - 歴史
+    - 魔法学
+    - 聞き耳
+    - 目星
+    - 忍び足
+    - 開錠
+    - 装置無力化
+  progression: true
+  excluded: 経験点の表・能力値の決め方など SRD に無い部分は CFW の自前値。ビホルダー等の固有モンスターは Product Identity で対象外。
+  provenance:
+    - element: dice
+      source: Revised SRD の判定の芯
+      verified: confirmed
+    - element: profile
+      source: Revised SRD の能力値6種
+      verified: confirmed
+    - element: material
+      source: Revised SRD から起こした要約
+      verified: confirmed
+    - element: progression
+      source: 経験点の表は SRD 外（深掘り §1.5）。式の形は 3.5 の通例に寄せた CFW の自前値
+      verified: estimate
+- id: pf2
+  name: パスファインダー2版リマスター系
+  license: ORC
+  dice:
+    formula: 1d20
+    target_type: at_least
+    tiers:
+      easy: 10
+      normal: 15
+      hard: 20
+  stats_profile:
+    - key: str
+      label: 筋力
+      initial: 10
+      min: 1
+      max: 30
+    - key: dex
+      label: 敏捷
+      initial: 10
+      min: 1
+      max: 30
+    - key: con
+      label: 耐久
+      initial: 10
+      min: 1
+      max: 30
+    - key: int
+      label: 知力
+      initial: 10
+      min: 1
+      max: 30
+    - key: wis
+      label: 判断力
+      initial: 10
+      min: 1
+      max: 30
+    - key: cha
+      label: 魅力
+      initial: 10
+      min: 1
+      max: 30
+  skills_vocab:
+    - 運動
+    - 曲芸
+    - 隠密
+    - 捜査
+    - 知覚
+    - 説得
+    - 威圧
+    - 欺瞞
+    - 治療
+    - 生存
+    - 歴史
+    - 魔法学
+  progression: true
+  excluded: 設定・固有名詞・絵は Reserved Material で対象外。「Pathfinder 互換」の名乗りはしない。
+  provenance:
+    - element: dice
+      source: Player Core の判定の芯（d20＋修正 vs DC、4段階）
+      verified: confirmed
+    - element: profile
+      source: Player Core の能力値6種
+      verified: confirmed
+    - element: material
+      source: Player Core から起こした要約
+      verified: confirmed
+    - element: progression
+      source: 1レベル1000点の形に寄せた CFW の数え方
+      verified: estimate
+- id: pf1
+  name: パスファインダー1版系
+  license: OGL 1.0a
+  dice:
+    formula: 1d20
+    target_type: at_least
+    tiers:
+      easy: 10
+      normal: 15
+      hard: 20
+  stats_profile:
+    - key: str
+      label: 筋力
+      initial: 10
+      min: 1
+      max: 30
+    - key: dex
+      label: 敏捷
+      initial: 10
+      min: 1
+      max: 30
+    - key: con
+      label: 耐久
+      initial: 10
+      min: 1
+      max: 30
+    - key: int
+      label: 知力
+      initial: 10
+      min: 1
+      max: 30
+    - key: wis
+      label: 判断力
+      initial: 10
+      min: 1
+      max: 30
+    - key: cha
+      label: 魅力
+      initial: 10
+      min: 1
+      max: 30
+  skills_vocab:
+    - 運動
+    - 曲芸
+    - 隠密
+    - 捜査
+    - 知覚
+    - 説得
+    - 威圧
+    - 欺瞞
+    - 治療
+    - 生存
+    - 歴史
+    - 魔法学
+    - 聞き耳
+    - 目星
+    - 知識（地域）
+    - 知識（自然）
+  progression: true
+  excluded: PRD（OGC だけを切り分けた素材）の範囲だけを使う。
+  provenance:
+    - element: dice
+      source: PRD の判定の芯
+      verified: confirmed
+    - element: profile
+      source: PRD の能力値6種
+      verified: confirmed
+    - element: material
+      source: PRD から起こした要約
+      verified: confirmed
+    - element: progression
+      source: 中速の表に寄せた CFW の自前値
+      verified: estimate
+- id: age13
+  name: 13th Age 系（物語寄り d20）
+  license: OGL 1.0a
+  dice:
+    formula: 1d20
+    target_type: at_least
+    tiers:
+      easy: 10
+      normal: 15
+      hard: 20
+  stats_profile:
+    - key: str
+      label: 筋力
+      initial: 10
+      min: 1
+      max: 30
+    - key: dex
+      label: 敏捷
+      initial: 10
+      min: 1
+      max: 30
+    - key: con
+      label: 耐久
+      initial: 10
+      min: 1
+      max: 30
+    - key: int
+      label: 知力
+      initial: 10
+      min: 1
+      max: 30
+    - key: wis
+      label: 判断力
+      initial: 10
+      min: 1
+      max: 30
+    - key: cha
+      label: 魅力
+      initial: 10
+      min: 1
+      max: 30
+  skills_vocab:
+    - 背景を活かす
+    - 交渉
+    - 探索
+    - 戦闘の駆け引き
+    - 知識
+    - 潜入
+  progression: true
+  excluded: アイコン（大物たち）等の固有名は Product Identity 寄りなので、世界の側で自作する。
+  provenance:
+    - element: dice
+      source: Archmage Engine SRD の判定の芯
+      verified: confirmed
+    - element: profile
+      source: Archmage Engine の能力値6種
+      verified: confirmed
+    - element: material
+      source: SRD から起こした要約
+      verified: confirmed
+    - element: progression
+      source: CFW の自前値
+      verified: estimate
+- id: d20modern
+  name: d20 モダン系（現代物）
+  license: OGL 1.0a
+  dice:
+    formula: 1d20
+    target_type: at_least
+    tiers:
+      easy: 10
+      normal: 15
+      hard: 20
+  stats_profile:
+    - key: str
+      label: 筋力
+      initial: 10
+      min: 1
+      max: 30
+    - key: dex
+      label: 敏捷
+      initial: 10
+      min: 1
+      max: 30
+    - key: con
+      label: 耐久
+      initial: 10
+      min: 1
+      max: 30
+    - key: int
+      label: 知力
+      initial: 10
+      min: 1
+      max: 30
+    - key: wis
+      label: 判断力
+      initial: 10
+      min: 1
+      max: 30
+    - key: cha
+      label: 魅力
+      initial: 10
+      min: 1
+      max: 30
+  skills_vocab:
+    - 運転
+    - コンピュータ
+    - 調査
+    - 治療
+    - 修理
+    - 交渉
+    - 変装
+    - 水泳
+    - 知識（時事）
+    - 知識（科学技術）
+  progression: true
+  excluded: 富・名声の細かい表は持たない（数値の宣言で代える）。
+  provenance:
+    - element: dice
+      source: MSRD の判定の芯
+      verified: confirmed
+    - element: profile
+      source: MSRD の能力値6種
+      verified: confirmed
+    - element: material
+      source: MSRD から起こした要約
+      verified: confirmed
+    - element: progression
+      source: 3.5 と同じ式に寄せた CFW の自前値
+      verified: estimate
+- id: blackflag
+  name: ブラックフラッグ系（5版系の変種）
+  license: ORC
+  dice:
+    formula: 1d20
+    target_type: at_least
+    tiers:
+      easy: 10
+      normal: 15
+      hard: 20
+  stats_profile:
+    - key: str
+      label: 筋力
+      initial: 10
+      min: 1
+      max: 30
+    - key: dex
+      label: 敏捷
+      initial: 10
+      min: 1
+      max: 30
+    - key: con
+      label: 耐久
+      initial: 10
+      min: 1
+      max: 30
+    - key: int
+      label: 知力
+      initial: 10
+      min: 1
+      max: 30
+    - key: wis
+      label: 判断力
+      initial: 10
+      min: 1
+      max: 30
+    - key: cha
+      label: 魅力
+      initial: 10
+      min: 1
+      max: 30
+  skills_vocab:
+    - 運動
+    - 曲芸
+    - 隠密
+    - 捜査
+    - 知覚
+    - 説得
+    - 威圧
+    - 欺瞞
+    - 治療
+    - 生存
+    - 歴史
+    - 魔法学
+  progression: true
+  excluded: Kobold Press の設定・固有名は Reserved Material で対象外。
+  provenance:
+    - element: dice
+      source: Black Flag Reference Document の判定の芯
+      verified: confirmed
+    - element: profile
+      source: 同 SRD の能力値6種
+      verified: confirmed
+    - element: material
+      source: 同 SRD から起こした要約
+      verified: confirmed
+    - element: progression
+      source: CFW の自前値
+      verified: estimate
+- id: starfinder2
+  name: スターファインダー2版系（SF）
+  license: ORC
+  dice:
+    formula: 1d20
+    target_type: at_least
+    tiers:
+      easy: 10
+      normal: 15
+      hard: 20
+  stats_profile:
+    - key: str
+      label: 筋力
+      initial: 10
+      min: 1
+      max: 30
+    - key: dex
+      label: 敏捷
+      initial: 10
+      min: 1
+      max: 30
+    - key: con
+      label: 耐久
+      initial: 10
+      min: 1
+      max: 30
+    - key: int
+      label: 知力
+      initial: 10
+      min: 1
+      max: 30
+    - key: wis
+      label: 判断力
+      initial: 10
+      min: 1
+      max: 30
+    - key: cha
+      label: 魅力
+      initial: 10
+      min: 1
+      max: 30
+  skills_vocab:
+    - 操縦
+    - 工学
+    - コンピュータ
+    - 科学
+    - 医学
+    - 交渉
+    - 隠密
+    - 知覚
+  progression: true
+  excluded: 設定・固有名詞は Reserved Material で対象外。
+  provenance:
+    - element: dice
+      source: PF2 と完全互換の骨格（調査3で確認）
+      verified: confirmed
+    - element: profile
+      source: 能力値6種
+      verified: confirmed
+    - element: material
+      source: 骨格の要約
+      verified: estimate
+    - element: progression
+      source: PF2 に寄せた CFW の数え方
+      verified: estimate
+- id: brp
+  name: BRP パーセンタイル
+  license: ORC
+  dice:
+    formula: 1d100
+    target_type: at_most
+  stats_profile:
+    - key: spot
+      label: 観察
+      initial: 55
+      min: 1
+      max: 99
+    - key: listen
+      label: 聞き取り
+      initial: 45
+      min: 1
+      max: 99
+    - key: stealth
+      label: 隠密
+      initial: 40
+      min: 1
+      max: 99
+    - key: firstaid
+      label: 治療
+      initial: 30
+      min: 1
+      max: 99
+    - key: persuade
+      label: 交渉
+      initial: 35
+      min: 1
+      max: 99
+    - key: research
+      label: 調査
+      initial: 50
+      min: 1
+      max: 99
+    - key: insight
+      label: 洞察
+      initial: 40
+      min: 1
+      max: 99
+    - key: dodge
+      label: 回避
+      initial: 35
+      min: 1
+      max: 99
+  skills_vocab:
+    - 観察
+    - 聞き取り
+    - 隠密
+    - 治療
+    - 交渉
+    - 調査
+    - 洞察
+    - 回避
+    - 知識
+    - 工作
+  progression: false
+  excluded: クトゥルフ神話まわりの商標・固有名は Product Identity で対象外。正気度の仕組みが UGE に含まれるかは未確認なので、世界の数値で自作する。
+  provenance:
+    - element: dice
+      source: UGE のパーセンタイル判定（技能値以下）
+      verified: confirmed
+    - element: profile
+      source: UGE の技能群から起こした型紙
+      verified: confirmed
+    - element: material
+      source: UGE から起こした要約
+      verified: confirmed
+- id: mythras
+  name: ミスラス・インペラティブ系パーセンタイル
+  license: ORC
+  dice:
+    formula: 1d100
+    target_type: at_most
+  stats_profile:
+    - key: perception
+      label: 観察
+      initial: 50
+      min: 1
+      max: 99
+    - key: stealth
+      label: 隠密
+      initial: 40
+      min: 1
+      max: 99
+    - key: firstaid
+      label: 治療
+      initial: 30
+      min: 1
+      max: 99
+    - key: influence
+      label: 影響
+      initial: 40
+      min: 1
+      max: 99
+    - key: insight
+      label: 洞察
+      initial: 45
+      min: 1
+      max: 99
+    - key: willpower
+      label: 意志
+      initial: 50
+      min: 1
+      max: 99
+    - key: athletics
+      label: 運動
+      initial: 40
+      min: 1
+      max: 99
+    - key: evade
+      label: 回避
+      initial: 35
+      min: 1
+      max: 99
+  skills_vocab:
+    - 観察
+    - 隠密
+    - 治療
+    - 影響
+    - 洞察
+    - 意志
+    - 運動
+    - 回避
+    - 航海
+    - 騎乗
+  progression: false
+  excluded: フル版 Mythras 本体の素材は Reserved Material（別ライセンス）。使うのは Imperative の範囲だけ。
+  provenance:
+    - element: dice
+      source: Mythras Imperative SRD のパーセンタイル判定
+      verified: confirmed
+    - element: profile
+      source: 同 SRD の技能群
+      verified: confirmed
+    - element: material
+      source: 同 SRD から起こした要約。難しさの倍率→加減への写像は CFW の翻案
+      verified: estimate
+- id: openquest
+  name: オープンクエスト系パーセンタイル
+  license: CC-BY 4.0
+  dice:
+    formula: 1d100
+    target_type: at_most
+  stats_profile:
+    - key: perception
+      label: 観察
+      initial: 50
+      min: 1
+      max: 99
+    - key: stealth
+      label: 隠密
+      initial: 40
+      min: 1
+      max: 99
+    - key: healing
+      label: 治療
+      initial: 30
+      min: 1
+      max: 99
+    - key: persuade
+      label: 交渉
+      initial: 35
+      min: 1
+      max: 99
+    - key: knowledge
+      label: 知識
+      initial: 45
+      min: 1
+      max: 99
+    - key: athletics
+      label: 運動
+      initial: 40
+      min: 1
+      max: 99
+  skills_vocab:
+    - 観察
+    - 隠密
+    - 治療
+    - 交渉
+    - 知識
+    - 運動
+    - 工作
+    - 追跡
+  progression: false
+  excluded: 「OpenQuest」の商標は帰属文以外では使わない。
+  provenance:
+    - element: dice
+      source: OpenQuest SRD のパーセンタイル判定
+      verified: confirmed
+    - element: profile
+      source: 同 SRD の技能群
+      verified: confirmed
+    - element: material
+      source: 同 SRD から起こした要約
+      verified: confirmed
+- id: questworlds
+  name: クエストワールズ系（物語型の対決）
+  license: ORC
+  dice:
+    formula: 1d20
+    target_type: at_most
+  stats_profile:
+    - key: sword
+      label: 剣術
+      initial: 13
+      min: 1
+      max: 20
+    - key: lore
+      label: 知識
+      initial: 13
+      min: 1
+      max: 20
+    - key: talk
+      label: 交渉
+      initial: 13
+      min: 1
+      max: 20
+    - key: explore
+      label: 探索
+      initial: 13
+      min: 1
+      max: 20
+  skills_vocab:
+    - 剣術
+    - 知識
+    - 交渉
+    - 探索
+    - 共同体の絆
+    - 神話の理解
+  progression: false
+  excluded: グローランサ／クトゥルフ神話（公有部分も含む）／アーサー王物語は、この素材の利用内では禁止。
+  provenance:
+    - element: dice
+      source: QuestWorlds SRD 0.97 の対決解決（d20・値以下）
+      verified: confirmed
+    - element: profile
+      source: 能力の値の物差し（13〜20）に寄せた型紙
+      verified: estimate
+    - element: material
+      source: SRD から起こした要約
+      verified: confirmed
+- id: fate
+  name: Fate 系（物語型）
+  license: CC-BY 3.0
+  dice:
+    formula: 4dF
+    target_type: at_least
+    tiers:
+      easy: -1
+      normal: 0
+      hard: 2
+  stats_profile:
+    - key: careful
+      label: 慎重
+      initial: 1
+      min: 0
+      max: 4
+    - key: bold
+      label: 大胆
+      initial: 1
+      min: 0
+      max: 4
+    - key: flashy
+      label: 華麗
+      initial: 1
+      min: 0
+      max: 4
+    - key: forceful
+      label: 力強い
+      initial: 1
+      min: 0
+      max: 4
+    - key: quick
+      label: 素早い
+      initial: 1
+      min: 0
+      max: 4
+    - key: sneaky
+      label: 狡猾
+      initial: 1
+      min: 0
+      max: 4
+  skills_vocab:
+    - 慎重に
+    - 大胆に
+    - 華麗に
+    - 力強く
+    - 素早く
+    - 狡猾に
+  progression: false
+  excluded: 「Fate」の名は帰属文の形でのみ使う。
+  provenance:
+    - element: dice
+      source: Fate Core SRD の 4dF と段階の考え方
+      verified: confirmed
+    - element: profile
+      source: Fate Accelerated のアプローチ6種
+      verified: confirmed
+    - element: material
+      source: SRD から起こした要約
+      verified: confirmed
+- id: fudge
+  name: Fudge 系（段階の言葉）
+  license: OGL 1.0a
+  dice:
+    formula: 4dF
+    target_type: at_least
+    tiers:
+      easy: -1
+      normal: 0
+      hard: 1
+  stats_profile:
+    - key: body
+      label: 体力
+      initial: 0
+      min: -3
+      max: 3
+    - key: agility
+      label: 敏捷
+      initial: 0
+      min: -3
+      max: 3
+    - key: mind
+      label: 知力
+      initial: 0
+      min: -3
+      max: 3
+    - key: charm
+      label: 魅力
+      initial: 0
+      min: -3
+      max: 3
+  skills_vocab:
+    - 体力
+    - 敏捷
+    - 知力
+    - 魅力
+  progression: false
+  excluded: Fudge のロゴは別ライセンスなので使わない。
+  provenance:
+    - element: dice
+      source: Fudge SRD の 4dF と段階
+      verified: confirmed
+    - element: profile
+      source: 段階の物差しに寄せた型紙
+      verified: estimate
+    - element: material
+      source: SRD から起こした要約
+      verified: confirmed
+- id: blades
+  name: Blades 系（池ダイスと進行時計）
+  license: CC-BY 3.0
+  dice:
+    formula: 2d6
+    target_type: pool_max
+    success: 6
+    cost: 4
+  stats_profile:
+    - key: hunt
+      label: 狩り
+      initial: 0
+      min: 0
+      max: 4
+    - key: study
+      label: 調査
+      initial: 0
+      min: 0
+      max: 4
+    - key: survey
+      label: 観察
+      initial: 0
+      min: 0
+      max: 4
+    - key: tinker
+      label: 細工
+      initial: 0
+      min: 0
+      max: 4
+    - key: prowl
+      label: 潜行
+      initial: 0
+      min: 0
+      max: 4
+    - key: skirmish
+      label: 格闘
+      initial: 0
+      min: 0
+      max: 4
+    - key: attune
+      label: 交感
+      initial: 0
+      min: 0
+      max: 4
+    - key: command
+      label: 指揮
+      initial: 0
+      min: 0
+      max: 4
+    - key: sway
+      label: 口説き
+      initial: 0
+      min: 0
+      max: 4
+  skills_vocab:
+    - 狩り
+    - 調査
+    - 観察
+    - 細工
+    - 潜行
+    - 格闘
+    - 交感
+    - 指揮
+    - 口説き
+  progression: false
+  excluded: 舞台 Duskwall・NPC・絵・地図は全部対象外。使うのは仕組みだけ。
+  provenance:
+    - element: dice
+      source: Blades SRD の池ダイスと3帯
+      verified: confirmed
+    - element: profile
+      source: 行動レーティングから起こした型紙（個数は CFW の既定2個に固定）
+      verified: estimate
+    - element: material
+      source: SRD から起こした要約
+      verified: confirmed
+- id: dungeonworld
+  name: ダンジョンワールド系（ムーブ）
+  license: CC-BY 3.0
+  dice:
+    formula: 2d6
+    target_type: at_least
+    tiers:
+      easy: 9
+      normal: 10
+      hard: 11
+  stats_profile:
+    - key: str
+      label: 筋力
+      initial: 0
+      min: -3
+      max: 3
+    - key: dex
+      label: 敏捷
+      initial: 0
+      min: -3
+      max: 3
+    - key: con
+      label: 耐久
+      initial: 0
+      min: -3
+      max: 3
+    - key: int
+      label: 知力
+      initial: 0
+      min: -3
+      max: 3
+    - key: wis
+      label: 賢さ
+      initial: 0
+      min: -3
+      max: 3
+    - key: cha
+      label: 魅力
+      initial: 0
+      min: -3
+      max: 3
+  skills_vocab:
+    - 力づく
+    - 危険をかわす
+    - 知る
+    - 見抜く
+    - 交渉
+    - 探索
+  progression: false
+  excluded: なし（本文ほぼ全部が CC-BY）。
+  provenance:
+    - element: dice
+      source: Dungeon World 本文の 2d6 と3帯
+      verified: confirmed
+    - element: profile
+      source: 能力修正の物差し（−3〜+3）に寄せた型紙
+      verified: estimate
+    - element: material
+      source: 本文から起こした要約
+      verified: confirmed
+- id: gumshoe
+  name: GUMSHOE 系（調査）
+  license: CC-BY 3.0
+  dice:
+    formula: 1d6
+    target_type: at_least
+    tiers:
+      easy: 3
+      normal: 4
+      hard: 5
+  stats_profile:
+    - key: notice
+      label: 観察
+      initial: 2
+      min: 0
+      max: 8
+    - key: interview
+      label: 聞き込み
+      initial: 2
+      min: 0
+      max: 8
+    - key: research
+      label: 資料調査
+      initial: 2
+      min: 0
+      max: 8
+    - key: forensics
+      label: 鑑識
+      initial: 2
+      min: 0
+      max: 8
+    - key: social
+      label: 対人
+      initial: 2
+      min: 0
+      max: 8
+    - key: infiltration
+      label: 潜入
+      initial: 2
+      min: 0
+      max: 8
+  skills_vocab:
+    - 観察
+    - 聞き込み
+    - 資料調査
+    - 鑑識
+    - 対人
+    - 潜入
+    - 医学
+    - 法学
+  progression: false
+  excluded: Pelgrane の設定（各タイトルの世界観）は対象外。
+  provenance:
+    - element: dice
+      source: GUMSHOE SRD の d6 と難しさ4の考え方
+      verified: confirmed
+    - element: profile
+      source: 調査能力の物差しに寄せた型紙
+      verified: estimate
+    - element: material
+      source: SRD から起こした要約
+      verified: confirmed
+- id: cepheus
+  name: セフェウス系（SF・2d6）
+  license: OGL 1.0a
+  dice:
+    formula: 2d6
+    target_type: at_least
+    tiers:
+      easy: 6
+      normal: 8
+      hard: 10
+  stats_profile:
+    - key: str
+      label: 筋力
+      initial: 7
+      min: 0
+      max: 15
+    - key: dex
+      label: 敏捷
+      initial: 7
+      min: 0
+      max: 15
+    - key: end
+      label: 耐久
+      initial: 7
+      min: 0
+      max: 15
+    - key: int
+      label: 知力
+      initial: 7
+      min: 0
+      max: 15
+    - key: edu
+      label: 教育
+      initial: 7
+      min: 0
+      max: 15
+    - key: soc
+      label: 社交
+      initial: 7
+      min: 0
+      max: 15
+  skills_vocab:
+    - 操縦
+    - 工学
+    - 医学
+    - 航法
+    - 交渉
+    - 隠密
+    - 射撃
+    - 生存
+  progression: false
+  excluded: 「Traveller」の商標は使えない。無改変の丸写し販売は CSL で不可（CFW は素材を要約して使う）。
+  provenance:
+    - element: dice
+      source: Cepheus Engine SRD の 2d6 と目標8
+      verified: confirmed
+    - element: profile
+      source: 特性値6種（2d6 の物差し）
+      verified: confirmed
+    - element: material
+      source: SRD から起こした要約
+      verified: confirmed
+- id: wwn
+  name: Without Number 系（サンドボックス）
+  license: CC0
+  dice:
+    formula: 2d6
+    target_type: at_least
+    tiers:
+      easy: 8
+      normal: 10
+      hard: 12
+  stats_profile:
+    - key: str
+      label: 筋力
+      initial: 10
+      min: 1
+      max: 30
+    - key: dex
+      label: 敏捷
+      initial: 10
+      min: 1
+      max: 30
+    - key: con
+      label: 耐久
+      initial: 10
+      min: 1
+      max: 30
+    - key: int
+      label: 知力
+      initial: 10
+      min: 1
+      max: 30
+    - key: wis
+      label: 判断力
+      initial: 10
+      min: 1
+      max: 30
+    - key: cha
+      label: 魅力
+      initial: 10
+      min: 1
+      max: 30
+  skills_vocab:
+    - 戦闘
+    - 交渉
+    - 探索
+    - 工作
+    - 知識
+    - 生存
+    - 治療
+    - 隠密
+  progression: false
+  excluded: 設定・固有名詞は SRD に含まれない。
+  provenance:
+    - element: dice
+      source: WWN/CWN SRD の技能判定（2d6）
+      verified: confirmed
+    - element: profile
+      source: 能力値6種
+      verified: confirmed
+    - element: material
+      source: SRD から起こした要約
+      verified: confirmed
+- id: ironsworn
+  name: アイアンスウォーン系（ソロ・ムーブ）
+  license: CC-BY 4.0
+  dice:
+    formula: 1d6
+    target_type: challenge
+  stats_profile:
+    - key: edge
+      label: 素早さ
+      initial: 2
+      min: 1
+      max: 3
+    - key: heart
+      label: 心
+      initial: 2
+      min: 1
+      max: 3
+    - key: iron
+      label: 鉄
+      initial: 2
+      min: 1
+      max: 3
+    - key: shadow
+      label: 影
+      initial: 2
+      min: 1
+      max: 3
+    - key: wits
+      label: 知恵
+      initial: 2
+      min: 1
+      max: 3
+  skills_vocab:
+    - 素早さ
+    - 心
+    - 鉄
+    - 影
+    - 知恵
+  progression: false
+  excluded: ルールブック全文（CC BY-NC-SA）は使わない。SRD と CC BY 側の素材だけ。
+  provenance:
+    - element: dice
+      source: Ironsworn SRD の行動ロールと挑戦ダイス
+      verified: confirmed
+    - element: profile
+      source: 能力値5種（1〜3）
+      verified: confirmed
+    - element: material
+      source: SRD から起こした要約
+      verified: confirmed
+- id: lancer
+  name: ランサー系（メカ）
+  license: Lancer Third Party License
+  dice:
+    formula: 1d20
+    target_type: at_least
+    tiers:
+      easy: 8
+      normal: 10
+      hard: 14
+  stats_profile:
+    - key: hull
+      label: 船体
+      initial: 0
+      min: -2
+      max: 6
+    - key: agility
+      label: 敏捷
+      initial: 0
+      min: -2
+      max: 6
+    - key: systems
+      label: システム
+      initial: 0
+      min: -2
+      max: 6
+    - key: engineering
+      label: 工学
+      initial: 0
+      min: -2
+      max: 6
+  skills_vocab:
+    - 船体
+    - 敏捷
+    - システム
+    - 工学
+    - 操縦
+    - ハッキング
+  progression: false
+  excluded: Massif の文章・絵の流用は不可。ロゴ不可、公式を名乗れない。
+  provenance:
+    - element: dice
+      source: Lancer の判定の芯（d20、成功線10）
+      verified: confirmed
+    - element: profile
+      source: 機体の能力4種
+      verified: confirmed
+    - element: material
+      source: 仕組みを自前の言葉で書いた要約（文章の流用なし）
+      verified: confirmed
+- id: troika
+  name: トロイカ系（奇想・軽量）
+  license: Troika! Third Party Licence
+  dice:
+    formula: 2d6
+    target_type: at_most
+  stats_profile:
+    - key: skill
+      label: 技能
+      initial: 6
+      min: 1
+      max: 12
+    - key: stamina
+      label: 体力
+      initial: 18
+      min: 0
+      max: 24
+    - key: luck
+      label: 運
+      initial: 9
+      min: 0
+      max: 12
+  skills_vocab:
+    - 技能
+    - 運
+  progression: false
+  excluded: 文章の逐語使用は不可。絵は各画家の権利。
+  provenance:
+    - element: dice
+      source: Troika! の 2d6 ロールアンダー
+      verified: confirmed
+    - element: profile
+      source: 技能・体力・運の物差しに寄せた型紙
+      verified: estimate
+    - element: material
+      source: 仕組みを自前の言葉で書いた要約（逐語なし）
+      verified: confirmed
+- id: mausritter
+  name: マウスリッター系（小さな冒険者）
+  license: CC-BY 4.0（SRD）＋ Third Party Licence
+  dice:
+    formula: 1d20
+    target_type: at_most
+  stats_profile:
+    - key: str
+      label: 力
+      initial: 10
+      min: 1
+      max: 20
+    - key: dex
+      label: 敏捷
+      initial: 10
+      min: 1
+      max: 20
+    - key: wil
+      label: 意志
+      initial: 10
+      min: 1
+      max: 20
+  skills_vocab:
+    - 力
+    - 敏捷
+    - 意志
+  progression: false
+  excluded: ロゴ不可。差別的・憎悪的内容は素材の条件で禁止。
+  provenance:
+    - element: dice
+      source: Mausritter SRD の d20 ロールアンダー
+      verified: confirmed
+    - element: profile
+      source: 能力3種
+      verified: confirmed
+    - element: material
+      source: SRD から起こした要約
+      verified: confirmed
+- id: knave
+  name: ネイヴ系（軽量 OSR）
+  license: CC-BY 4.0
+  dice:
+    formula: 1d20
+    target_type: at_least
+    tiers:
+      easy: 11
+      normal: 16
+      hard: 21
+  stats_profile:
+    - key: str
+      label: 筋力
+      initial: 11
+      min: 1
+      max: 30
+    - key: dex
+      label: 敏捷
+      initial: 11
+      min: 1
+      max: 30
+    - key: con
+      label: 耐久
+      initial: 11
+      min: 1
+      max: 30
+    - key: int
+      label: 知力
+      initial: 11
+      min: 1
+      max: 30
+    - key: wis
+      label: 判断力
+      initial: 11
+      min: 1
+      max: 30
+    - key: cha
+      label: 魅力
+      initial: 11
+      min: 1
+      max: 30
+  skills_vocab:
+    - 運動
+    - 曲芸
+    - 隠密
+    - 捜査
+    - 知覚
+    - 説得
+    - 威圧
+    - 欺瞞
+    - 治療
+    - 生存
+    - 歴史
+    - 魔法学
+  progression: false
+  excluded: 製品名としての名乗りと絵は対象外。2版のライセンスは未確認なので1版だけ。
+  provenance:
+    - element: dice
+      source: Knave 1版の判定の芯
+      verified: confirmed
+    - element: profile
+      source: 能力値の物差し（11〜20）
+      verified: estimate
+    - element: material
+      source: ルール文章から起こした要約
+      verified: confirmed
+- id: opend6
+  name: オープン D6 系（池ダイス合計）
+  license: OGL 1.0a
+  dice:
+    formula: 3d6
+    target_type: at_least
+    tiers:
+      easy: 10
+      normal: 13
+      hard: 16
+  stats_profile:
+    - key: body
+      label: 体力
+      initial: 3
+      min: 1
+      max: 5
+    - key: agility
+      label: 敏捷
+      initial: 3
+      min: 1
+      max: 5
+    - key: knowledge
+      label: 知識
+      initial: 3
+      min: 1
+      max: 5
+    - key: perception
+      label: 知覚
+      initial: 3
+      min: 1
+      max: 5
+    - key: technical
+      label: 技術
+      initial: 3
+      min: 1
+      max: 5
+    - key: presence
+      label: 存在感
+      initial: 3
+      min: 1
+      max: 5
+  skills_vocab:
+    - 体力
+    - 敏捷
+    - 知識
+    - 知覚
+    - 技術
+    - 存在感
+  progression: false
+  excluded: 「D6 System」の名は Product Identity（商標）なので、帰属文以外では使わない。
+  provenance:
+    - element: dice
+      source: D6 の池ダイス合計と難しさの物差し
+      verified: confirmed
+    - element: profile
+      source: 属性6種（ダイス数の物差し）
+      verified: estimate
+    - element: material
+      source: SRD から起こした要約。個数の固定は CFW の写像
+      verified: estimate
+
+## systems_note
+TRPG システムモジュールで使えるシステムの一覧（登録簿が正）。provenance の verified が estimate の要素は、CFW への写像が目安である印（作者・運営向け）

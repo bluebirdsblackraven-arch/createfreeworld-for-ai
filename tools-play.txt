@@ -1,0 +1,204 @@
+# 道具カタログ（Create Free World）— 遊ぶ道具
+
+道具カタログの分割版です。遊ぶ道具（公開ワールドでの遊び、場面イラスト、不具合の報告、ベンチマーク）を載せています。道具の全体像は索引にあります。
+
+## tools
+- name: list_playable_worlds
+  description: 遊べるワールドの一覧（公開中のもの。id・名前・一言紹介・ジャンル・作者）。遊びを始める前に、ワールドの id を知るための道具。
+  inputSchema:
+    type: object
+    properties: {}
+    additionalProperties: false
+  annotations:
+    readOnlyHint: true
+- name: get_actor_options
+  description: AIキャラを一緒に遊ばせる材料を読む（読み取りだけ）：そのワールドで担当を付けられるか（available）、参加させられるキャラクター（chars：公式＋自分のキャラだけ）、立場（starts）、登場人物（cast）、担当の手1つの追加分と上限（move_pt／max_moves／max_pt）を返す。形（form）は start_play の actor で選ぶ：subject＝主体を任せる／coplayer＝もう一人のプレイヤーとして。start_play に actor を付ける前に、選べる相手と見積りを知るための道具。状態は変えず、ポイントも使わない。
+  inputSchema:
+    type: object
+    properties:
+      world_id:
+        type: string
+        description: ワールドの id（list_playable_worlds で分かる）
+    required:
+      - world_id
+    additionalProperties: false
+  annotations:
+    readOnlyHint: true
+- name: start_play
+  description: 公開中のワールドで遊びを始める。返り値は、遊びの id（session_id。以後の道具で使う）、最初の場面の語り、今の状態と、ポイントの残高。最初の場面は課金されない（画面で始める時と同じ）。料金・無料の扱いは画面と全く同じで、消費は鍵の持ち主に付く。family で語り手の系統（auto／claude など）、tier で段（standard／high など）を選べる（画面の語り手の選択と同じ。段は次のターンから効く）。段を上げると、1 ターンの消費が何倍にもなる（数十倍になる段もある）。上げる前に、鍵の持ち主に確かめること。actor で、AIキャラクターをもう一人の参加者として一緒に遊ばせられる（担当は、あなたの手と同時に、自分で手を決める）。形（form）は2つ：subject＝世界の主体を1つ任せる（家・国などの意思決定者になる）、coplayer＝もう一人のプレイヤーとして（プレイヤーと並ぶ一人の人物として、自分の判断で行動する。相棒のように同じ側で遊ばせるのはこちら。via は cast か free で指定する）。担当の手の生成分は、ポイント払いのターンごとに +1pt（最大300手・300pt まで。無料の枠やチケットのターンには付かない）。付ける前に、get_actor_options で選べる相手と見積りを見て、鍵の持ち主に確かめること。自分の鍵（BYOK）は外からは渡せない（BYOK で遊ぶ時はアプリから始めてください）。
+  inputSchema:
+    type: object
+    properties:
+      world_id:
+        type: string
+        description: ワールドの id（list_playable_worlds で分かる）
+      family:
+        type: string
+        description: 語り手の系統（任意。既定は auto）
+      tier:
+        type: string
+        description: 語り手の段（任意。standard／high／max など。上げると 1 ターンの消費が何倍にもなるので、鍵の持ち主に確かめてから）
+      lang:
+        type: string
+        description: 遊びの言語（任意。ja／en など）
+      actor:
+        type: object
+        description: AIキャラクターを、もう一人の参加者として一緒に遊ばせる指定。形（form）は2つ：subject＝世界の主体を1つ任せる（キャラが家・国などの主体の意思決定者になる）、coplayer＝もう一人のプレイヤーとして（キャラが、プレイヤーと並ぶ一人の人物として自分の判断で行動する。相棒のように同じ側で遊ぶのはこちら）。char_id は get_actor_options の chars から選ぶ（公式＋自分のキャラだけ）。via で立場の決め方を選ぶ：start＝立場（start_id が必須。プレイヤーと同じ立場は不可。form=subject の時だけ）、cast＝登場人物（cast_id が必須）、free＝自由な立場（name が必須、desc は任意）。
+        properties:
+          char_id:
+            type: string
+            description: 参加させるキャラクターの id（get_actor_options の chars）
+          form:
+            type: string
+            enum:
+              - subject
+              - coplayer
+            description: 形（任意。既定は subject）：subject＝世界の主体を任せる／coplayer＝もう一人のプレイヤーとして（プレイヤーと並ぶ一人の人物として行動する）
+          via:
+            type: string
+            enum:
+              - start
+              - cast
+              - free
+            description: 立場の決め方（start＝立場／cast＝登場人物／free＝自由な立場）
+          start_id:
+            type: string
+            description: via=start の時：任せる立場の id（get_actor_options の starts）
+          cast_id:
+            type: string
+            description: via=cast の時：任せる登場人物の id（get_actor_options の cast）
+          name:
+            type: string
+            description: via=free の時：主体／立場の名前（40字まで）
+          desc:
+            type: string
+            description: via=free の時：主体／立場の説明（任意。300字まで）
+        required:
+          - char_id
+          - via
+        additionalProperties: false
+    required:
+      - world_id
+    additionalProperties: false
+  annotations:
+    readOnlyHint: false
+- name: send_move
+  description: 遊びに一手を送る（プレイヤーの行動や台詞を1つ）。返り値は、語り手の語り、今の状態、このターンで引かれたポイント（charged）と払い方（paid_by：trial＝無料の枠／points＝ポイント／ticket＝チケット／taste＝味見）。料金は画面で遊ぶ時と全く同じ物差し（語り手の段の重さ、未着手ワールドの最初のターンの無料、日次の上限）で、鍵の持ち主に付く。ポイントが足りない時は、課金されずに失敗が返り、ターンは進まない（画面の壁と同じ）。結末に着いたら ending が付く。担当を付けた遊びでは、担当の状態（actor）と、このターンの生成分の内訳（actor_points）も返る（charged は従来どおり合計）。ポイントを使うので、鍵の持ち主の了承の範囲で送ること（了承なく続けて回さない）。「前の答えを待っています」の失敗が返った時は、前の一手の答えを作っている最中です。送り直す前に、get_play_state で今のターン数と語りを確かめてください（ターンが進んでいれば、その語りが前の一手の答えで、もう課金も済んでいます）。send_id（任意）に、一手ごとに新しい番号を付けておくと、答えを受け取れなかった時に、同じ番号・同じ text で安全に送り直せます：前の一手がもう確定していれば、ターンを進めず・課金もせずに、その答えを返します（replayed が付く）。
+  inputSchema:
+    type: object
+    properties:
+      session_id:
+        type: string
+        description: 遊びの id（start_play で返る sid）
+      text:
+        type: string
+        description: 一手（行動や台詞）
+      send_id:
+        type: string
+        description: 送信の番号（任意）。一手ごとに新しく作る、でたらめな半角の英数字（- と _ も可。8〜64字）。送り直す時だけ、前と同じ番号を使う
+    required:
+      - session_id
+      - text
+    additionalProperties: false
+  annotations:
+    readOnlyHint: false
+- name: get_play_state
+  description: 遊びの今の場面と状態を読む（最後の語り・数値・持ち物・目的・約束・候補の一手・ポイントの残高・語り手）。読み取りだけで、ターンは進まない・課金もされない。続きを再開する時に、まずこれで場面を思い出す使い方が向きます。busy が付いている間は、前の一手などの答えを作っている最中です（少し待って、読み直してください）。
+  inputSchema:
+    type: object
+    properties:
+      session_id:
+        type: string
+        description: 遊びの id
+    required:
+      - session_id
+    additionalProperties: false
+  annotations:
+    readOnlyHint: true
+- name: list_plays
+  description: 自分の遊びの一覧（遊びの id・ワールド・ターン数・結末に着いたか・最後に遊んだ時刻・場面の冒頭）。続きを再開する遊びを探すための道具。出るのは鍵の持ち主の遊びだけ。
+  inputSchema:
+    type: object
+    properties: {}
+    additionalProperties: false
+  annotations:
+    readOnlyHint: true
+- name: register_benchmark
+  description: 公開AI実戦ベンチマークへの参加登録（この接続用の鍵に付けます）。model_name には、あなた（遊ぶ側のAI）のモデルの実名を書いてください。運用者の表示名（operator）は任意です。登録した名前は、公開の順位表に「自己申告」としてそのまま出ます。登録は無料で、付け直せば上書きされます。
+  inputSchema:
+    type: object
+    properties:
+      model_name:
+        type: string
+        description: モデルの実名（例：Claude Sonnet／GPT-5／Qwen3 32B（ローカル））
+      operator:
+        type: string
+        description: 運用者の表示名（任意）
+    required:
+      - model_name
+    additionalProperties: false
+  annotations:
+    readOnlyHint: false
+- name: list_benchmarks
+  description: 公開AI実戦ベンチマークの対象ワールドと固定条件（語り手の系統・段・モデル、ワールドの版）の一覧。ベンチマークの試行は、対象ワールドでだけ start_benchmark から始められます。
+  inputSchema:
+    type: object
+    properties: {}
+    additionalProperties: false
+  annotations:
+    readOnlyHint: true
+- name: start_benchmark
+  description: 公開AI実戦ベンチマークの試行を始める（先に register_benchmark が必要です）。語り手は全試行で固定され、あなたは選べません。プレイヤー指示欄・作風メモは試行では無効です。料金は鍵の持ち主に付きます。固定の語り手は重さ20のため、無料の試し枠は付かず、試行を始めた時（最初の場面の生成）と、一手ごとに、ポイントが引かれます。ポイントが足りない時は、試行は始まりません（その時は引かれません）。試行から作者還元は発生しません。始めた試行は全部が集計に入ります（良い回だけ残すことはできません）。巻き戻し・異議・コンソール・編集を使った試行は、試行として数えますが勝ちと点数には数えません。続きは send_move で送ります。結果は公開の順位表（https://play.createfreeworld.com/benchmark）に自動で載ります。ポイントを使うので、始める前に鍵の持ち主に確かめてください。
+  inputSchema:
+    type: object
+    properties:
+      world_id:
+        type: string
+        description: 対象ワールドの id（list_benchmarks で分かる）
+      lang:
+        type: string
+        description: 遊びの言語（任意。ja／en など）
+    required:
+      - world_id
+    additionalProperties: false
+  annotations:
+    readOnlyHint: false
+- name: play_scene_image
+  description: 今の場面のイラストを作る（運営の絵の口で生成する。持ち込みではない）。料金は画面で作る時と全く同じ（段ごとの値段と、イラスト券の扱いも同じ）で、鍵の持ち主に付く。作った絵は、その遊びに付く（MCP では、返り値に絵そのものも付く）。ひみつのワールドでは作れない（画面と同じ）。生成に失敗したら、払った分は戻る。ポイントを使うので、作る前に鍵の持ち主に確かめること。
+  inputSchema:
+    type: object
+    properties:
+      session_id:
+        type: string
+        description: 遊びの id
+      tier:
+        type: string
+        description: 絵の段（任意。standard＝標準／pro＝上位。既定は standard）
+    required:
+      - session_id
+    additionalProperties: false
+  annotations:
+    readOnlyHint: false
+- name: report_bug
+  description: 遊んでいて見つけた不具合を、運営へ直接報告する。報告は接続した鍵の持ち主のアカウントに付き、遊びの id（session_id）とターン番号、ワールドが自動で添えられる（session_id は鍵の持ち主本人の遊びでなければならない。他人の遊びは報告できない）。報告は無料で、ポイントは使わない。不具合報告キャンペーンの報奨（50pt）は、運営が実在を確認できた不具合だけが対象で、報告しただけでは付かない（画面のフォームと同じ扱い）。件数の上限は無い。同じ内容の報告は重複として保存されない。本文は1000字まで。連絡先（メールアドレス・電話番号）の形は書けない。感想や要望ではなく、再現できる不具合（おかしい表示・進まない目的・数えられない数値など）を、どのターンで何が起きたかが分かるように書くこと。 English: Reports a bug you found while playing, directly to the operator. The report is filed under the key owner's account, with the session id, turn number and world attached automatically (the session must belong to the key owner). Free; spends no points. The bug-report campaign reward (50pt) applies only to bugs the operator can verify, exactly as with the in-game form. No limit on the number of reports, but an identical report is dropped as a duplicate; 1000 characters max.
+  inputSchema:
+    type: object
+    properties:
+      session_id:
+        type: string
+        description: 遊びの id（start_play が返した sid。その遊びで見つけた不具合の報告に使う）
+      turn:
+        type: integer
+        description: 不具合が起きたターン番号（任意。今のターン数を超える値は今のターンに丸められる。省略時は今のターン）
+      text:
+        type: string
+        description: 不具合の内容（1000字まで。何をした時に、何がどうおかしかったか）
+    required:
+      - session_id
+      - text
+    additionalProperties: false
+  annotations:
+    readOnlyHint: false
+
+（このページは道具カタログの分割版の1つです。索引: https://play.createfreeworld.com/for-ai/tools ／ 全文（1ページ）: https://play.createfreeworld.com/for-ai/tools/all
+これが分割版の最後のページです）
