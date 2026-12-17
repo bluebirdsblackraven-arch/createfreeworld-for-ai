@@ -40,7 +40,7 @@ With the update_draft tool, pass only the fields you change.
 - canon（正史／本来の歴史、既定の進路）【秘密】：何も介入が無ければ世界がたどる進路（秘密の欄）。 — Default course of events (secret).
 - timeline（時系列／事件の時系列）【秘密】：いつ・誰が・何をした、の行（24 行まで。秘密の欄）。 — Timeline rows (secret, up to 24).
 - clock（時の進み／時計、日数の数値）：時間を数える数値の key（文字でよい）。単位はその数値の unit（日・時間・刻・年など、どの単位でもよい）。false で無し。 — Stat key that counts time (its unit may be days, hours, or any other unit), or false.
-- links（数値の結びつき／連動、連動する決まり、つながり）：ある数値が動いたら、別の数値を倍率で動かす決まり（8 個まで）。 — Stat links (up to 8).
+- links（数値の結びつき／連動、連動する決まり、つながり）：ある数値が動いたら、別の数値を倍率か数式で動かす決まり（8 個まで）。 — Stat links (up to 8).
 - ending（結末／結末の条件、エンディング）：結末の条件。false で結末なし。 — Ending conditions, or false.
 - heal（全回復／行動力での回復、回復の値段）：行動力での全回復を入れるか。 — Full heal for action points (optional).
 - score_stats（点数の数値／採点する数値）：点数に入れる数値（3 つまで）。 — Stats that count toward the score (up to 3).
@@ -189,9 +189,10 @@ With the update_draft tool, pass only the fields you change.
 - what（何をした／出来事、できごと、event）：必須
 
 ### links（数値の結びつき）
-- from（元の数値／元）：数値の key
+- from（元の数値／元）：数値の key（数式を書く時は不要）
 - to（先の数値／先）：数値の key
-- ratio（倍率）：-10〜10（0 は不可）
+- ratio（倍率）：-10〜10（0 は不可。小数も可：0.5 で半分、-0.5 で2日に1つ減る）。数式を書いた時は使われない
+- expr（数式／式）：倍率の代わりに書く計算式。式の値が先の数値の増減になる。数値の key が現在値、delta(key) がこのターンの増減。四則演算（+ - * /）と括弧、min／max／abs／floor／round が使える。例：delta(day) * -1、silver * 0.1 + delta(silver)、max(0, hp - 50)。数式同士が循環する書き方はできない
 - on_floor（尽きた時の文）
 - until（止める目的）：この目的の id が果たされたら止まる
 - resolve（解決）：{"if_achieved": 目的の id, "then_achieve": 目的の id}

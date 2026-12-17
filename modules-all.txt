@@ -1628,8 +1628,8 @@
 - name: derived
   kind: module
   field: derived
-  shape: [{"label": "戦力", "terms": [{"stat": "数値のキー", "weight": 1.0}], "base": 0, "min": 0, "max": 999}]
-  note: 複数の数値から計算する物差し。保存せず、表示のたびにコードが計算する。
+  shape: [{"label": "戦力", "terms": [{"stat": "数値のキー", "weight": 1.0}], "base": 0, "min": 0, "max": 999}] または [{"label": "戦力", "expr": "数式", "min": 0, "max": 999}]
+  note: 複数の数値から計算する物差し。保存せず、表示のたびにコードが計算する。expr には数式が書ける：数値のキーが現在値、四則演算と括弧、min／max／abs／floor／round が使える（例：hp + mp * 0.5、max(0, silver - debt)）。そのターンの増減 delta() は使えない。
 - name: decay
   kind: module
   field: decay
